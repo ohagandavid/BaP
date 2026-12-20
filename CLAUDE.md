@@ -160,7 +160,7 @@ objects), or the swarm scripts (3), `test-runner` (3, 4, 6), `reviewer` before e
 
 - **Page objects.** Steps and tests reach the page only through page objects in
   `src/test/java/bap/pages/` (one class per page or part of a page, such as
-  `CounterPage`). **Only the `designer` changes page objects.** Anyone else who needs a new
+  `OfficePage`). **Only the `designer` changes page objects.** Anyone else who needs a new
   locator or action asks for it, as for a contract change.
 - **Locators** by what the user sees: `getByRole`, `getByLabel`, `getByText`, and
   `getByTestId` (`data-testid`) where nothing visible names the element. Never XPath, and

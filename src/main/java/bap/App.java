@@ -1,5 +1,8 @@
 package bap;
 
+import bap.store.KeyStore;
+import bap.store.PlayerStore;
+import bap.web.Api;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -7,12 +10,14 @@ import java.io.InputStream;
 import java.io.PrintStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.concurrent.Executors;
 
 /**
- * BaP: serves the pages in src/main/resources/public with the JDK's own HTTP server,
- * so the app needs nothing beyond Java 21.
+ * Build a Programmer: serves the pages in src/main/resources/public, and the page's questions
+ * under /api/, with the JDK's own HTTP server, so the app needs nothing beyond Java 21. The
+ * Claude API key and the players' saves live in the data folder.
  */
 public final class App {
     private static final Map<String, String> TYPES = Map.of(
@@ -25,15 +30,16 @@ public final class App {
 
     private App() {}
 
-    /** Starts the app on the port given as the first argument, or $PORT, or 8080. */
+    /** Starts the app on the port given as the first argument, or $PORT, or 8080, keeping its data in $BAP_DATA or ~/.bap. */
     public static void main(String[] args) throws IOException {
         run(args, System.getenv(), System.out);
     }
 
     /** What main does, with the environment and the output handed in, so a test can call it and stop the server. */
     static HttpServer run(String[] args, Map<String, String> env, PrintStream out) throws IOException {
-        HttpServer server = start(new InetSocketAddress(Integer.parseInt(port(args, env))));
-        out.println("BaP on http://localhost:" + server.getAddress().getPort() + "/");
+        Path data = dataDir(env, System.getProperty("user.home"));
+        HttpServer server = start(new InetSocketAddress(Integer.parseInt(port(args, env))), data);
+        out.println("BaP on http://localhost:" + server.getAddress().getPort() + "/ (data in " + data + ")");
         return server;
     }
 
@@ -42,10 +48,17 @@ public final class App {
         return args.length > 0 ? args[0] : env.getOrDefault("PORT", "8080");
     }
 
-    /** Starts serving at the address; port 0 takes a free port (the tests do), read back from getAddress(). */
-    public static HttpServer start(InetSocketAddress address) throws IOException {
+    /** The data folder: $BAP_DATA, or .bap in the home folder. */
+    static Path dataDir(Map<String, String> env, String home) {
+        String given = env.get("BAP_DATA");
+        return given != null ? Path.of(given) : Path.of(home, ".bap");
+    }
+
+    /** Starts serving at the address with its data in the folder; port 0 takes a free port (the tests do), read back from getAddress(). */
+    public static HttpServer start(InetSocketAddress address, Path data) throws IOException {
         HttpServer server = HttpServer.create(address, 0);
         server.createContext("/", App::serve);
+        server.createContext("/api/", new Api(new KeyStore(data), new PlayerStore(data))::handle);
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         server.start();
         return server;

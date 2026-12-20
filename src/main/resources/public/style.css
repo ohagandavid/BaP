@@ -1,6 +1,67 @@
-body { font: 18px/1.5 system-ui, sans-serif; margin: 0; background: #f6f5fb; color: #222; }
-main { max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
-h1 { color: #4b3f9e; }
-input { font: inherit; padding: .25rem .5rem; }
-button { font: inherit; padding: .5rem 1.5rem; border: 0; border-radius: .4rem; background: #4b3f9e; color: #fff; cursor: pointer; }
-button:focus-visible, input:focus-visible { outline: 3px solid #e0a020; outline-offset: 2px; }
+/* Bright and friendly, and the office always fits the window: only the chat and the code box scroll inside themselves. */
+:root {
+  --ink: #2b2250; --soft: #5d5486; --paper: #fffdf7;
+  --purple: #7b4dff; --pink: #ff4f9a; --orange: #ff9f1c; --yellow: #ffd23f; --green: #2ec27e; --blue: #3a86ff; --teal: #00b4b4;
+  --rainbow: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; font: 17px/1.45 "Comic Neue", "Trebuchet MS", system-ui, sans-serif; color: var(--ink); background: #f3efff; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+button { font: inherit; font-weight: 700; padding: .55rem 1.4rem; border: 0; border-radius: 999px; background: var(--purple); color: #fff; cursor: pointer; box-shadow: 0 3px 0 #5631c9; }
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 #5631c9; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+input[type=text], input[type=password] { font: inherit; width: 100%; padding: .5rem .75rem; border: 2px solid #cfc4ff; border-radius: .6rem; background: #fff; color: var(--ink); }
+.error { color: #c2185b; font-weight: 700; min-height: 1.45em; margin: .2rem 0 .4rem; }
+
+/* The set-up and sign-up cards */
+.card-screen { width: min(34rem, 94vw); margin: auto; padding: 2rem 2.2rem; background: var(--paper); border-radius: 1.4rem; border-top: 10px solid transparent; border-image: var(--rainbow) 1; box-shadow: 0 10px 30px #7b4dff22; }
+.card-screen h1 { font-size: 2rem; background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: .5rem; }
+.card-screen label { display: block; font-weight: 700; margin-top: .8rem; }
+.lead { font-size: 1.1rem; color: var(--soft); }
+fieldset { border: 2px dashed #cfc4ff; border-radius: .8rem; margin: .6rem 0; padding: .4rem .8rem .7rem; }
+legend { font-weight: 700; padding: 0 .3rem; }
+fieldset label.choice { display: inline-flex; align-items: center; gap: .3rem; margin: .4rem .8rem 0 0; padding: .3rem .8rem; border-radius: 999px; background: #efeaff; font-weight: 700; cursor: pointer; }
+label.check { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+input[type=radio], input[type=checkbox] { accent-color: var(--purple); width: 1.1rem; height: 1.1rem; }
+
+/* The office: a bar on top, then three columns filling the rest of the window */
+#office:not([hidden]) { display: flex; flex-direction: column; height: 100vh; width: 100%; }
+.topbar { display: flex; align-items: center; gap: 1rem; padding: .6rem 1.2rem; background: var(--paper); border-bottom: 6px solid transparent; border-image: var(--rainbow) 1; }
+.topbar h1 { font-size: 1.6rem; color: var(--purple); }
+.badge { margin: 0 auto 0 0; padding: .2rem .8rem; border-radius: 999px; background: var(--yellow); font-weight: 700; }
+.help { background: var(--pink); box-shadow: 0 3px 0 #c2185b; font-size: 1.1rem; }
+.columns { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(20rem, 1.7fr) minmax(14rem, 1fr); gap: .9rem; padding: .9rem; }
+.column { min-height: 0; display: flex; flex-direction: column; gap: .5rem; padding: .8rem; background: var(--paper); border-radius: 1rem; box-shadow: 0 4px 14px #7b4dff1a; }
+.column h2 { font-size: 1.15rem; }
+.chat h2 { color: var(--blue); }
+.cheat h2 { color: var(--green); }
+#chat { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+#chat li { padding: .55rem .8rem; border-radius: 1rem 1rem 1rem .2rem; background: #e3efff; }
+.task { padding: .6rem .8rem; border-radius: .8rem; background: #fff4d6; border-left: 6px solid var(--orange); }
+.task h2 { color: #c46a00; }
+.task p { margin: .3rem 0 0; }
+.hint { color: var(--soft); font-style: italic; }
+.code-label { font-weight: 700; color: var(--purple); }
+
+/* The code box: the child types in a see-through textarea over its coloured copy */
+.editor { position: relative; flex: 1; min-height: 6rem; border-radius: .8rem; background: #1f1b3a; overflow: hidden; }
+.editor pre, .editor textarea { position: absolute; inset: 0; margin: 0; padding: .8rem 1rem; border: 0; font: 18px/1.5 "Fira Code", "DejaVu Sans Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; tab-size: 2; }
+.editor pre { color: #e8e6ff; pointer-events: none; }
+.editor textarea { resize: none; background: transparent; color: transparent; caret-color: #fff; }
+.editor textarea::selection { background: #ffffff40; }
+.sheet-card { padding: .6rem .8rem; border-radius: .8rem; background: #e6fbf0; }
+.sheet-card p { margin: .3rem 0; }
+.sheet-card pre { margin: 0; padding: .5rem .7rem; border-radius: .5rem; background: #1f1b3a; color: #e8e6ff; font: 16px/1.4 "Fira Code", "DejaVu Sans Mono", monospace; white-space: pre-wrap; }
+
+/* The rainbow: a colour for each kind of word, and for each depth of bracket */
+.tok-keyword { color: #ff6fb5; font-weight: 700; }
+.tok-name { color: #8fd3ff; }
+.tok-string { color: #7dff9b; }
+.tok-number { color: #ffb347; }
+.tok-symbol { color: #ffe066; }
+.tok-bracket.depth-0 { color: #4cc9ff; }
+.tok-bracket.depth-1 { color: #c77dff; }
+.tok-bracket.depth-2 { color: #ffd23f; }
+.tok-bracket.depth-3 { color: #ff8c42; }

@@ -1,0 +1,26 @@
+package bap.game;
+
+import java.util.List;
+
+/**
+ * What a player finds in their office: the task on the board, its hint, the cheat sheet for
+ * just that task, and the boss's words. The first task is the same for everyone for now.
+ */
+public record Office(String task, String hint, List<CheatSheetEntry> cheatSheet, String greeting, String helpLine) {
+    /** One line of the cheat sheet: what it is for, how it works, and an example. */
+    public record CheatSheetEntry(String title, String how, String example) {}
+
+    public static final String FIRST_TASK = "Make the robot say hello: print the words Hello, world!";
+    public static final String FIRST_HINT = "Hint: words you want to show go inside quote marks.";
+
+    /** The office of this player, on their first task. */
+    public static Office of(Player player) {
+        Language l = player.language();
+        return new Office(
+                FIRST_TASK,
+                player.hints() ? FIRST_HINT : null,
+                List.of(new CheatSheetEntry("Printing", l.printHow(), l.printExample())),
+                "Hi " + player.firstName() + "! Welcome to " + player.company() + ". I'm the boss. Your first job is on the board. Press Help any time you're stuck.",
+                "What part of the task is tricky, " + player.firstName() + "? Tell me and we'll work it out together.");
+    }
+}

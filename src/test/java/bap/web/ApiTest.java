@@ -1,0 +1,121 @@
+package bap.web;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import bap.App;
+import com.sun.net.httpserver.HttpServer;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.file.Path;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+/** The API over HTTP, on a server of its own with fresh data for each test. */
+class ApiTest {
+    private static final String KEY = "sk-ant-api03-test-key-0001";
+    private static final String SAM = "firstName=Sam&company=Rocket+Robots&language=PYTHON&hints=on";
+    private final HttpClient http = HttpClient.newHttpClient();
+    private HttpServer server;
+
+    @TempDir
+    Path data;
+
+    @BeforeEach
+    void start() throws Exception {
+        server = App.start(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), data);
+    }
+
+    @AfterEach
+    void stop() {
+        server.stop(0);
+    }
+
+    private HttpResponse<String> send(String method, String path, String form, String cookie) throws Exception {
+        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + server.getAddress().getPort() + path))
+                .method(method, HttpRequest.BodyPublishers.ofString(form))
+                .header("Content-Type", "application/x-www-form-urlencoded");
+        if (cookie != null) b.header("Cookie", cookie);
+        return http.send(b.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private HttpResponse<String> post(String path, String form) throws Exception {
+        return send("POST", path, form, null);
+    }
+
+    private HttpResponse<String> state(String cookie) throws Exception {
+        return send("GET", "/api/state", "", cookie);
+    }
+
+    @Test
+    void aNewServerHasNoKeyAndNoPlayer() throws Exception {
+        String body = state(null).body();
+        assertTrue(body.startsWith("{\"hasKey\":false,\"languages\":[{\"value\":\"BASIC\",\"label\":\"BASIC\"},"), body);
+        assertTrue(body.endsWith(",\"player\":null,\"office\":null}"), body);
+    }
+
+    @Test
+    void theKeyIsSavedOnceAndNeverSentBack() throws Exception {
+        assertEquals(200, post("/api/key", "key=" + KEY).statusCode());
+        String body = state(null).body();
+        assertTrue(body.startsWith("{\"hasKey\":true"));
+        assertFalse(body.contains(KEY));
+        HttpResponse<String> again = post("/api/key", "key=" + KEY);
+        assertEquals(409, again.statusCode());
+        assertEquals("{\"error\":\"This BaP already has its Claude API key.\"}", again.body());
+    }
+
+    @Test
+    void aKeyThatDoesNotLookLikeOneIsRefused() throws Exception {
+        HttpResponse<String> refused = post("/api/key", "key=hello");
+        assertEquals(400, refused.statusCode());
+        assertTrue(refused.body().contains("does not look like a Claude API key"));
+    }
+
+    @Test
+    void nobodySignsUpBeforeThereIsAKey() throws Exception {
+        assertEquals(403, post("/api/player", SAM).statusCode());
+    }
+
+    @Test
+    void aPlayerSignsUpAndIsKnownByTheirCookie() throws Exception {
+        post("/api/key", "key=" + KEY);
+        HttpResponse<String> signed = post("/api/player", SAM);
+        assertEquals(200, signed.statusCode());
+        String cookie = signed.headers().firstValue("Set-Cookie").orElseThrow().split(";")[0];
+        assertTrue(signed.body().contains("\"player\":{\"firstName\":\"Sam\",\"company\":\"Rocket Robots\",\"language\":\"PYTHON\",\"languageLabel\":\"Python\",\"hints\":true}"), signed.body());
+        String body = state(cookie).body();
+        assertTrue(body.contains("\"task\":\"Make the robot say hello: print the words Hello, world!\""), body);
+        assertTrue(body.contains("\"cheatSheet\":[{\"title\":\"Printing\""), body);
+        assertTrue(body.contains("\"greeting\":\"Hi Sam!"), body);
+    }
+
+    @Test
+    void aPlayerWithoutHintsIsSentNoHint() throws Exception {
+        post("/api/key", "key=" + KEY);
+        String body = post("/api/player", "firstName=Sam&company=Rocket+Robots&language=LISP").body();
+        assertTrue(body.contains("\"hint\":null"), body);
+        assertTrue(body.contains("\"hints\":false"), body);
+    }
+
+    @Test
+    void aSignUpThatBreaksARuleIsRefusedWithTheReason() throws Exception {
+        post("/api/key", "key=" + KEY);
+        HttpResponse<String> refused = post("/api/player", "firstName=Sam+Lee&company=Rocket+Robots&language=PYTHON");
+        assertEquals(400, refused.statusCode());
+        assertEquals("{\"error\":\"Just your first name, please: one word, like Sam.\"}", refused.body());
+    }
+
+    @Test
+    void anUnknownQuestionIsNotFound() throws Exception {
+        assertEquals(404, send("GET", "/api/nothing", "", null).statusCode());
+        assertEquals(404, send("POST", "/api/state", "", null).statusCode());
+    }
+}
