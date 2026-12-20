@@ -19,7 +19,10 @@ Every request starts as a story here, approved by the owner before any code is w
   `When they choose {word}`, `When they start`, `When they press Help`,
   `When they type <code> in the code box`, `Then the office says {string}`,
   `Then the boss greets them as {string}`, `Then the task reads {string}`,
-  `Then the cheat sheet shows how to print in {word}`. Every scenario starts on an app
+  `Then the cheat sheet shows how to print in {word}`. run-code.feature adds
+  `When they press Run`, `Then the output reads {string}`, `Then the task is [not] marked done`,
+  `Given they have finished the first task`. The runs are real Docker sandboxes, so the
+  machine running the tests needs Docker (`docker-test.sh` hands the container the host's). Every scenario starts on an app
   that has its key (`Hooks`); the test app keeps its data in a throwaway folder.
 - **Screens.** A scenario tagged `@screen-<name>` that ends `Then the screen reads cleanly`
   saves `build/screens/<name>.png` and fails if the screen scrolls or shows "undefined",

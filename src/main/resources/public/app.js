@@ -64,6 +64,7 @@ function renderOffice(player, office) {
   $('task-text').textContent = office.task;
   $('task-hint').textContent = office.hint || '';
   $('task-hint').hidden = !office.hint;
+  markDone(office.done);
   const sheet = $('cheat-sheet');
   sheet.replaceChildren();
   for (const entry of office.cheatSheet) {
@@ -83,6 +84,29 @@ function renderOffice(player, office) {
   $('help').onclick = () => say(office.helpLine);
   Colours.paint($('code-colours'), $('code').value, language);
   show('office');
+}
+
+function markDone(done) {
+  $('task-done').hidden = !done;
+  document.querySelector('.task').classList.toggle('finished', done);
+}
+
+async function run() {
+  $('run').disabled = true;
+  $('running').hidden = false;
+  try {
+    const answer = await ask('POST', 'api/run', { code: $('code').value });
+    if (!answer.ok) { say(answer.body.error); return; }
+    const r = answer.body;
+    $('output').textContent = r.output;
+    $('problem').textContent = r.problem || '';
+    $('problem').hidden = !r.problem;
+    markDone(r.done);
+    say(r.boss);
+  } finally {
+    $('run').disabled = false;
+    $('running').hidden = true;
+  }
 }
 
 function nameProblem(name) {
@@ -113,6 +137,7 @@ $('signup-form').addEventListener('submit', async (e) => {
   render(answer.body);
 });
 
+$('run').addEventListener('click', run);
 $('code').addEventListener('input', (e) => Colours.paint($('code-colours'), e.target.value, language));
 // The coloured copy scrolls with the box the child types in.
 $('code').addEventListener('scroll', (e) => {

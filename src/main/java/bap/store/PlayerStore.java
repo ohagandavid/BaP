@@ -25,16 +25,22 @@ public final class PlayerStore {
     /** Saves a new player and gives back their id, which their browser keeps. */
     public String add(Player player) throws IOException {
         String id = UUID.randomUUID().toString();
+        save(id, player);
+        return id;
+    }
+
+    /** Saves the player under their id, over what was saved before. */
+    public void save(String id, Player player) throws IOException {
         Properties p = new Properties();
         p.setProperty("firstName", player.firstName());
         p.setProperty("company", player.company());
         p.setProperty("language", player.language().name());
         p.setProperty("hints", Boolean.toString(player.hints()));
+        p.setProperty("firstTaskDone", Boolean.toString(player.firstTaskDone()));
         Files.createDirectories(dir);
         try (Writer out = Files.newBufferedWriter(dir.resolve(id + ".properties"), StandardCharsets.UTF_8)) {
             p.store(out, "A BaP player");
         }
-        return id;
     }
 
     /** The player with this id, if there is one. An id that is not one of ours finds nobody. */
@@ -47,6 +53,7 @@ public final class PlayerStore {
             p.load(in);
         }
         return Optional.of(new Player(p.getProperty("firstName"), p.getProperty("company"),
-                Language.of(p.getProperty("language")), Boolean.parseBoolean(p.getProperty("hints"))));
+                Language.of(p.getProperty("language")), Boolean.parseBoolean(p.getProperty("hints")),
+                Boolean.parseBoolean(p.getProperty("firstTaskDone"))));
     }
 }

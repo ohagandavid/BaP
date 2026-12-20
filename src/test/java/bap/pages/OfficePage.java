@@ -41,6 +41,29 @@ public final class OfficePage {
         return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Help"));
     }
 
+    public Locator output() {
+        return page.getByTestId("output");
+    }
+
+    public Locator problem() {
+        return page.getByTestId("problem");
+    }
+
+    public Locator taskDone() {
+        return page.getByTestId("task-done");
+    }
+
+    /** Presses Run and waits until the run has finished and the button is back. */
+    public void pressRun() {
+        Locator run = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Run"));
+        int said = chat().getByRole(AriaRole.LISTITEM).count();
+        run.click();
+        // Every press of Run ends with the boss saying something; that line marks the run's end.
+        // A run may take the sandbox's 5 seconds plus a container's start, past the usual 5 s wait.
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(chat().getByRole(AriaRole.LISTITEM))
+                .hasCount(said + 1, new com.microsoft.playwright.assertions.LocatorAssertions.HasCountOptions().setTimeout(20_000));
+    }
+
     public void pressHelp() {
         helpButton().click();
     }

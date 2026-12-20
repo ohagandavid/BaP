@@ -118,4 +118,49 @@ class ApiTest {
         assertEquals(404, send("GET", "/api/nothing", "", null).statusCode());
         assertEquals(404, send("POST", "/api/state", "", null).statusCode());
     }
+
+    private String signedUp(String language) throws Exception {
+        post("/api/key", "key=" + KEY);
+        return post("/api/player", "firstName=Sam&company=Rocket+Robots&language=" + language)
+                .headers().firstValue("Set-Cookie").orElseThrow().split(";")[0];
+    }
+
+    private String run(String cookie, String code) throws Exception {
+        return send("POST", "/api/run", "code=" + java.net.URLEncoder.encode(code, java.nio.charset.StandardCharsets.UTF_8), cookie).body();
+    }
+
+    @Test
+    void nobodyRunsCodeBeforeSigningUp() throws Exception {
+        assertEquals(403, send("POST", "/api/run", "code=print(1)", null).statusCode());
+    }
+
+    @Test
+    void runningHelloWorldFinishesTheTaskAndIsSaved() throws Exception {
+        String sam = signedUp("PYTHON");
+        String body = run(sam, "print('Hello, world!')");
+        assertEquals("{\"output\":\"Hello, world!\\n\",\"problem\":null,\"done\":true,\"boss\":\"Well done, Sam! The robot said hello. Task finished!\"}", body);
+        assertTrue(state(sam).body().contains("\"done\":true}"), "the office remembers");
+        assertTrue(run(sam, "print('Hi')").contains("\"done\":true"), "a finished task stays finished");
+        assertTrue(run(sam, "print('Hello, world!')").contains("\"done\":true"), "finishing it again changes nothing");
+    }
+
+    @Test
+    void aMistakeIsExplainedAndDoesNotFinishTheTask() throws Exception {
+        String body = run(signedUp("PYTHON"), "print('Hello, world!'");
+        assertTrue(body.contains("\"problem\":\"There is a bracket that is never closed."), body);
+        assertTrue(body.contains("\"done\":false"), body);
+    }
+
+    @Test
+    void emptyCodeIsNotRun() throws Exception {
+        String body = run(signedUp("PYTHON"), "  \n");
+        assertTrue(body.contains("\"boss\":\"Type some code in the code box first, Sam, then press Run.\""), body);
+        assertTrue(send("POST", "/api/run", "", signedUp("PYTHON")).body().contains("Type some code"));
+    }
+
+    @Test
+    void aLanguageNotReadyYetSaysSo() throws Exception {
+        String body = run(signedUp("BASIC"), "PRINT \"Hello, world!\"");
+        assertTrue(body.contains("\"boss\":\"BASIC is coming soon, Sam!"), body);
+    }
 }

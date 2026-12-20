@@ -51,7 +51,7 @@
       </section>
       <section class="column code" data-testid="code-column">
         <div class="task" role="region" aria-label="Your task">
-          <h2 id="task-title">Your task</h2>
+          <h2 id="task-title">Your task <span id="task-done" class="done-mark" data-testid="task-done" hidden>✓ Done!</span></h2>
           <p id="task-text"></p>
           <p id="task-hint" class="hint" data-testid="hint"></p>
         </div>
@@ -59,6 +59,14 @@
         <div class="editor">
           <pre id="code-colours" data-testid="code-colours" aria-hidden="true"></pre>
           <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+        <div class="run-row">
+          <button type="button" id="run" class="run">▶ Run</button>
+          <span id="running" class="running" hidden>Running…</span>
+        </div>
+        <div class="output" role="region" aria-label="Output">
+          <pre id="output" data-testid="output"></pre>
+          <p id="problem" class="problem" data-testid="problem" hidden></p>
         </div>
       </section>
       <section class="column cheat" data-testid="cheat-column">
