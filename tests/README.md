@@ -7,18 +7,29 @@ Every request starts as a story here, approved by the owner before any code is w
 - `tests/stories/*.feature` are Gherkin stories in a user's words. `RunStoriesTest`
   (`src/test/java/bap/`) plays them all with Cucumber-JVM on JUnit 5.
 - Step definitions live in `src/test/java/bap/steps/`, one class per area
-  (`CounterSteps`). PicoContainer hands each step class the scenario's `World` (its
+  (`SetupSteps` for the API key, `OfficeSteps` for sign-up and the office, `ScreenSteps`). PicoContainer hands each step class the scenario's `World` (its
   browser context and page).
 - `Hooks` gives every scenario a fresh browser context in one shared headless Chromium,
   traced; a failed scenario's trace is saved as `build/traces/<scenario-name>.zip`.
-- Known steps: `Given the test user opens the app`, `When they click Count {int} time(s)`,
-  `When they type their name`, `Then the page says {string}`,
-  `Then the page greets them by name`. Reuse them, and write new ones in the same voice.
+- Known steps (new-player.feature): `Given the app has no Claude API key yet`,
+  `Given a new player opens the app`, `When they give {string} as the Claude API key`,
+  `When they give a Claude API key`, `When the app is restarted`,
+  `Given {word} has started {string} in {word}` (a name, a company and a language),
+  `When they give their first name as {string} [and name their company {string}]`,
+  `When they choose {word}`, `When they start`, `When they press Help`,
+  `When they type <code> in the code box`, `Then the office says {string}`,
+  `Then the boss greets them as {string}`, `Then the task reads {string}`,
+  `Then the cheat sheet shows how to print in {word}`. Every scenario starts on an app
+  that has its key (`Hooks`); the test app keeps its data in a throwaway folder.
+- **Screens.** A scenario tagged `@screen-<name>` that ends `Then the screen reads cleanly`
+  saves `build/screens/<name>.png` and fails if the screen scrolls or shows "undefined",
+  "null" or "NaN". Look at the picture after a visible change. Reuse them, and write new
+  steps in the same voice.
 
 ## Page objects
 
-Steps and tests reach the page through `src/test/java/bap/pages/` (such as
-`CounterPage`), which only the designer changes. Locators go by role, label, text or test id.
+Steps and tests reach the page through `src/test/java/bap/pages/` (`SetupPage`, `SignupPage`,
+`OfficePage`, and `Window` for the whole window), which only the designer changes. Locators go by role, label, text or test id.
 
 ## Unit tests
 

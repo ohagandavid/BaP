@@ -13,6 +13,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -42,7 +43,7 @@ class AppTest {
         HttpResponse<String> page = get("");
         assertEquals(200, page.statusCode());
         assertEquals("text/html; charset=utf-8", type(page));
-        assertTrue(page.body().contains("<title>BaP</title>"), "the page is the app's own");
+        assertTrue(page.body().contains("<title>Build a Programmer</title>"), "the page is the app's own");
     }
 
     @Test
@@ -88,13 +89,27 @@ class AppTest {
     }
 
     @Test
+    void theDataFolderIsTheBapDataVariableOrDotBapAtHome() {
+        assertEquals(Path.of("/srv/bap"), App.dataDir(Map.of("BAP_DATA", "/srv/bap"), "/home/sam"));
+        assertEquals(Path.of("/home/sam/.bap"), App.dataDir(Map.of(), "/home/sam"));
+    }
+
+    @Test
+    void theApiIsServedUnderApi() throws Exception {
+        HttpResponse<String> state = get("api/state");
+        assertEquals(200, state.statusCode());
+        assertEquals("application/json; charset=utf-8", type(state));
+    }
+
+    @Test
     void runStartsTheServerAndSaysWhereItIs() throws Exception {
         ByteArrayOutputStream said = new ByteArrayOutputStream();
         // port 0 takes a free port, so this server never meets the one the other tests use
-        HttpServer server = App.run(new String[] {"0"}, Map.of(), new PrintStream(said, true, StandardCharsets.UTF_8));
+        HttpServer server = App.run(new String[] {"0"}, System.getenv(), new PrintStream(said, true, StandardCharsets.UTF_8));
         try {
             int port = server.getAddress().getPort();
-            assertEquals("BaP on http://localhost:" + port + "/", said.toString(StandardCharsets.UTF_8).trim());
+            String data = App.dataDir(System.getenv(), System.getProperty("user.home")).toString();
+            assertEquals("BaP on http://localhost:" + port + "/ (data in " + data + ")", said.toString(StandardCharsets.UTF_8).trim());
             HttpRequest request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/")).build();
             assertEquals(200, http.send(request, HttpResponse.BodyHandlers.ofString()).statusCode());
         } finally {

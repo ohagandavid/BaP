@@ -7,4 +7,6 @@ import com.microsoft.playwright.Page;
 public class World {
     BrowserContext context;
     Page page;
+    /** The Claude API key this scenario gave the app, if it gave one. */
+    String givenKey;
 }

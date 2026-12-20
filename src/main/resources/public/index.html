@@ -3,20 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BaP</title>
+  <title>Build a Programmer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>BaP</h1>
-    <p>
-      <label for="name">Your name</label>
-      <input id="name" type="text" autocomplete="name">
-    </p>
-    <p id="greeting" role="status">Hello!</p>
-    <button type="button" id="count">Count</button>
-    <p id="total" data-testid="total">Not counted yet.</p>
+  <!-- Only one of the three screens shows at a time; app.js picks it from what the server says. -->
+  <main id="setup" class="card-screen" hidden>
+    <h1>Set up Build a Programmer</h1>
+    <p>A grown-up does this once. Paste a Claude API key (from console.anthropic.com).
+      BaP keeps it on this computer for every player and never shows it again.</p>
+    <form id="key-form" novalidate>
+      <label for="key">Claude API key</label>
+      <input id="key" name="key" type="password" autocomplete="off" spellcheck="false" required>
+      <p id="key-error" class="error" role="alert" data-testid="key-error"></p>
+      <button type="submit">Save key</button>
+    </form>
   </main>
+
+  <main id="signup" class="card-screen" hidden>
+    <h1>Build a Programmer</h1>
+    <p class="lead">Start your own software company! The boss will give you programming jobs.</p>
+    <form id="signup-form" novalidate>
+      <label for="first-name">Your first name</label>
+      <input id="first-name" name="firstName" type="text" autocomplete="given-name" maxlength="20" required>
+      <p id="name-error" class="error" role="alert" data-testid="name-error"></p>
+      <label for="company">Your company's name</label>
+      <input id="company" name="company" type="text" autocomplete="off" maxlength="40" required>
+      <fieldset id="languages">
+        <legend>Language</legend>
+      </fieldset>
+      <label class="check"><input id="hints" name="hints" type="checkbox" checked> Give me hints</label>
+      <p id="signup-error" class="error" role="alert"></p>
+      <button type="submit">Start my company</button>
+    </form>
+  </main>
+
+  <div id="office" hidden>
+    <header class="topbar">
+      <h1 id="company-name" data-testid="company-name"></h1>
+      <p id="badge" class="badge"></p>
+      <button type="button" id="help" class="help">Help</button>
+    </header>
+    <div class="columns">
+      <section class="column chat" data-testid="chat-column">
+        <h2>Chat with the boss</h2>
+        <ol id="chat" role="log" aria-label="Chat with the boss"></ol>
+      </section>
+      <section class="column code" data-testid="code-column">
+        <div class="task" role="region" aria-label="Your task">
+          <h2 id="task-title">Your task</h2>
+          <p id="task-text"></p>
+          <p id="task-hint" class="hint" data-testid="hint"></p>
+        </div>
+        <label for="code" class="code-label">Your code</label>
+        <div class="editor">
+          <pre id="code-colours" data-testid="code-colours" aria-hidden="true"></pre>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+      </section>
+      <section class="column cheat" data-testid="cheat-column">
+        <h2>Cheat sheet</h2>
+        <div id="cheat-sheet" role="region" aria-label="Cheat sheet"></div>
+      </section>
+    </div>
+  </div>
+  <script src="colours.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

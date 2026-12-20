@@ -6,7 +6,10 @@ packages its row may build on**, which are always rows above it.
 
 | Package       | Holds                                                              | May build on | Serves the web |
 |---------------|--------------------------------------------------------------------|--------------|----------------|
-| `bap` | the server: `App` serves the pages in `src/main/resources/public/` | nothing      | yes            |
+| `bap.game`    | the rules: names, languages, the API key's form, the office and its first task, the boss's set lines | nothing | no |
+| `bap.store`   | what is kept between runs: the Claude API key and the players' saves, in the data folder | `bap.game` | no |
+| `bap.web`     | the page's questions under `/api/`, answered in JSON              | `bap.game`, `bap.store` | yes |
+| `bap`         | the server: `App` serves the pages in `src/main/resources/public/` and hands `/api/` to `bap.web` | `bap.store`, `bap.web` | yes |
 
 **This table is the plan, and a test reads it.** To add a part of the app, add its row and
 its package (`bap.<part>`); to let a package use another, name it under "May build
