@@ -41,8 +41,4 @@ public record Office(String task, String hint, List<CheatSheetEntry> cheatSheet,
         return "Type some code in the code box first, " + player.firstName() + ", then press Run.";
     }
 
-    /** What the boss says when the player's language cannot run yet. */
-    public static String comingSoon(Player player) {
-        return player.language().label() + " is coming soon, " + player.firstName() + "! I'm still setting up its computer. Your code is safe in the box.";
-    }
 }

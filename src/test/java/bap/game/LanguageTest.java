@@ -18,7 +18,7 @@ class LanguageTest {
         assertEquals("PRINT \"Hi there\"", Language.BASIC.printExample());
         assertEquals("System.out.println(\"Hi there\");", Language.JAVA.printExample());
         assertEquals("print(\"Hi there\")", Language.PYTHON.printExample());
-        assertEquals("(print \"Hi there\")", Language.LISP.printExample());
+        assertEquals("(princ \"Hi there\")", Language.LISP.printExample());
     }
 
     @Test

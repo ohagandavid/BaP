@@ -158,9 +158,12 @@ class ApiTest {
         assertTrue(send("POST", "/api/run", "", signedUp("PYTHON")).body().contains("Type some code"));
     }
 
+
     @Test
-    void aLanguageNotReadyYetSaysSo() throws Exception {
-        String body = run(signedUp("BASIC"), "PRINT \"Hello, world!\"");
-        assertTrue(body.contains("\"boss\":\"BASIC is coming soon, Sam!"), body);
+    void javaLinesAreWrappedAndTheirMistakesExplainedInJavasName() throws Exception {
+        String sam = signedUp("JAVA");
+        assertTrue(run(sam, "System.out.println(\"Hello, world!\");").contains("\"done\":true"));
+        String body = run(sam, "System.out.prnt(\"Hi\");");
+        assertTrue(body.contains("\"problem\":\"Java does not know the word prnt. Check its spelling.\""), body);
     }
 }

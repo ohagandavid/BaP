@@ -134,7 +134,7 @@ public class OfficeSteps {
             case "Python" -> "print(\"Hi there\")";
             case "BASIC" -> "PRINT \"Hi there\"";
             case "Java" -> "System.out.println(\"Hi there\");";
-            default -> "(print \"Hi there\")";
+            default -> "(princ \"Hi there\")";
         };
         assertThat(office().cheatSheet()).containsText("Printing");
         assertThat(office().cheatSheet()).containsText(example);

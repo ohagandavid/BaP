@@ -4,8 +4,8 @@ Feature: The player runs their code and finishes their first task
   printed shows under the code box, in the middle column, so the office still fits the
   window. When the code prints exactly what the task asks for, the task is done and the
   boss says well done; when it goes wrong, the player sees the error in a sentence a child
-  can follow, and the boss offers help without giving the answer. This story runs Python;
-  BASIC, Java and Lisp follow in the next story, and until then the boss says so.
+  can follow, and the boss offers help without giving the answer. This story ran Python
+  first; more-languages.feature brings BASIC, Java and Lisp.
 
   Scenario: The player's code runs and they see what it printed
     Given Sam has started "Rocket Robots" in Python
@@ -51,12 +51,6 @@ Feature: The player runs their code and finishes their first task
     Given Sam has started "Rocket Robots" in Python
     When they press Run
     Then the boss asks them to type some code first
-
-  Scenario: Languages not yet ready say so
-    Given Sam has started "Rocket Robots" in BASIC
-    When they type PRINT "Hello, world!" in the code box
-    And they press Run
-    Then the boss says BASIC is coming soon
 
   Scenario: A finished task stays finished
     Given Sam has started "Rocket Robots" in Python

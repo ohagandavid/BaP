@@ -51,8 +51,7 @@ class OfficeTest {
     }
 
     @Test
-    void theBossAsksForCodeAndSaysWhichLanguagesAreComing() {
+    void theBossAsksForCodeBeforeARun() {
         assertEquals("Type some code in the code box first, Sam, then press Run.", Office.typeFirst(SAM));
-        assertTrue(Office.comingSoon(new Player("Sam", "Rocket Robots", Language.BASIC, true, false)).startsWith("BASIC is coming soon, Sam!"));
     }
 }
