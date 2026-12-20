@@ -6,7 +6,7 @@ const Colours = (() => {
     PYTHON: ['print', 'input', 'if', 'elif', 'else', 'for', 'while', 'in', 'def', 'return', 'and', 'or', 'not', 'True', 'False', 'None'],
     BASIC: ['PRINT', 'INPUT', 'LET', 'IF', 'THEN', 'ELSE', 'FOR', 'TO', 'NEXT', 'GOTO', 'GOSUB', 'RETURN', 'END', 'AND', 'OR', 'NOT'],
     JAVA: ['System', 'out', 'println', 'print', 'public', 'class', 'static', 'void', 'int', 'String', 'if', 'else', 'for', 'while', 'return', 'new', 'true', 'false'],
-    LISP: ['print', 'defun', 'let', 'if', 'cond', 'loop', 'setq', 'list', 'car', 'cdr', 't', 'nil'],
+    LISP: ['princ', 'print', 'defun', 'let', 'if', 'cond', 'loop', 'setq', 'list', 'car', 'cdr', 't', 'nil'],
   };
   const OPEN = '([{', CLOSE = ')]}';
   const DEPTHS = 4;

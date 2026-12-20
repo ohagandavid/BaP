@@ -90,12 +90,8 @@ public final class Api {
             send(exchange, 200, ran("", null, player.firstTaskDone(), Office.typeFirst(player)));
             return;
         }
-        if (!sandbox.runs(player.language())) {
-            send(exchange, 200, ran("", null, player.firstTaskDone(), Office.comingSoon(player)));
-            return;
-        }
         Run run = sandbox.run(player.language(), code);
-        String problem = Explain.run(run.errors(), run.exitCode(), Sandbox.SECONDS);
+        String problem = Explain.run(player.language(), run.errors(), run.exitCode(), Sandbox.SECONDS);
         Check check = Check.firstTask(run.output());
         if (problem == null && check == Check.DONE && !player.firstTaskDone()) {
             player = player.finishedFirstTask();

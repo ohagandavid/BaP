@@ -82,8 +82,19 @@ public class RunSteps {
         assertThat(office().chat()).containsText("Type some code in the code box first");
     }
 
-    @Then("the boss says {word} is coming soon")
-    public void comingSoon(String language) {
-        assertThat(office().chat()).containsText(language + " is coming soon");
+
+    @Then("the output says there is a quote mark that is never closed")
+    public void quoteNeverClosed() {
+        assertThat(office().problem()).hasText("There is a quote mark that is never closed. Words need a quote mark at each end.");
+    }
+
+    @Then("the output says a line is missing its semicolon")
+    public void missingSemicolon() {
+        assertThat(office().problem()).containsText("A line is missing its semicolon");
+    }
+
+    @Then("the output says {word} does not know the word {word}")
+    public void unknownWord(String language, String word) {
+        assertThat(office().problem()).hasText(language + " does not know the word " + word + ". Check its spelling.");
     }
 }
