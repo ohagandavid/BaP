@@ -122,4 +122,13 @@ class AppTest {
         // main keeps its server to itself, so this one runs until the tests' JVM ends, as the app does
         assertDoesNotThrow(() -> App.main(new String[] {"0"}));
     }
+
+    @Test
+    void theBossTalksToTheRealClaudeAndReadsTheKeyWhenAsked(@org.junit.jupiter.api.io.TempDir Path data) throws Exception {
+        assertEquals("https://api.anthropic.com", App.CLAUDE);
+        bap.store.KeyStore keys = new bap.store.KeyStore(data);
+        org.junit.jupiter.api.Assertions.assertThrows(java.io.UncheckedIOException.class, () -> App.readKey(keys));
+        keys.save("sk-ant-api03-test-key-0001");
+        assertEquals("sk-ant-api03-test-key-0001", App.readKey(keys));
+    }
 }

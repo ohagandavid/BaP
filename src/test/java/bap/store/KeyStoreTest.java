@@ -31,6 +31,7 @@ class KeyStoreTest {
         new KeyStore(data).save(" " + KEY + " ");
         Path file = data.resolve(KeyStore.FILE);
         assertEquals(KEY, Files.readString(file));
+        assertEquals(KEY, new KeyStore(data).read());
         assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(file)));
     }
 

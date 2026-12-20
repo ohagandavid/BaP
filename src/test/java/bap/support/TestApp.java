@@ -1,6 +1,7 @@
 package bap.support;
 
 import bap.App;
+import bap.boss.FakeClaude;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -28,7 +29,7 @@ public final class TestApp {
                     data = Files.createTempDirectory("bap-test-data");
                     data.toFile().deleteOnExit();
                 }
-                server = App.start(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), data);
+                server = App.start(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), data, FakeClaude.get().url());
             } catch (IOException e) {
                 throw new UncheckedIOException("The app did not start", e);
             }

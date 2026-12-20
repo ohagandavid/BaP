@@ -9,8 +9,9 @@ packages its row may build on**, which are always rows above it.
 | `bap.game`    | the rules: names, languages, the API key's form, the office and its first task, the boss's set lines | nothing | no |
 | `bap.store`   | what is kept between runs: the Claude API key and the players' saves, in the data folder | `bap.game` | no |
 | `bap.sandbox` | running a player's code in a throwaway Docker container          | `bap.game` | no |
-| `bap.web`     | the page's questions under `/api/`, answered in JSON              | `bap.game`, `bap.store`, `bap.sandbox` | yes |
-| `bap`         | the server: `App` serves the pages in `src/main/resources/public/` and hands `/api/` to `bap.web` | `bap.store`, `bap.sandbox`, `bap.web` | yes |
+| `bap.boss`    | talking to Claude, through Anthropic's Java SDK                   | `bap.game` | no |
+| `bap.web`     | the page's questions under `/api/`, answered in JSON              | `bap.game`, `bap.store`, `bap.sandbox`, `bap.boss` | yes |
+| `bap`         | the server: `App` serves the pages in `src/main/resources/public/` and hands `/api/` to `bap.web` | `bap.store`, `bap.sandbox`, `bap.boss`, `bap.web` | yes |
 
 **This table is the plan, and a test reads it.** To add a part of the app, add its row and
 its package (`bap.<part>`); to let a package use another, name it under "May build

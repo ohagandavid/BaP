@@ -1,5 +1,6 @@
 package bap;
 
+import bap.boss.Claude;
 import bap.sandbox.Sandbox;
 import bap.store.KeyStore;
 import bap.store.PlayerStore;
@@ -39,7 +40,7 @@ public final class App {
     /** What main does, with the environment and the output handed in, so a test can call it and stop the server. */
     static HttpServer run(String[] args, Map<String, String> env, PrintStream out) throws IOException {
         Path data = dataDir(env, System.getProperty("user.home"));
-        HttpServer server = start(new InetSocketAddress(Integer.parseInt(port(args, env))), data);
+        HttpServer server = start(new InetSocketAddress(Integer.parseInt(port(args, env))), data, CLAUDE);
         out.println("BaP on http://localhost:" + server.getAddress().getPort() + "/ (data in " + data + ")");
         return server;
     }
@@ -55,14 +56,31 @@ public final class App {
         return given != null ? Path.of(given) : Path.of(home, ".bap");
     }
 
-    /** Starts serving at the address with its data in the folder; port 0 takes a free port (the tests do), read back from getAddress(). */
-    public static HttpServer start(InetSocketAddress address, Path data) throws IOException {
+    /** Where Claude is. */
+    static final String CLAUDE = "https://api.anthropic.com";
+
+    /**
+     * Starts serving at the address with its data in the folder, talking to Claude at the
+     * address given (the tests give a stand-in); port 0 takes a free port (the tests do), read
+     * back from getAddress().
+     */
+    public static HttpServer start(InetSocketAddress address, Path data, String claude) throws IOException {
+        KeyStore keys = new KeyStore(data);
         HttpServer server = HttpServer.create(address, 0);
         server.createContext("/", App::serve);
-        server.createContext("/api/", new Api(new KeyStore(data), new PlayerStore(data), new Sandbox())::handle);
+        server.createContext("/api/", new Api(keys, new PlayerStore(data), new Sandbox(), new Claude(claude, () -> readKey(keys)))::handle);
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         server.start();
         return server;
+    }
+
+    /** The key, read when the boss is asked something (a player can only be asking once there is one). */
+    static String readKey(KeyStore keys) {
+        try {
+            return keys.read();
+        } catch (IOException e) {
+            throw new java.io.UncheckedIOException("The Claude API key could not be read", e);
+        }
     }
 
     private static void serve(HttpExchange exchange) throws IOException {

@@ -48,6 +48,11 @@
       <section class="column chat" data-testid="chat-column">
         <h2>Chat with the boss</h2>
         <ol id="chat" role="log" aria-label="Chat with the boss"></ol>
+        <form id="ask-form" class="ask" novalidate>
+          <label for="ask" class="visually-hidden">Ask the boss</label>
+          <input id="ask" type="text" placeholder="Ask the boss…" autocomplete="off" maxlength="500">
+          <button type="submit" id="send">Send</button>
+        </form>
       </section>
       <section class="column code" data-testid="code-column">
         <div class="task" role="region" aria-label="Your task">
