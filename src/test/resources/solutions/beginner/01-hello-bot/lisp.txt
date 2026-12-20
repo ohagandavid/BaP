@@ -1,0 +1,60 @@
+=== 1
+(princ "Hello, world!") (terpri)
+=== 2
+(princ "I am Bolt") (terpri)
+=== 3
+(princ "Hello") (terpri)
+(princ "I am Bolt") (terpri)
+=== 4
+(princ "What do robots eat for a snack?") (terpri)
+(princ "Computer chips!") (terpri)
+=== 5
+(princ "********") (terpri)
+(princ "* BOLT *") (terpri)
+(princ "********") (terpri)
+=== 6
+(princ 7) (terpri)
+=== 7
+(princ (+ 12 30)) (terpri)
+=== 8
+(princ (- 90 25)) (terpri)
+=== 9
+(princ (* 8 7)) (terpri)
+=== 10
+(princ (* 24 60 60)) (terpri)
+=== 11
+(princ (* (+ 2 3) 4)) (terpri)
+=== 12
+(princ "2 + 2") (terpri)
+(princ (+ 2 2)) (terpri)
+=== 13
+(princ "Battery: ") (princ (+ 50 25)) (terpri)
+=== 14
+(princ "3 + 4 = ") (princ (+ 3 4)) (terpri)
+=== 15
+(princ "Bolt has ") (princ (* 4 5)) (princ " fingers") (terpri)
+=== 16
+(princ 3) (terpri)
+(princ 2) (terpri)
+(princ 1) (terpri)
+(princ "Go!") (terpri)
+=== 17
+; This makes Bolt talk about notes.
+(princ "Notes are for people") (terpri)
+=== 18
+(princ "+-----+") (terpri)
+(princ "| o o |") (terpri)
+(princ "|  ^  |") (terpri)
+(princ "| --- |") (terpri)
+(princ "+-----+") (terpri)
+=== 19
+(princ "Morning: ") (princ 12) (terpri)
+(princ "Afternoon: ") (princ 30) (terpri)
+(princ "Total: ") (princ (+ 12 30)) (terpri)
+=== 20
+; Bolt's welcome speech.
+(princ "Hello, I am Bolt") (terpri)
+(princ "Welcome to our company") (terpri)
+(princ "I can do sums") (terpri)
+(princ "6 x 7 = ") (princ (* 6 7)) (terpri)
+(princ "Goodbye!") (terpri)

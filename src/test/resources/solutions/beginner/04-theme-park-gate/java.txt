@@ -1,0 +1,160 @@
+=== 1
+int height = 130;
+if (height > 120) {
+    System.out.println("You can ride");
+}
+=== 2
+int height = 110;
+if (height > 120) {
+    System.out.println("You can ride");
+}
+System.out.println("Next please");
+=== 3
+int height = 110;
+if (height > 120) {
+    System.out.println("You can ride");
+} else {
+    System.out.println("Sorry, too small");
+}
+=== 4
+int height = 150;
+System.out.println("Height: " + height);
+if (height > 120) {
+    System.out.println("You can ride");
+} else {
+    System.out.println("Sorry, too small");
+}
+=== 5
+int age = 4;
+if (age < 6) {
+    System.out.println("All aboard");
+} else {
+    System.out.println("Too big for this one");
+}
+=== 6
+int visitor = 100;
+if (visitor == 100) {
+    System.out.println("You win a prize");
+} else {
+    System.out.println("Welcome");
+}
+=== 7
+int day = 3;
+if (day != 7) {
+    System.out.println("The ghost train is open");
+} else {
+    System.out.println("The ghost train is shut");
+}
+=== 8
+int tokens = 5;
+if (tokens >= 5) {
+    System.out.println("Enjoy the ride");
+} else {
+    System.out.println("Not enough tokens");
+}
+=== 9
+int friends = 6;
+if (friends <= 4) {
+    System.out.println("Hop in");
+} else {
+    System.out.println("Too many of you");
+}
+=== 10
+int height = 125;
+if (height > 120) {
+    System.out.println("You can ride");
+    System.out.println("Hold on tight");
+} else {
+    System.out.println("Sorry, too small");
+}
+=== 11
+int money = 20;
+int cost = 8 * 3;
+if (cost > money) {
+    System.out.println("Not enough money");
+} else {
+    System.out.println("Here are your tickets");
+}
+=== 12
+int money = 30;
+int cost = 8 * 3;
+if (money >= cost) {
+    int change = money - cost;
+    System.out.println("Change: " + change);
+} else {
+    System.out.println("Not enough money");
+}
+=== 13
+int riders = 0;
+int height = 140;
+if (height > 120) {
+    riders = riders + 1;
+}
+System.out.println("Riders: " + riders);
+=== 14
+int amy = 140;
+int ben = 100;
+int cal = 125;
+int riders = 0;
+if (amy > 120) {
+    riders = riders + 1;
+}
+if (ben > 120) {
+    riders = riders + 1;
+}
+if (cal > 120) {
+    riders = riders + 1;
+}
+System.out.println("Riders: " + riders);
+=== 15
+int coins = 12;
+if (coins >= 10) {
+    coins = coins - 10;
+    System.out.println("Fast pass bought");
+}
+System.out.println("Coins left: " + coins);
+=== 16
+int coins = 7;
+if (coins >= 10) {
+    coins = coins - 10;
+    System.out.println("Fast pass bought");
+}
+System.out.println("Coins left: " + coins);
+=== 17
+int water = 25;
+int rocket = 18;
+if (water < rocket) {
+    System.out.println("Go to the water ride");
+} else {
+    System.out.println("Go to the rocket ride");
+}
+=== 18
+int best = 40;
+int score = 55;
+if (score > best) {
+    best = score;
+}
+System.out.println("Best: " + best);
+=== 19
+int best = 40;
+int score = 30;
+if (score > best) {
+    best = score;
+}
+System.out.println("Best: " + best);
+=== 20
+int height = 135;
+int tokens = 6;
+System.out.println("Welcome to Funland");
+if (height > 120) {
+    System.out.println("Tall enough");
+} else {
+    System.out.println("Too small");
+}
+if (tokens >= 5) {
+    System.out.println("Enough tokens");
+    tokens = tokens - 5;
+} else {
+    System.out.println("Not enough tokens");
+}
+System.out.println("Tokens left: " + tokens);

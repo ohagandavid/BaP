@@ -1,0 +1,123 @@
+=== 1
+int cups = 10;
+System.out.println(cups);
+cups = 8;
+System.out.println(cups);
+=== 2
+int sold = 0;
+sold = sold + 1;
+System.out.println(sold);
+=== 3
+int sold = 0;
+sold = sold + 1;
+System.out.println(sold);
+sold = sold + 1;
+System.out.println(sold);
+sold = sold + 1;
+System.out.println(sold);
+=== 4
+int sold = 3;
+sold = sold + 4;
+System.out.println("Sold: " + sold);
+=== 5
+int lemons = 20;
+lemons = lemons - 6;
+System.out.println("Lemons left: " + lemons);
+=== 6
+int lemons = 20;
+lemons = lemons - 6;
+System.out.println(lemons);
+lemons = lemons - 6;
+System.out.println(lemons);
+=== 7
+int money = 0;
+money = money + 2;
+money = money + 2;
+money = money + 2;
+System.out.println("Money: " + money);
+=== 8
+int cups = 5;
+System.out.println("Before: " + cups);
+cups = cups + 10;
+System.out.println("After: " + cups);
+=== 9
+int sold = 12;
+sold = sold * 2;
+System.out.println("Sold: " + sold);
+=== 10
+int price = 2;
+int sold = 9;
+int money = price * sold;
+System.out.println("Money: " + money);
+=== 11
+int price = 3;
+int sold = 9;
+int money = price * sold;
+System.out.println("Money: " + money);
+=== 12
+int money = 27;
+money = money - 5;
+money = money - 4;
+System.out.println("Money left: " + money);
+=== 13
+int taken = 40;
+int spent = 15;
+int profit = taken - spent;
+System.out.println("Profit: " + profit);
+=== 14
+int total = 0;
+total = total + 2;
+System.out.println(total);
+total = total + 5;
+System.out.println(total);
+total = total + 1;
+System.out.println(total);
+=== 15
+int customers = 0;
+int cups = 0;
+customers = customers + 1;
+cups = cups + 2;
+customers = customers + 1;
+cups = cups + 5;
+customers = customers + 1;
+cups = cups + 1;
+System.out.println("Customers: " + customers);
+System.out.println("Cups: " + cups);
+=== 16
+int sold = 8;
+int morning = sold;
+sold = sold + 6;
+System.out.println("Morning: " + morning);
+System.out.println("All day: " + sold);
+=== 17
+int cups = 15;
+int lemons = 40;
+int used = cups * 2;
+int spare = lemons - used;
+System.out.println("Lemons used: " + used);
+System.out.println("Lemons spare: " + spare);
+=== 18
+String sign = "Open";
+System.out.println(sign);
+sign = "Sold out";
+System.out.println(sign);
+=== 19
+int total = 0;
+total = total + 8;
+System.out.println("Friday: " + total);
+total = total + 15;
+System.out.println("Saturday: " + total);
+total = total + 12;
+System.out.println("Sunday: " + total);
+=== 20
+int price = 3;
+int sold = 0;
+sold = sold + 10;
+sold = sold + 14;
+int spent = 20;
+int taken = price * sold;
+int profit = taken - spent;
+System.out.println("Cups sold: " + sold);
+System.out.println("Money taken: " + taken);
+System.out.println("Money spent: " + spent);
+System.out.println("Profit: " + profit);

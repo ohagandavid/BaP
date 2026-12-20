@@ -1,0 +1,88 @@
+=== 1
+cats = 3
+PRINT cats
+=== 2
+fish = 12
+PRINT fish
+=== 3
+cats = 3
+PRINT "cats"
+PRINT cats
+=== 4
+dogs = 5
+PRINT "Dogs: ", dogs
+=== 5
+cats = 3
+dogs = 5
+PRINT "Cats: ", cats
+PRINT "Dogs: ", dogs
+=== 6
+cats = 3
+dogs = 5
+PRINT cats + dogs
+=== 7
+cats = 3
+dogs = 5
+total = cats + dogs
+PRINT "Total: ", total
+=== 8
+cats = 5
+dogs = 5
+total = cats + dogs
+PRINT "Cats: ", cats
+PRINT "Dogs: ", dogs
+PRINT "Total: ", total
+=== 9
+name$ = "Rex"
+PRINT name$
+=== 10
+name$ = "Rex"
+PRINT "My name is ", name$
+=== 11
+name$ = "Polly"
+pet$ = "parrot"
+PRINT name$, " is a ", pet$
+=== 12
+name$ = "Rex"
+age = 4
+PRINT name$, " is ", age, " years old"
+=== 13
+price = 3
+PRINT "Goldfish: ", price, " coins"
+=== 14
+price = 3
+fish = 5
+PRINT price * fish
+=== 15
+price = 3
+fish = 5
+cost = price * fish
+PRINT fish, " goldfish cost ", cost, " coins"
+=== 16
+cats = 3
+parrots = 2
+PRINT "Legs: ", cats * 4 + parrots * 2
+=== 17
+dogs = 5
+days = 7
+PRINT "Tins: ", dogs * days * 2
+=== 18
+name$ = "Bella"
+PRINT name$, " is here"
+PRINT name$, " wants a walk"
+PRINT "Good dog ", name$
+=== 19
+name$ = "Max"
+PRINT name$, " is here"
+PRINT name$, " wants a walk"
+PRINT "Good dog ", name$
+=== 20
+name$ = "Coco"
+pet$ = "rabbit"
+age = 2
+price = 15
+PRINT "Name: ", name$
+PRINT "Pet: ", pet$
+PRINT "Age: ", age
+PRINT "Price: ", price, " coins"
+PRINT "Two for ", price * 2, " coins"

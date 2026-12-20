@@ -1,0 +1,156 @@
+=== 1
+coins = 0
+WHILE coins < 5
+  coins = coins + 1
+  PRINT coins
+WEND
+=== 2
+saved = 0
+WHILE saved < 12
+  saved = saved + 3
+  PRINT saved
+WEND
+=== 3
+coins = 20
+WHILE coins > 0
+  coins = coins - 4
+  PRINT coins
+WEND
+=== 4
+saved = 0
+weeks = 0
+WHILE saved < 50
+  saved = saved + 8
+  weeks = weeks + 1
+WEND
+PRINT "Weeks: ", weeks
+=== 5
+saved = 0
+weeks = 0
+WHILE saved < 50
+  saved = saved + 8
+  weeks = weeks + 1
+  PRINT "Week ", weeks, " saved ", saved
+WEND
+=== 6
+saved = 0
+week = 0
+WHILE saved < 30
+  week = week + 1
+  saved = saved + week
+WEND
+PRINT "Weeks: ", week
+=== 7
+coins = 1
+WHILE coins <= 100
+  coins = coins * 2
+  PRINT coins
+WEND
+=== 8
+n = 5
+WHILE n > 0
+  PRINT n
+  n = n - 1
+WEND
+PRINT "Done"
+=== 9
+PRINT MOD(17, 5)
+=== 10
+coins = 14
+IF MOD(coins, 2) = 0 THEN
+  PRINT "Even"
+ELSE
+  PRINT "Odd"
+ENDIF
+=== 11
+FOR i = 1 TO 6
+  IF MOD(i, 2) = 0 THEN
+    PRINT i, " even"
+  ELSE
+    PRINT i, " odd"
+  ENDIF
+NEXT i
+=== 12
+FOR week = 1 TO 9
+  IF MOD(week, 3) = 0 THEN
+    PRINT week, " Bonus!"
+  ELSE
+    PRINT week
+  ENDIF
+NEXT week
+=== 13
+saved = 0
+FOR week = 1 TO 8
+  saved = saved + 5
+  IF MOD(week, 4) = 0 THEN
+    saved = saved + 10
+  ENDIF
+NEXT week
+PRINT "Saved: ", saved
+=== 14
+saved = 14
+WHILE saved < 50
+  saved = saved + 6
+  PRINT saved
+WEND
+=== 15
+small = 23
+big = 0
+WHILE small >= 5
+  small = small - 5
+  big = big + 1
+WEND
+PRINT "Big coins: ", big
+PRINT "Small coins: ", small
+=== 16
+penny = 10
+ravi = 40
+weeks = 0
+WHILE penny <= ravi
+  penny = penny + 10
+  ravi = ravi + 4
+  weeks = weeks + 1
+WEND
+PRINT "Weeks: ", weeks
+=== 17
+saved = 0
+WHILE saved + 7 <= 40
+  saved = saved + 7
+WEND
+PRINT "Saved: ", saved
+PRINT "Room left: ", 40 - saved
+=== 18
+saved = 0
+WHILE saved < 50
+  saved = saved + 5
+  IF saved = 10 THEN
+    PRINT saved, " ball"
+  ELSIF saved = 25 THEN
+    PRINT saved, " book"
+  ELSIF saved = 50 THEN
+    PRINT saved, " bike"
+  ELSE
+    PRINT saved
+  ENDIF
+WEND
+=== 19
+lucky = 0
+FOR i = 1 TO 20
+  IF MOD(i, 3) = 0 THEN
+    lucky = lucky + 1
+  ENDIF
+NEXT i
+PRINT "Lucky numbers: ", lucky
+=== 20
+saved = 12
+week = 0
+WHILE saved < 60
+  week = week + 1
+  saved = saved + 7
+  IF MOD(week, 4) = 0 THEN
+    saved = saved + 5
+  ENDIF
+  PRINT "Week ", week, " saved ", saved
+WEND
+PRINT "Bike bought in week ", week
+PRINT "Coins left: ", saved - 60

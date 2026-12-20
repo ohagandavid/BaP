@@ -1,0 +1,110 @@
+=== 1
+for (int i = 0; i < 3; i++) {
+    System.out.println("Hip hip hooray");
+}
+=== 2
+for (int i = 0; i < 5; i++) {
+    System.out.println("Beep");
+}
+=== 3
+for (int i = 0; i < 3; i++) {
+    System.out.println("Check");
+    System.out.println("OK");
+}
+=== 4
+System.out.println("Start");
+for (int i = 0; i < 4; i++) {
+    System.out.println("Beep");
+}
+System.out.println("Stop");
+=== 5
+for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}
+=== 6
+for (int i = 1; i <= 4; i++) {
+    System.out.println("Stage " + i);
+}
+=== 7
+for (int i = 5; i <= 9; i++) {
+    System.out.println("Seat " + i);
+}
+=== 8
+for (int i = 10; i >= 1; i--) {
+    System.out.println(i);
+}
+System.out.println("Liftoff!");
+=== 9
+for (int i = 2; i <= 10; i = i + 2) {
+    System.out.println(i);
+}
+=== 10
+for (int i = 10; i <= 50; i = i + 10) {
+    System.out.println(i + " seconds");
+}
+=== 11
+for (int i = 1; i <= 5; i++) {
+    System.out.println(i * 3);
+}
+=== 12
+for (int i = 1; i <= 10; i++) {
+    System.out.println("7 x " + i + " = " + (7 * i));
+}
+=== 13
+int total = 0;
+for (int i = 1; i <= 10; i++) {
+    total = total + i;
+}
+System.out.println("Total: " + total);
+=== 14
+int total = 0;
+for (int i = 1; i <= 4; i++) {
+    total = total + i * 100;
+}
+System.out.println("Fuel needed: " + total);
+=== 15
+int power = 1;
+for (int i = 0; i < 5; i++) {
+    power = power * 2;
+    System.out.println(power);
+}
+=== 16
+for (int i = 1; i <= 6; i++) {
+    System.out.println(i);
+    if (i == 3) {
+        System.out.println("Engines on");
+    }
+}
+=== 17
+for (int i = 1; i <= 6; i++) {
+    if (i < 4) {
+        System.out.println(i + " low");
+    } else {
+        System.out.println(i + " high");
+    }
+}
+=== 18
+int big = 0;
+for (int i = 1; i <= 20; i++) {
+    if (i > 12) {
+        big = big + 1;
+    }
+}
+System.out.println("Big numbers: " + big);
+=== 19
+int beeps = 4;
+for (int i = 0; i < beeps; i++) {
+    System.out.println("Beep");
+}
+System.out.println("Beeps: " + beeps);
+=== 20
+int fuel = 0;
+for (int i = 1; i <= 3; i++) {
+    System.out.println("Stage " + i + " ready");
+    fuel = fuel + i * 100;
+}
+System.out.println("Fuel: " + fuel);
+for (int i = 3; i >= 1; i--) {
+    System.out.println(i);
+}
+System.out.println("Liftoff!");

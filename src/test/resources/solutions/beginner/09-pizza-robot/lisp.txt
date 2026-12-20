@@ -1,0 +1,151 @@
+=== 1
+(defun cheer ()
+  (princ "Pizza time!") (terpri))
+
+(cheer)
+=== 2
+(defun cheer ()
+  (princ "Pizza time!") (terpri))
+
+(cheer)
+(cheer)
+(cheer)
+=== 3
+(defun pizza ()
+  (princ "Roll the dough") (terpri)
+  (princ "Add the toppings") (terpri)
+  (princ "Bake it") (terpri))
+
+(pizza)
+=== 4
+(defun pizza ()
+  (princ "Roll the dough") (terpri)
+  (princ "Add the toppings") (terpri)
+  (princ "Bake it") (terpri))
+
+(pizza)
+(princ "Next pizza") (terpri)
+(pizza)
+=== 5
+(defun ring ()
+  (princ "Ding!") (terpri))
+
+(dotimes (i 4)
+  (ring))
+=== 6
+(defun greet (who)
+  (princ "Hello ") (princ who) (terpri))
+
+(greet "Tony")
+=== 7
+(defun greet (who)
+  (princ "Hello ") (princ who) (terpri))
+
+(greet "Tony")
+(greet "Maria")
+(greet "Bolt")
+=== 8
+(defun slices (pizzas)
+  (princ "Slices: ") (princ (* pizzas 8)) (terpri))
+
+(slices 3)
+=== 9
+(defun slices (pizzas)
+  (princ "Slices: ") (princ (* pizzas 8)) (terpri))
+
+(slices 1)
+(slices 5)
+(slices 10)
+=== 10
+(defun order (n topping)
+  (princ n) (princ " ") (princ topping) (princ " pizzas coming up") (terpri))
+
+(order 2 "cheese")
+(order 3 "mushroom")
+=== 11
+(defun price (pizzas)
+  (* pizzas 9))
+
+(princ (price 4)) (terpri)
+=== 12
+(defun price (pizzas)
+  (* pizzas 9))
+
+(princ 3) (princ " pizzas cost ") (princ (price 3)) (princ " coins") (terpri)
+=== 13
+(defun price (pizzas)
+  (* pizzas 9))
+
+(princ "Total: ") (princ (+ (price 6) 5)) (terpri)
+=== 14
+(defun size (people)
+  (cond ((< people 3)
+         (princ "Small pizza") (terpri))
+        ((< people 6)
+         (princ "Medium pizza") (terpri))
+        (t
+         (princ "Large pizza") (terpri))))
+
+(size 2)
+(size 4)
+(size 8)
+=== 15
+(defun delivery (streets)
+  (if (< streets 5)
+      2
+      6))
+
+(princ "Delivery: ") (princ (delivery 3)) (terpri)
+(princ "Delivery: ") (princ (delivery 9)) (terpri)
+=== 16
+(defun stars (n)
+  (dotimes (i n)
+    (princ "*"))
+  (terpri))
+
+(stars 5)
+(stars 3)
+(stars 1)
+=== 17
+(defun price (pizzas)
+  (* pizzas 9))
+
+(defun bill (pizzas)
+  (princ "Pizzas: ") (princ pizzas) (terpri)
+  (princ "Cost: ") (princ (price pizzas)) (terpri)
+  (princ "Thank you!") (terpri))
+
+(bill 2)
+=== 18
+(defun food (n)
+  (* n 9))
+
+(defun drinks (n)
+  (* n 2))
+
+(princ "Total: ") (princ (+ (food 3) (drinks 4))) (terpri)
+=== 19
+(defun bigger (a b)
+  (if (> a b)
+      a
+      b))
+
+(princ (bigger 12 7)) (terpri)
+(princ (bigger 3 30)) (terpri)
+=== 20
+(defun price (pizzas)
+  (* pizzas 9))
+
+(defun delivery (streets)
+  (if (< streets 5)
+      2
+      6))
+
+(defun receipt (who pizzas streets)
+  (princ "Order for ") (princ who) (terpri)
+  (princ pizzas) (princ " pizzas cost ") (princ (price pizzas)) (princ " coins") (terpri)
+  (princ "Delivery: ") (princ (delivery streets)) (terpri)
+  (princ "Total: ") (princ (+ (price pizzas) (delivery streets))) (terpri)
+  (princ "Thank you ") (princ who) (terpri))
+
+(receipt "Maria" 4 9)

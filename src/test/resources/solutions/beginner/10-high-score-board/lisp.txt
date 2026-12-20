@@ -1,0 +1,134 @@
+=== 1
+(defvar scores (list 50 80 65))
+(princ (nth 0 scores)) (terpri)
+=== 2
+(defvar scores (list 50 80 65))
+(princ (nth 0 scores)) (terpri)
+(princ (nth 1 scores)) (terpri)
+(princ (nth 2 scores)) (terpri)
+=== 3
+(defvar games (list "Pong" "Snake" "Racer"))
+(princ (nth 1 games)) (terpri)
+=== 4
+(defvar games (list "Pong" "Snake" "Racer"))
+(defvar scores (list 50 80 65))
+(princ (nth 1 games)) (princ " high score: ") (princ (nth 1 scores)) (terpri)
+=== 5
+(defvar scores (list 70 95 65 90))
+(dolist (score scores)
+  (princ score) (terpri))
+=== 6
+(defvar games (list "Pong" "Snake" "Racer" "Blocks"))
+(dolist (game games)
+  (princ "Play ") (princ game) (terpri))
+=== 7
+(defvar scores (list 70 95 65 90))
+(defvar total 0)
+(dolist (score scores)
+  (setq total (+ total score)))
+(princ "Total: ") (princ total) (terpri)
+=== 8
+(defvar scores (list 70 95 65 90))
+(defvar players 0)
+(dolist (score scores)
+  (setq players (+ players 1)))
+(princ "Players: ") (princ players) (terpri)
+=== 9
+(defvar scores (list 70 95 65 90))
+(defvar best 0)
+(dolist (score scores)
+  (if (> score best)
+      (setq best score)))
+(princ "Best: ") (princ best) (terpri)
+=== 10
+(defvar scores (list 70 95 65 90))
+(defvar lowest 100)
+(dolist (score scores)
+  (if (< score lowest)
+      (setq lowest score)))
+(princ "Lowest: ") (princ lowest) (terpri)
+=== 11
+(defvar scores (list 70 95 65 90))
+(defvar stickers 0)
+(dolist (score scores)
+  (if (> score 75)
+      (setq stickers (+ stickers 1))))
+(princ "Stickers: ") (princ stickers) (terpri)
+=== 12
+(defvar scores (list 70 95 65 90))
+(dolist (score scores)
+  (if (>= score 80)
+      (progn
+        (princ score) (princ " Prize") (terpri))
+      (progn
+        (princ score) (princ " Try again") (terpri))))
+=== 13
+(defvar scores (list 70 95 65 90))
+(setf (nth 1 scores) 0)
+(dolist (score scores)
+  (princ score) (terpri))
+=== 14
+(defvar scores (list 70 95 65 90))
+(dotimes (i 4)
+  (setf (nth i scores) (* (nth i scores) 2)))
+(dolist (score scores)
+  (princ score) (terpri))
+=== 15
+(defvar names (list "Ava" "Ben" "Cy" "Dee"))
+(defvar scores (list 70 95 65 90))
+(dotimes (i 4)
+  (princ (nth i names)) (princ " ") (princ (nth i scores)) (terpri))
+=== 16
+(defvar names (list "Ava" "Ben" "Cy" "Dee"))
+(defvar scores (list 70 95 65 90))
+(defvar best 0)
+(defvar winner "")
+(dotimes (i 4)
+  (if (> (nth i scores) best)
+      (progn
+        (setq best (nth i scores))
+        (setq winner (nth i names)))))
+(princ "Winner: ") (princ winner) (princ " with ") (princ best) (terpri)
+=== 17
+(defun medal (score)
+  (cond ((>= score 90)
+         (princ "Gold") (terpri))
+        ((>= score 70)
+         (princ "Silver") (terpri))
+        (t
+         (princ "Bronze") (terpri))))
+
+(defvar scores (list 70 95 65 90))
+(dolist (score scores)
+  (medal score))
+=== 18
+(defvar wins (list 3 5 2 4))
+(dolist (win wins)
+  (dotimes (i win)
+    (princ "*"))
+  (terpri))
+=== 19
+(defvar scores (list 70 95 65 90))
+(loop for i from 3 downto 0 do
+  (princ (nth i scores)) (terpri))
+=== 20
+(defvar names (list "Ava" "Ben" "Cy" "Dee"))
+(defvar scores (list 70 95 65 90))
+(defvar total 0)
+(defvar best 0)
+(defvar winner "")
+(princ "GAME ZONE SCORES") (terpri)
+(dotimes (i 4)
+  (if (>= (nth i scores) 80)
+      (progn
+        (princ (nth i names)) (princ " ") (princ (nth i scores)) (princ " Prize") (terpri))
+      (progn
+        (princ (nth i names)) (princ " ") (princ (nth i scores)) (terpri)))
+  (setq total (+ total (nth i scores)))
+  (if (> (nth i scores) best)
+      (progn
+        (setq best (nth i scores))
+        (setq winner (nth i names)))))
+(princ "Total: ") (princ total) (terpri)
+(princ "Best: ") (princ best) (terpri)
+(princ "Winner: ") (princ winner) (terpri)

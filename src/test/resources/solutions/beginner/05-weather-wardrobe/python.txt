@@ -1,0 +1,176 @@
+=== 1
+temp = 30
+if temp > 25:
+    print("Wear shorts")
+elif temp > 15:
+    print("Wear a hoodie")
+else:
+    print("Wear a coat")
+=== 2
+temp = 18
+print("Temperature:", temp)
+if temp > 25:
+    print("Wear shorts")
+elif temp > 15:
+    print("Wear a hoodie")
+else:
+    print("Wear a coat")
+=== 3
+temp = 3
+if temp > 25:
+    print("Wear shorts")
+elif temp > 15:
+    print("Wear a hoodie")
+elif temp > 5:
+    print("Wear a coat")
+else:
+    print("Wear a coat, hat and gloves")
+=== 4
+wind = 50
+if wind > 60:
+    print("Storm")
+elif wind > 30:
+    print("Windy")
+elif wind > 10:
+    print("Breezy")
+else:
+    print("Calm")
+=== 5
+temp = 28
+sunny = 1
+if temp > 25 and sunny == 1:
+    print("Wear a sun hat")
+else:
+    print("No hat today")
+=== 6
+temp = 8
+sunny = 1
+if temp > 25 and sunny == 1:
+    print("Wear a sun hat")
+else:
+    print("No hat today")
+=== 7
+rain = 0
+snow = 1
+if rain == 1 or snow == 1:
+    print("Wear boots")
+else:
+    print("Wear sandals")
+=== 8
+rain = 0
+snow = 0
+if rain == 1 or snow == 1:
+    print("Wear boots")
+else:
+    print("Wear sandals")
+=== 9
+sunny = 0
+if not sunny == 1:
+    print("Switch the lights on")
+else:
+    print("Lights off")
+=== 10
+temp = 14
+if temp >= 10 and temp <= 20:
+    print("Spring weather")
+else:
+    print("Not spring weather")
+=== 11
+temp = 38
+if temp < 0 or temp > 35:
+    print("Field closed")
+else:
+    print("Field open")
+=== 12
+rain = 1
+wind = 50
+if rain == 1:
+    if wind > 40:
+        print("Wear a raincoat")
+    else:
+        print("Take an umbrella")
+else:
+    print("No rain today")
+=== 13
+rain = 1
+wind = 10
+if rain == 1:
+    if wind > 40:
+        print("Wear a raincoat")
+    else:
+        print("Take an umbrella")
+else:
+    print("No rain today")
+=== 14
+temp = 24
+if temp > 20:
+    wear = "T-shirt"
+else:
+    wear = "hoodie"
+print("Today:", wear)
+=== 15
+layers = 1
+temp = 4
+wind = 35
+if temp < 15:
+    layers = layers + 1
+if temp < 5:
+    layers = layers + 1
+if wind > 30:
+    layers = layers + 1
+print("Layers:", layers)
+=== 16
+temp = 30
+if temp > 20:
+    print("Sun cream")
+if temp > 25:
+    print("Sun hat")
+if temp > 28:
+    print("Water bottle")
+=== 17
+rain = 20 + 25
+if rain > 50:
+    print("Red warning")
+elif rain > 30:
+    print("Amber warning")
+elif rain > 10:
+    print("Yellow warning")
+else:
+    print("No warning")
+=== 18
+rain = 0
+temp = 12
+wind = 20
+if rain == 0 and temp >= 10 and wind < 50:
+    print("The trip is on")
+else:
+    print("The trip is off")
+=== 19
+rain = 0
+temp = 12
+wind = 60
+if rain == 1:
+    print("Too wet")
+elif temp < 10:
+    print("Too cold")
+elif wind >= 50:
+    print("Too windy")
+else:
+    print("The trip is on")
+=== 20
+temp = 12
+rain = 1
+wind = 20
+print("Temperature:", temp)
+if temp > 25:
+    print("Wear shorts")
+elif temp > 15:
+    print("Wear a hoodie")
+else:
+    print("Wear a coat")
+if rain == 1:
+    if wind > 40:
+        print("Wear a raincoat")
+    else:
+        print("Take an umbrella")
+print("Have a good day")

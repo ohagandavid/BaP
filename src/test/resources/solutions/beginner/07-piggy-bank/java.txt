@@ -1,0 +1,156 @@
+=== 1
+int coins = 0;
+while (coins < 5) {
+    coins = coins + 1;
+    System.out.println(coins);
+}
+=== 2
+int saved = 0;
+while (saved < 12) {
+    saved = saved + 3;
+    System.out.println(saved);
+}
+=== 3
+int coins = 20;
+while (coins > 0) {
+    coins = coins - 4;
+    System.out.println(coins);
+}
+=== 4
+int saved = 0;
+int weeks = 0;
+while (saved < 50) {
+    saved = saved + 8;
+    weeks = weeks + 1;
+}
+System.out.println("Weeks: " + weeks);
+=== 5
+int saved = 0;
+int weeks = 0;
+while (saved < 50) {
+    saved = saved + 8;
+    weeks = weeks + 1;
+    System.out.println("Week " + weeks + " saved " + saved);
+}
+=== 6
+int saved = 0;
+int week = 0;
+while (saved < 30) {
+    week = week + 1;
+    saved = saved + week;
+}
+System.out.println("Weeks: " + week);
+=== 7
+int coins = 1;
+while (coins <= 100) {
+    coins = coins * 2;
+    System.out.println(coins);
+}
+=== 8
+int n = 5;
+while (n > 0) {
+    System.out.println(n);
+    n = n - 1;
+}
+System.out.println("Done");
+=== 9
+System.out.println(17 % 5);
+=== 10
+int coins = 14;
+if (coins % 2 == 0) {
+    System.out.println("Even");
+} else {
+    System.out.println("Odd");
+}
+=== 11
+for (int i = 1; i <= 6; i++) {
+    if (i % 2 == 0) {
+        System.out.println(i + " even");
+    } else {
+        System.out.println(i + " odd");
+    }
+}
+=== 12
+for (int week = 1; week <= 9; week++) {
+    if (week % 3 == 0) {
+        System.out.println(week + " Bonus!");
+    } else {
+        System.out.println(week);
+    }
+}
+=== 13
+int saved = 0;
+for (int week = 1; week <= 8; week++) {
+    saved = saved + 5;
+    if (week % 4 == 0) {
+        saved = saved + 10;
+    }
+}
+System.out.println("Saved: " + saved);
+=== 14
+int saved = 14;
+while (saved < 50) {
+    saved = saved + 6;
+    System.out.println(saved);
+}
+=== 15
+int small = 23;
+int big = 0;
+while (small >= 5) {
+    small = small - 5;
+    big = big + 1;
+}
+System.out.println("Big coins: " + big);
+System.out.println("Small coins: " + small);
+=== 16
+int penny = 10;
+int ravi = 40;
+int weeks = 0;
+while (penny <= ravi) {
+    penny = penny + 10;
+    ravi = ravi + 4;
+    weeks = weeks + 1;
+}
+System.out.println("Weeks: " + weeks);
+=== 17
+int saved = 0;
+while (saved + 7 <= 40) {
+    saved = saved + 7;
+}
+System.out.println("Saved: " + saved);
+System.out.println("Room left: " + (40 - saved));
+=== 18
+int saved = 0;
+while (saved < 50) {
+    saved = saved + 5;
+    if (saved == 10) {
+        System.out.println(saved + " ball");
+    } else if (saved == 25) {
+        System.out.println(saved + " book");
+    } else if (saved == 50) {
+        System.out.println(saved + " bike");
+    } else {
+        System.out.println(saved);
+    }
+}
+=== 19
+int lucky = 0;
+for (int i = 1; i <= 20; i++) {
+    if (i % 3 == 0) {
+        lucky = lucky + 1;
+    }
+}
+System.out.println("Lucky numbers: " + lucky);
+=== 20
+int saved = 12;
+int week = 0;
+while (saved < 60) {
+    week = week + 1;
+    saved = saved + 7;
+    if (week % 4 == 0) {
+        saved = saved + 5;
+    }
+    System.out.println("Week " + week + " saved " + saved);
+}
+System.out.println("Bike bought in week " + week);
+System.out.println("Coins left: " + (saved - 60));

@@ -1,0 +1,170 @@
+project: Weather Wardrobe
+customer: Windy Hill School
+brief: The children at Windy Hill School never know what to wear. Build them an adviser that looks at the temperature, the rain and the wind and tells them what to put on. Weather comes in more than two kinds, so your code needs more than two paths, and sometimes it has to check two things at once.
+ideas: more than two paths; and; or; not; an if inside an if; paths that fill a variable
+
+task: Three paths
+ask: Put 30 in `temp`. If `temp` is more than 25 print Wear shorts. Or else, if it is more than 15, print Wear a hoodie. Otherwise print Wear a coat.
+hint: The cheat sheet shows how to add a middle path between the if and the otherwise.
+uses: elseif
+needs: decision variable
+goal:
+Wear shorts
+
+task: The middle path
+ask: Test the middle path of the same chain: more than 25, more than 15, otherwise. Change `temp` to 18, and print the temperature before the advice.
+hint: 18 is not more than 25, so the first path is skipped. It is more than 15, so the second one runs.
+uses: elseif join
+needs: decision variable
+goal:
+Temperature: 18
+Wear a hoodie
+
+task: A fourth path
+ask: Winter is coming. Add one more path: more than 25 is Wear shorts, more than 15 is Wear a hoodie, more than 5 is Wear a coat, and anything colder is Wear a coat, hat and gloves. Try it with `temp` as 3.
+hint: You can have as many middle paths as you like. The otherwise path still comes last.
+uses: elseif
+needs: decision variable
+goal:
+Wear a coat, hat and gloves
+
+task: Biggest first
+ask: Put 50 in `wind`. More than 60 is Storm, more than 30 is Windy, more than 10 is Breezy, and anything less is Calm. Print the right word.
+hint: The computer takes the first path that is true and skips the rest. That is why the biggest number is tested first.
+uses: elseif
+needs: decision variable
+goal:
+Windy
+
+task: Both things true
+ask: Use 1 for yes and 0 for no. Put 28 in `temp` and 1 in `sunny`. If `temp` is more than 25 and `sunny` is equal to 1, print Wear a sun hat. Otherwise print No hat today.
+hint: The cheat sheet shows how to join two tests with and. Both must be true.
+uses: andor else
+needs: decision variable
+goal:
+Wear a sun hat
+
+task: One thing false
+ask: It is a cold, sunny day. Change `temp` to 8 and leave `sunny` as 1. Run the same check: more than 25 and sunny is Wear a sun hat, otherwise No hat today.
+hint: With and, one false test is enough to send the computer down the otherwise path.
+uses: andor else
+needs: decision variable
+goal:
+No hat today
+
+task: Either one
+ask: Put 0 in `rain` and 1 in `snow`. If `rain` is equal to 1 or `snow` is equal to 1, print Wear boots. Otherwise print Wear sandals.
+hint: With or, one true test is enough.
+uses: andor else
+needs: decision variable
+goal:
+Wear boots
+
+task: Neither one
+ask: A dry day at last. Change `snow` to 0 as well, and run the same check: rain or snow is Wear boots, otherwise Wear sandals.
+hint: With or, the otherwise path only runs when every test is false.
+uses: andor else
+needs: decision variable
+goal:
+Wear sandals
+
+task: Not
+ask: Not turns a test around. Put 0 in `sunny`. If it is not true that `sunny` is equal to 1, print Switch the lights on. Otherwise print Lights off.
+hint: The cheat sheet shows where not goes: in front of the test it turns around.
+uses: andor else
+needs: decision variable
+goal:
+Switch the lights on
+
+task: Between two numbers
+ask: Spring weather is from 10 to 20 degrees. Put 14 in `temp`. If `temp` is at least 10 and at most 20 print Spring weather, otherwise print Not spring weather.
+hint: Two tests joined with and: one for the bottom of the range and one for the top.
+uses: andor compare
+needs: decision variable
+goal:
+Spring weather
+
+task: Outside the range
+ask: The playing field shuts when it is too cold or too hot. Put 38 in `temp`. If `temp` is less than 0 or more than 35 print Field closed, otherwise print Field open.
+hint: Too cold or too hot: two tests joined with or.
+uses: andor compare
+needs: decision variable
+goal:
+Field closed
+
+task: An if inside an if
+ask: Umbrellas blow away in the wind. Put 1 in `rain` and 50 in `wind`. If `rain` is equal to 1, look at the wind: more than 40 is Wear a raincoat, otherwise Take an umbrella. If there is no rain, print No rain today.
+hint: The wind test goes inside the rain path, so it is only asked when it is raining.
+uses: ifinside else
+needs: decision variable
+goal:
+Wear a raincoat
+
+task: A calmer day
+ask: Test another path. It is still raining, but the wind has dropped. Change `wind` to 10. In the rain, wind of more than 40 is Wear a raincoat, otherwise Take an umbrella.
+hint: The outside test is still true, so the computer goes in and asks the inside one.
+uses: ifinside else
+needs: decision variable
+goal:
+Take an umbrella
+
+task: Keep the answer
+ask: A path can fill a variable for later. Put 24 in `temp`. If `temp` is more than 20, put T-shirt in a variable called `wear`; otherwise put hoodie in it. After the if, print Today: and the variable.
+hint: Each path fills the same box with a different word. One print at the end uses the box.
+uses: else wordbox
+needs: decision variable
+goal:
+Today: T-shirt
+
+task: Count the layers
+ask: Start `layers` at 1. Put 4 in `temp` and 35 in `wind`. If `temp` is less than 15 add 1 to `layers`. If `temp` is less than 5 add 1 more. If `wind` is more than 30 add 1 again. Print Layers: 4.
+hint: These are three separate ifs, not a chain, so every one that is true adds a layer.
+uses: if change
+needs: decision variable
+goal:
+Layers: 4
+
+task: Pack the bag
+ask: Put 30 in `temp`. Use three separate ifs: more than 20 prints Sun cream, more than 25 prints Sun hat, and more than 28 prints Water bottle.
+hint: With separate ifs, every true one runs. In a chain only the first true one would.
+uses: if
+needs: decision variable
+goal:
+Sun cream
+Sun hat
+Water bottle
+
+task: Rain warning
+ask: Two rain gauges read 20 and 25. Add them together into `rain`. More than 50 is Red warning, more than 30 is Amber warning, more than 10 is Yellow warning, and anything less is No warning.
+hint: Do the sum first, then a chain with the biggest number at the top.
+uses: elseif sums
+needs: decision variable sum
+goal:
+Amber warning
+
+task: The school trip
+ask: The school trip goes ahead only if three things are all true. Put 0 in `rain`, 12 in `temp` and 20 in `wind`. If `rain` is equal to 0 and `temp` is at least 10 and `wind` is less than 50, print The trip is on. Otherwise print The trip is off.
+hint: You can join three tests with and, just like two.
+uses: andor compare
+needs: decision variable
+goal:
+The trip is on
+
+task: Say why
+ask: The wind has got up, so change `wind` to 60. This time say why the trip is off. If `rain` is equal to 1 print Too wet. Or else if `temp` is less than 10 print Too cold. Or else if `wind` is at least 50 print Too windy. Otherwise print The trip is on.
+hint: A chain: the first test that is true gives the reason.
+uses: elseif compare
+needs: decision variable
+goal:
+Too windy
+
+task: The wardrobe adviser
+ask: Build the whole adviser for a day with `temp` 12, `rain` 1 and `wind` 20. Print the temperature. Then the clothes: more than 25 is Wear shorts, more than 15 is Wear a hoodie, otherwise Wear a coat. Then, if it is raining: wind more than 40 is Wear a raincoat, otherwise Take an umbrella. Always finish with Have a good day.
+hint: A print, a chain, an if with an if inside it, and a last print.
+uses: elseif ifinside join
+needs: decision variable
+goal:
+Temperature: 12
+Wear a coat
+Take an umbrella
+Have a good day

@@ -1,0 +1,123 @@
+=== 1
+(princ "Wall")
+(princ "paper") (terpri)
+=== 2
+(dotimes (i 8)
+  (princ "*"))
+(terpri)
+=== 3
+(dotimes (i 8)
+  (princ "*"))
+(terpri)
+(dotimes (i 8)
+  (princ "-"))
+(terpri)
+=== 4
+(loop for i from 1 to 9 do
+  (princ i) (princ " "))
+(terpri)
+=== 5
+(dotimes (i 5)
+  (princ "*")
+  (princ "-"))
+(terpri)
+=== 6
+(dotimes (row 3)
+  (dotimes (col 6)
+    (princ "*"))
+  (terpri))
+=== 7
+(dotimes (row 4)
+  (dotimes (col 10)
+    (princ "#"))
+  (terpri))
+=== 8
+(defvar rows 2)
+(defvar width 12)
+(dotimes (row rows)
+  (dotimes (col width)
+    (princ "+"))
+  (terpri))
+=== 9
+(loop for row from 1 to 3 do
+  (princ row) (princ " ")
+  (dotimes (col 5)
+    (princ "*"))
+  (terpri))
+=== 10
+(loop for row from 1 to 5 do
+  (dotimes (col row)
+    (princ "*"))
+  (terpri))
+=== 11
+(loop for row from 5 downto 1 do
+  (dotimes (col row)
+    (princ "*"))
+  (terpri))
+=== 12
+(loop for row from 1 to 4 do
+  (loop for col from 1 to row do
+    (princ col) (princ " "))
+  (terpri))
+=== 13
+(loop for row from 1 to 5 do
+  (loop for col from 1 to 5 do
+    (princ (* row col)) (princ " "))
+  (terpri))
+=== 14
+(loop for row from 1 to 6 do
+  (dotimes (col 8)
+    (if (= (mod row 2) 1)
+        (princ "*")
+        (princ "-")))
+  (terpri))
+=== 15
+(dotimes (row 4)
+  (loop for col from 1 to 8 do
+    (if (= (mod col 2) 1)
+        (princ "*")
+        (princ "-")))
+  (terpri))
+=== 16
+(loop for row from 1 to 4 do
+  (loop for col from 1 to 8 do
+    (if (= (mod (+ row col) 2) 0)
+        (princ "*")
+        (princ ".")))
+  (terpri))
+=== 17
+(loop for row from 1 to 4 do
+  (loop for col from 1 to 6 do
+    (if (or (= row 1) (= row 4) (= col 1) (= col 6))
+        (princ "*")
+        (princ ".")))
+  (terpri))
+=== 18
+(loop for row from 1 to 5 do
+  (loop for col from 1 to 5 do
+    (if (= row col)
+        (princ "*")
+        (princ ".")))
+  (terpri))
+=== 19
+(defvar stars 0)
+(loop for row from 1 to 6 do
+  (dotimes (col row)
+    (setq stars (+ stars 1))))
+(princ "Stars: ") (princ stars) (terpri)
+=== 20
+(defvar width 10)
+(defvar rows 4)
+(dotimes (col width)
+  (princ "="))
+(terpri)
+(loop for row from 1 to rows do
+  (loop for col from 1 to width do
+    (if (= (mod (+ row col) 2) 0)
+        (princ "*")
+        (princ ".")))
+  (terpri))
+(dotimes (col width)
+  (princ "="))
+(terpri)
+(princ "Size: ") (princ width) (princ " by ") (princ rows) (terpri)

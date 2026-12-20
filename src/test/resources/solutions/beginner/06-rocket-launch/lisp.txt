@@ -1,0 +1,88 @@
+=== 1
+(dotimes (i 3)
+  (princ "Hip hip hooray") (terpri))
+=== 2
+(dotimes (i 5)
+  (princ "Beep") (terpri))
+=== 3
+(dotimes (i 3)
+  (princ "Check") (terpri)
+  (princ "OK") (terpri))
+=== 4
+(princ "Start") (terpri)
+(dotimes (i 4)
+  (princ "Beep") (terpri))
+(princ "Stop") (terpri)
+=== 5
+(loop for i from 1 to 5 do
+  (princ i) (terpri))
+=== 6
+(loop for i from 1 to 4 do
+  (princ "Stage ") (princ i) (terpri))
+=== 7
+(loop for i from 5 to 9 do
+  (princ "Seat ") (princ i) (terpri))
+=== 8
+(loop for i from 10 downto 1 do
+  (princ i) (terpri))
+(princ "Liftoff!") (terpri)
+=== 9
+(loop for i from 2 to 10 by 2 do
+  (princ i) (terpri))
+=== 10
+(loop for i from 10 to 50 by 10 do
+  (princ i) (princ " seconds") (terpri))
+=== 11
+(loop for i from 1 to 5 do
+  (princ (* i 3)) (terpri))
+=== 12
+(loop for i from 1 to 10 do
+  (princ "7 x ") (princ i) (princ " = ") (princ (* 7 i)) (terpri))
+=== 13
+(defvar total 0)
+(loop for i from 1 to 10 do
+  (setq total (+ total i)))
+(princ "Total: ") (princ total) (terpri)
+=== 14
+(defvar total 0)
+(loop for i from 1 to 4 do
+  (setq total (+ total (* i 100))))
+(princ "Fuel needed: ") (princ total) (terpri)
+=== 15
+(defvar power 1)
+(dotimes (i 5)
+  (setq power (* power 2))
+  (princ power) (terpri))
+=== 16
+(loop for i from 1 to 6 do
+  (princ i) (terpri)
+  (if (= i 3)
+      (progn
+        (princ "Engines on") (terpri))))
+=== 17
+(loop for i from 1 to 6 do
+  (if (< i 4)
+      (progn
+        (princ i) (princ " low") (terpri))
+      (progn
+        (princ i) (princ " high") (terpri))))
+=== 18
+(defvar big 0)
+(loop for i from 1 to 20 do
+  (if (> i 12)
+      (setq big (+ big 1))))
+(princ "Big numbers: ") (princ big) (terpri)
+=== 19
+(defvar beeps 4)
+(dotimes (i beeps)
+  (princ "Beep") (terpri))
+(princ "Beeps: ") (princ beeps) (terpri)
+=== 20
+(defvar fuel 0)
+(loop for i from 1 to 3 do
+  (princ "Stage ") (princ i) (princ " ready") (terpri)
+  (setq fuel (+ fuel (* i 100))))
+(princ "Fuel: ") (princ fuel) (terpri)
+(loop for i from 3 downto 1 do
+  (princ i) (terpri))
+(princ "Liftoff!") (terpri)

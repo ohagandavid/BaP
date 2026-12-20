@@ -1,0 +1,154 @@
+=== 1
+def cheer():
+    print("Pizza time!")
+
+cheer()
+=== 2
+def cheer():
+    print("Pizza time!")
+
+cheer()
+cheer()
+cheer()
+=== 3
+def pizza():
+    print("Roll the dough")
+    print("Add the toppings")
+    print("Bake it")
+
+pizza()
+=== 4
+def pizza():
+    print("Roll the dough")
+    print("Add the toppings")
+    print("Bake it")
+
+pizza()
+print("Next pizza")
+pizza()
+=== 5
+def ring():
+    print("Ding!")
+
+for i in range(4):
+    ring()
+=== 6
+def greet(who):
+    print("Hello", who)
+
+greet("Tony")
+=== 7
+def greet(who):
+    print("Hello", who)
+
+greet("Tony")
+greet("Maria")
+greet("Bolt")
+=== 8
+def slices(pizzas):
+    print("Slices:", pizzas * 8)
+
+slices(3)
+=== 9
+def slices(pizzas):
+    print("Slices:", pizzas * 8)
+
+slices(1)
+slices(5)
+slices(10)
+=== 10
+def order(n, topping):
+    print(n, topping, "pizzas coming up")
+
+order(2, "cheese")
+order(3, "mushroom")
+=== 11
+def price(pizzas):
+    return pizzas * 9
+
+print(price(4))
+=== 12
+def price(pizzas):
+    return pizzas * 9
+
+print(3, "pizzas cost", price(3), "coins")
+=== 13
+def price(pizzas):
+    return pizzas * 9
+
+print("Total:", price(6) + 5)
+=== 14
+def size(people):
+    if people < 3:
+        print("Small pizza")
+    elif people < 6:
+        print("Medium pizza")
+    else:
+        print("Large pizza")
+
+size(2)
+size(4)
+size(8)
+=== 15
+def delivery(streets):
+    if streets < 5:
+        return 2
+    else:
+        return 6
+
+print("Delivery:", delivery(3))
+print("Delivery:", delivery(9))
+=== 16
+def stars(n):
+    for i in range(n):
+        print("*", end="")
+    print()
+
+stars(5)
+stars(3)
+stars(1)
+=== 17
+def price(pizzas):
+    return pizzas * 9
+
+def bill(pizzas):
+    print("Pizzas:", pizzas)
+    print("Cost:", price(pizzas))
+    print("Thank you!")
+
+bill(2)
+=== 18
+def food(n):
+    return n * 9
+
+def drinks(n):
+    return n * 2
+
+print("Total:", food(3) + drinks(4))
+=== 19
+def bigger(a, b):
+    if a > b:
+        return a
+    else:
+        return b
+
+print(bigger(12, 7))
+print(bigger(3, 30))
+=== 20
+def price(pizzas):
+    return pizzas * 9
+
+def delivery(streets):
+    if streets < 5:
+        return 2
+    else:
+        return 6
+
+def receipt(who, pizzas, streets):
+    print("Order for", who)
+    print(pizzas, "pizzas cost", price(pizzas), "coins")
+    print("Delivery:", delivery(streets))
+    print("Total:", price(pizzas) + delivery(streets))
+    print("Thank you", who)
+
+receipt("Maria", 4, 9)

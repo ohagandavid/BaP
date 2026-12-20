@@ -1,0 +1,224 @@
+=== 1
+void cheer() {
+    System.out.println("Pizza time!");
+}
+
+void main() {
+    cheer();
+}
+=== 2
+void cheer() {
+    System.out.println("Pizza time!");
+}
+
+void main() {
+    cheer();
+    cheer();
+    cheer();
+}
+=== 3
+void pizza() {
+    System.out.println("Roll the dough");
+    System.out.println("Add the toppings");
+    System.out.println("Bake it");
+}
+
+void main() {
+    pizza();
+}
+=== 4
+void pizza() {
+    System.out.println("Roll the dough");
+    System.out.println("Add the toppings");
+    System.out.println("Bake it");
+}
+
+void main() {
+    pizza();
+    System.out.println("Next pizza");
+    pizza();
+}
+=== 5
+void ring() {
+    System.out.println("Ding!");
+}
+
+void main() {
+    for (int i = 0; i < 4; i++) {
+        ring();
+    }
+}
+=== 6
+void greet(String who) {
+    System.out.println("Hello " + who);
+}
+
+void main() {
+    greet("Tony");
+}
+=== 7
+void greet(String who) {
+    System.out.println("Hello " + who);
+}
+
+void main() {
+    greet("Tony");
+    greet("Maria");
+    greet("Bolt");
+}
+=== 8
+void slices(int pizzas) {
+    System.out.println("Slices: " + (pizzas * 8));
+}
+
+void main() {
+    slices(3);
+}
+=== 9
+void slices(int pizzas) {
+    System.out.println("Slices: " + (pizzas * 8));
+}
+
+void main() {
+    slices(1);
+    slices(5);
+    slices(10);
+}
+=== 10
+void order(int n, String topping) {
+    System.out.println(n + " " + topping + " pizzas coming up");
+}
+
+void main() {
+    order(2, "cheese");
+    order(3, "mushroom");
+}
+=== 11
+int price(int pizzas) {
+    return pizzas * 9;
+}
+
+void main() {
+    System.out.println(price(4));
+}
+=== 12
+int price(int pizzas) {
+    return pizzas * 9;
+}
+
+void main() {
+    System.out.println(3 + " pizzas cost " + price(3) + " coins");
+}
+=== 13
+int price(int pizzas) {
+    return pizzas * 9;
+}
+
+void main() {
+    System.out.println("Total: " + (price(6) + 5));
+}
+=== 14
+void size(int people) {
+    if (people < 3) {
+        System.out.println("Small pizza");
+    } else if (people < 6) {
+        System.out.println("Medium pizza");
+    } else {
+        System.out.println("Large pizza");
+    }
+}
+
+void main() {
+    size(2);
+    size(4);
+    size(8);
+}
+=== 15
+int delivery(int streets) {
+    if (streets < 5) {
+        return 2;
+    } else {
+        return 6;
+    }
+}
+
+void main() {
+    System.out.println("Delivery: " + delivery(3));
+    System.out.println("Delivery: " + delivery(9));
+}
+=== 16
+void stars(int n) {
+    for (int i = 0; i < n; i++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}
+
+void main() {
+    stars(5);
+    stars(3);
+    stars(1);
+}
+=== 17
+int price(int pizzas) {
+    return pizzas * 9;
+}
+
+void bill(int pizzas) {
+    System.out.println("Pizzas: " + pizzas);
+    System.out.println("Cost: " + price(pizzas));
+    System.out.println("Thank you!");
+}
+
+void main() {
+    bill(2);
+}
+=== 18
+int food(int n) {
+    return n * 9;
+}
+
+int drinks(int n) {
+    return n * 2;
+}
+
+void main() {
+    System.out.println("Total: " + (food(3) + drinks(4)));
+}
+=== 19
+int bigger(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+void main() {
+    System.out.println(bigger(12, 7));
+    System.out.println(bigger(3, 30));
+}
+=== 20
+int price(int pizzas) {
+    return pizzas * 9;
+}
+
+int delivery(int streets) {
+    if (streets < 5) {
+        return 2;
+    } else {
+        return 6;
+    }
+}
+
+void receipt(String who, int pizzas, int streets) {
+    System.out.println("Order for " + who);
+    System.out.println(pizzas + " pizzas cost " + price(pizzas) + " coins");
+    System.out.println("Delivery: " + delivery(streets));
+    System.out.println("Total: " + (price(pizzas) + delivery(streets)));
+    System.out.println("Thank you " + who);
+}
+
+void main() {
+    receipt("Maria", 4, 9);
+}
