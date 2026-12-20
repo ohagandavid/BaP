@@ -64,6 +64,25 @@ public final class OfficePage {
                 .hasCount(said + 1, new com.microsoft.playwright.assertions.LocatorAssertions.HasCountOptions().setTimeout(20_000));
     }
 
+    /** The player's own messages in the chat. */
+    public Locator myMessages() {
+        return chat().getByRole(AriaRole.LISTITEM).filter(new Locator.FilterOptions().setHasText("You: "));
+    }
+
+    /** The boss's messages in the chat. */
+    public Locator bossMessages() {
+        return chat().getByRole(AriaRole.LISTITEM).filter(new Locator.FilterOptions().setHasText("Boss: "));
+    }
+
+    /** Types to the boss, sends it, and waits for the boss's answer. */
+    public void askBoss(String message) {
+        int said = chat().getByRole(AriaRole.LISTITEM).count();
+        page.getByLabel("Ask the boss").fill(message);
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Send")).click();
+        // The player's message shows at once and the boss's answer after it: two new lines.
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(chat().getByRole(AriaRole.LISTITEM)).hasCount(said + 2);
+    }
+
     public void pressHelp() {
         helpButton().click();
     }

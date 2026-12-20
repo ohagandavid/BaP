@@ -24,6 +24,11 @@ public final class KeyStore {
         return Files.exists(file);
     }
 
+    /** The key, for the server's own calls to Claude; it is never sent to the page. */
+    public String read() throws IOException {
+        return Files.readString(file).strip();
+    }
+
     /** Checks and keeps the key, readable and writable by the server's user alone. */
     public void save(String given) throws IOException {
         String key = ApiKeys.check(given);

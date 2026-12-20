@@ -2,6 +2,7 @@ package bap.steps;
 
 import bap.store.KeyStore;
 import bap.support.Browsers;
+import bap.boss.FakeClaude;
 import bap.support.TestApp;
 import bap.support.Traces;
 import java.io.IOException;
@@ -20,6 +21,7 @@ public class Hooks {
     /** Every scenario starts on an app that has its key, unless it says the app has none yet. */
     @Before(order = 0)
     public void giveTheAppAKey() throws IOException {
+        FakeClaude.get().reset();
         KeyStore keys = new KeyStore(TestApp.data());
         if (!keys.has()) keys.save(SetupSteps.A_KEY);
     }

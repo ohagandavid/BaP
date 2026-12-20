@@ -32,6 +32,8 @@ jacoco {
 }
 
 dependencies {
+    // The boss talks to Claude through Anthropic's official Java SDK.
+    implementation("com.anthropic:anthropic-java:3.19.0")
     testImplementation(platform("org.junit:junit-bom:5.14.5"))
     testImplementation(platform("io.cucumber:cucumber-bom:$cucumberVersion"))
     testImplementation("org.junit.jupiter:junit-jupiter")

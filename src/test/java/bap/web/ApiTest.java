@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import bap.App;
+import bap.boss.FakeClaude;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
@@ -30,7 +31,8 @@ class ApiTest {
 
     @BeforeEach
     void start() throws Exception {
-        server = App.start(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), data);
+        FakeClaude.get().reset();
+        server = App.start(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), data, FakeClaude.get().url());
     }
 
     @AfterEach
@@ -59,6 +61,16 @@ class ApiTest {
         String body = state(null).body();
         assertTrue(body.startsWith("{\"hasKey\":false,\"languages\":[{\"value\":\"BASIC\",\"label\":\"BASIC\"},"), body);
         assertTrue(body.endsWith(",\"player\":null,\"office\":null}"), body);
+    }
+
+    @Test
+    void aKeyClaudeRefusesOrCannotCheckIsNotKept() throws Exception {
+        HttpResponse<String> refused = post("/api/key", "key=" + FakeClaude.REJECTED + "0000000000");
+        assertEquals(400, refused.statusCode());
+        assertEquals("{\"error\":\"Claude did not accept that key. Check it and try again.\"}", refused.body());
+        FakeClaude.get().down();
+        assertTrue(post("/api/key", "key=" + KEY).body().contains("could not reach Claude"));
+        assertTrue(state(null).body().startsWith("{\"hasKey\":false"));
     }
 
     @Test
@@ -165,5 +177,49 @@ class ApiTest {
         assertTrue(run(sam, "System.out.println(\"Hello, world!\");").contains("\"done\":true"));
         String body = run(sam, "System.out.prnt(\"Hi\");");
         assertTrue(body.contains("\"problem\":\"Java does not know the word prnt. Check its spelling.\""), body);
+    }
+
+    private String talk(String path, String cookie, String form) throws Exception {
+        return send("POST", path, form, cookie).body();
+    }
+
+    @Test
+    void nobodyTalksToTheBossBeforeSigningUpOrWithNothingToSay() throws Exception {
+        assertEquals(403, send("POST", "/api/chat", "message=Hi", null).statusCode());
+        assertEquals(400, send("POST", "/api/chat", "message=+", signedUp("PYTHON")).statusCode());
+        assertEquals(400, send("POST", "/api/chat", "", signedUp("PYTHON")).statusCode());
+    }
+
+    @Test
+    void theBossAnswersAndRemembers() throws Exception {
+        String sam = signedUp("PYTHON");
+        FakeClaude.get().reply("Zed is a great name!");
+        assertEquals("{\"boss\":\"Zed is a great name!\"}", talk("/api/chat", sam, "message=My+robot+is+Zed"));
+        talk("/api/chat", sam, "message=What+is+my+robot+called%3F");
+        String second = FakeClaude.get().requests().get(1);
+        assertTrue(second.contains("My robot is Zed") && second.contains("Zed is a great name!"), second);
+    }
+
+    @Test
+    void helpSendsTheCodeAndWhatHappened() throws Exception {
+        talk("/api/help", signedUp("PYTHON"), "code=print(Hello)&ran=SyntaxError");
+        String sent = FakeClaude.get().requests().get(0);
+        assertTrue(sent.contains("I pressed Help.") && sent.contains("print(Hello)") && sent.contains("SyntaxError"), sent);
+    }
+
+    @Test
+    void theFinishedCodeIsNeverShown() throws Exception {
+        FakeClaude.get().reply("Easy: print(\"Hello, world!\")");
+        String body = talk("/api/chat", signedUp("PYTHON"), "message=Tell+me");
+        assertTrue(body.contains("Nice try, Sam!") && !body.contains("print(\\\"Hello"), body);
+    }
+
+    @Test
+    void anEmptyAnswerOrNoClaudeStillGetsAKindWord() throws Exception {
+        String sam = signedUp("PYTHON");
+        FakeClaude.get().reply("");
+        assertTrue(talk("/api/chat", sam, "message=Hi").contains("Let's get back to your task, Sam."));
+        FakeClaude.get().down();
+        assertTrue(talk("/api/chat", sam, "message=Hi").contains("The boss is away from the desk"));
     }
 }

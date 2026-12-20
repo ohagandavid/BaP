@@ -76,3 +76,10 @@ input[type=radio], input[type=checkbox] { accent-color: var(--purple); width: 1.
 .problem { margin: .3rem 0 0; color: #c2185b; font-weight: 700; }
 .done-mark { margin-left: .4rem; padding: .05rem .6rem; border-radius: 999px; background: var(--green); color: #fff; font-size: .9rem; }
 .task.finished { background: #e3fbe9; border-left-color: var(--green); }
+
+/* Talking to the boss: the player's own messages sit on the right in their own colour */
+#chat li.player { align-self: flex-end; max-width: 85%; background: #ffe3f0; border-radius: 1rem 1rem .2rem 1rem; }
+.ask { display: flex; gap: .4rem; }
+.ask input { flex: 1; min-width: 0; font: inherit; padding: .4rem .7rem; border: 2px solid #cfc4ff; border-radius: 999px; }
+.ask button { padding: .4rem 1rem; background: var(--blue); box-shadow: 0 3px 0 #2563c9; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

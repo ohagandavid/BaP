@@ -1,6 +1,10 @@
 package bap.web;
 
+import bap.boss.Claude;
+import bap.game.ApiKeys;
+import bap.game.BossTalk;
 import bap.game.Check;
+import bap.game.Conversation;
 import bap.game.Explain;
 import bap.game.Language;
 import bap.game.Office;
@@ -14,22 +18,28 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 /**
  * What the page asks the server, under /api/: the state it should show (GET state), the
  * Claude API key (POST key, once), a new player (POST player) and a run of the player's
- * code (POST run). Rules live in bap.game; running code in bap.sandbox.
+ * code (POST run), and talk with the boss (POST chat, POST help). Rules live in bap.game;
+ * running code in bap.sandbox; Claude in bap.boss.
  */
 public final class Api {
     private final KeyStore keys;
     private final PlayerStore players;
     private final Sandbox sandbox;
+    private final Claude claude;
+    /** Each player's chat with the boss, by player id, kept while the server runs. */
+    private final Map<String, Conversation> chats = new ConcurrentHashMap<>();
 
-    public Api(KeyStore keys, PlayerStore players, Sandbox sandbox) {
+    public Api(KeyStore keys, PlayerStore players, Sandbox sandbox, Claude claude) {
         this.keys = keys;
         this.players = players;
         this.sandbox = sandbox;
+        this.claude = claude;
     }
 
     /** Answers one request to /api/... and closes it. */
@@ -40,6 +50,14 @@ public final class Api {
             switch (route) {
                 case "GET /api/state" -> sendState(exchange, players.find(id));
                 case "POST /api/run" -> run(exchange, id, Requests.form(body(exchange)));
+                case "POST /api/chat" -> {
+                    Map<String, String> form = Requests.form(body(exchange));
+                    talk(exchange, id, form.getOrDefault("message", ""));
+                }
+                case "POST /api/help" -> {
+                    Map<String, String> form = Requests.form(body(exchange));
+                    talk(exchange, id, BossTalk.help(form.get("code"), form.get("ran")));
+                }
                 case "POST /api/key" -> saveKey(exchange, Requests.form(body(exchange)));
                 case "POST /api/player" -> signUp(exchange, Requests.form(body(exchange)));
                 default -> send(exchange, 404, error("Not found"));
@@ -53,12 +71,23 @@ public final class Api {
             send(exchange, 409, error("This BaP already has its Claude API key."));
             return;
         }
+        String key;
         try {
-            keys.save(form.get("key"));
+            key = ApiKeys.check(form.get("key"));
         } catch (IllegalArgumentException e) {
             send(exchange, 400, error(e.getMessage()));
             return;
         }
+        Optional<Boolean> accepted = claude.accepts(key);
+        if (accepted.isEmpty()) {
+            send(exchange, 400, error("BaP could not reach Claude to check the key. Check the internet connection and try again."));
+            return;
+        }
+        if (!accepted.get()) {
+            send(exchange, 400, error("Claude did not accept that key. Check it and try again."));
+            return;
+        }
+        keys.save(key);
         send(exchange, 200, "{\"hasKey\":true}");
     }
 
@@ -98,6 +127,34 @@ public final class Api {
             players.save(id, player);
         }
         send(exchange, 200, ran(run.output(), problem, player.firstTaskDone(), Office.afterRun(player, check, problem != null)));
+    }
+
+    /**
+     * Sends the boss the player's message (Help's says more than the chat shows) and answers
+     * with what the boss says. An answer that would give
+     * away the finished code is never shown: a hint takes its place.
+     */
+    private void talk(HttpExchange exchange, String id, String message) throws IOException {
+        Optional<Player> found = players.find(id);
+        if (found.isEmpty()) {
+            send(exchange, 403, error("Sign up first."));
+            return;
+        }
+        Player player = found.get();
+        if (message.isBlank()) {
+            send(exchange, 400, error("Type something to the boss first."));
+            return;
+        }
+        Conversation chat = chats.computeIfAbsent(id, k -> new Conversation());
+        String said;
+        try {
+            Optional<String> answer = claude.answer(BossTalk.instructions(player), chat.with(message));
+            said = answer.map(a -> BossTalk.givesAway(a) ? BossTalk.hintInstead(player) : a).orElse(BossTalk.backToWork(player));
+            chat.remember(message, said);
+        } catch (IOException e) {
+            said = BossTalk.away(player);
+        }
+        send(exchange, 200, "{\"boss\":" + Json.string(said) + "}");
     }
 
     private static String ran(String output, String problem, boolean done, String boss) {
