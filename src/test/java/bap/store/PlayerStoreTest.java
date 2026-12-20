@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class PlayerStoreTest {
-    private static final Player SAM = new Player("Zoë", "Rocket Robots = Fun", Language.LISP, false);
+    private static final Player SAM = new Player("Zoë", "Rocket Robots = Fun", Language.LISP, false, false);
 
     @TempDir
     Path data;
@@ -34,5 +34,13 @@ class PlayerStoreTest {
         assertEquals(Optional.empty(), players.find(null));
         assertEquals(Optional.empty(), players.find("../claude-api-key"));
         assertEquals(Optional.empty(), players.find("00000000-0000-0000-0000-000000000000"));
+    }
+
+    @Test
+    void savingAPlayerAgainKeepsTheirProgress() throws Exception {
+        PlayerStore players = new PlayerStore(data);
+        String id = players.add(SAM);
+        players.save(id, SAM.finishedFirstTask());
+        assertEquals(Optional.of(SAM.finishedFirstTask()), new PlayerStore(data).find(id));
     }
 }

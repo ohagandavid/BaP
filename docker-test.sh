@@ -21,6 +21,13 @@ fi
 CACHE=${GRADLE_CACHE:-$HOME/.cache/bap-gradle}; mkdir -p "$CACHE"
 CMD=(./gradlew test --console=plain "$@"); [ $# -gt 0 ] && [[ $1 != -* ]] && CMD=("$@")
 TTY=; [ -t 1 ] && TTY=-t
+# BaP runs players' code in Docker sandboxes, and the stories run real ones: the container
+# gets the host's Docker (its socket, its CLI, and the socket's group). The sandboxes are
+# the host's containers, so they are started with no mounts: the code goes in on stdin.
+SOCK=/var/run/docker.sock DOCKER_ARGS=()
+if [ -S "$SOCK" ] && command -v docker >/dev/null; then
+  DOCKER_ARGS=(-v "$SOCK:$SOCK" -v "$(command -v docker):/usr/local/bin/docker:ro" --group-add "$(stat -c %g "$SOCK")")
+fi
 # --no-daemon: the container goes when the run ends, so a daemon would only cost memory.
 # --network=host: runs in several worktrees share the Gradle cache, and Gradle hands a cache
 # lock from one process to the next by a message on the loopback network. Containers with
@@ -28,5 +35,5 @@ TTY=; [ -t 1 ] && TTY=-t
 # "Timeout waiting to lock journal cache".
 exec docker run --rm --init $TTY --ipc=host --network=host --user "$(id -u):$(id -g)" \
   -e HOME=/tmp -e GRADLE_USER_HOME=/gradle -e GRADLE_OPTS=-Dorg.gradle.daemon=false \
-  -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
+  -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 "${DOCKER_ARGS[@]}" \
   -v "$PWD:/work" -v "$CACHE:/gradle" -w /work "$IMAGE" "${CMD[@]}"

@@ -1,5 +1,6 @@
 package bap;
 
+import bap.sandbox.Sandbox;
 import bap.store.KeyStore;
 import bap.store.PlayerStore;
 import bap.web.Api;
@@ -58,7 +59,7 @@ public final class App {
     public static HttpServer start(InetSocketAddress address, Path data) throws IOException {
         HttpServer server = HttpServer.create(address, 0);
         server.createContext("/", App::serve);
-        server.createContext("/api/", new Api(new KeyStore(data), new PlayerStore(data))::handle);
+        server.createContext("/api/", new Api(new KeyStore(data), new PlayerStore(data), new Sandbox())::handle);
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         server.start();
         return server;
