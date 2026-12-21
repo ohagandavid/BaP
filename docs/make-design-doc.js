@@ -30,7 +30,8 @@ const SRC = path.join(__dirname, 'design.md');
 // JUnit tests: the test cases of the last run's results (build/test-results/test/), apart
 // from the stories, else the @Test methods in the source
 const RESULTS = path.join(ROOT, 'build/test-results/test');
-const results = fs.existsSync(RESULTS) ? fs.readdirSync(RESULTS).filter(f => /^TEST-.*\.xml$/.test(f) && !/^TEST-feature_file_/.test(f)) : [];
+// (a JUnit class's results are named for the class; a story's, and each row of a scenario outline's, for its words)
+const results = fs.existsSync(RESULTS) ? fs.readdirSync(RESULTS).filter(f => /^TEST-[\w.$]+\.xml$/.test(f)) : [];
 const countTests = dir => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) =>
   n + (e.isDirectory() ? countTests(path.join(dir, e.name)) : e.name.endsWith('.java') ? (fs.readFileSync(path.join(dir, e.name), 'utf8').match(/@Test\b/g) || []).length : 0), 0) : 0;
 const unitTests = results.length ? results.reduce((n, f) => n + (fs.readFileSync(path.join(RESULTS, f), 'utf8').match(/<testcase /g) || []).length, 0) : countTests(path.join(ROOT, 'src/test/java'));
