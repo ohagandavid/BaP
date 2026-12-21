@@ -53,7 +53,17 @@ class BossTalkTest {
         assertTrue(BossTalk.givesAway("Use print(\"Total:\", total) at the end.", List.of("Cats: 5", "Total: 10")), "a piece of a line of the goal");
         assertFalse(BossTalk.givesAway("Try print(\"Hi there\")\nand change the words to Hello, world!", HELLO));
         assertFalse(BossTalk.givesAway("The task wants the words Hello, world! on the screen.", HELLO));
-        assertFalse(BossTalk.givesAway("Tell your friend \"Hello, world!\" is the goal.", HELLO), "quoted, but not beside a print word");
+        assertFalse(BossTalk.givesAway("Tell your friend \"Hello, world!\" is the goal.", HELLO), "quoted, but no print command");
+    }
+
+    @Test
+    void wordsAboutPrintingWithTheGoalQuotedInASentenceGiveNothingAway() {
+        List<String> bolt = List.of("I am Bolt");
+        assertFalse(BossTalk.givesAway("Check your print line: the goal says \"I am Bolt\".", bolt));
+        assertFalse(BossTalk.givesAway("The format is off: the goal is \"Total: 8\", with a space.", List.of("Total: 8")));
+        assertFalse(BossTalk.givesAway("The goal says \"I am Bolt\", so what goes in print(...)?", bolt), "the goal's words come before the command, not in it");
+        assertTrue(BossTalk.givesAway("Easy: print(name, \"is a\", pet) does it.", List.of("Polly is a parrot")), "quoted words of the goal anywhere in the command");
+        assertTrue(BossTalk.givesAway("Type (format t \"I am Bolt\") in Lisp.", bolt));
     }
 
     @Test
@@ -68,7 +78,10 @@ class BossTalkTest {
     void anAnswerWith2OrMoreLinesOfCodeIsAProgramWhateverItPrints() {
         assertEquals(2, BossTalk.LINES_OF_A_PROGRAM);
         List<String> goal = List.of("1", "2", "3");
-        assertFalse(BossTalk.givesAway("A loop does it. For example print(i) shows the counter.", goal), "one line of code is a tiny example");
+        assertFalse(BossTalk.givesAway("print(i)", goal), "one line of code is a tiny example");
+        assertFalse(BossTalk.givesAway("Use print(cats) to show what is in the box.\nThen print(dogs) shows the other one.", goal),
+                "sentences that mention code are not lines of code");
+        assertTrue(BossTalk.givesAway("`cats = 3`\n`print(cats)`", goal), "code in backticks is still code");
         assertTrue(BossTalk.givesAway("for i in range(1, 4):\n    print(i)", goal));
         assertTrue(BossTalk.givesAway("Try this:\nfor (int i = 1; i <= 3; i++) {\n    System.out.println(i);\n}", goal));
         assertTrue(BossTalk.givesAway("FOR i = 1 TO 3\n  PRINT i\nNEXT i", goal));
@@ -81,7 +94,7 @@ class BossTalkTest {
 
     @Test
     void theBossHasKindWordsForAHintAnAbsenceAndNothingToSay() {
-        assertTrue(BossTalk.hintInstead(SAM).startsWith("Nice try, Sam! I won't write it for you"));
+        assertTrue(BossTalk.hintInstead(SAM).startsWith("I won't write it for you, Sam, but here's a hint:"));
         assertTrue(BossTalk.away(SAM).startsWith("The boss is away from the desk for a moment, Sam."));
         assertTrue(BossTalk.backToWork(SAM).startsWith("Let's get back to your task, Sam."));
     }

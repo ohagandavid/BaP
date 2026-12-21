@@ -13,12 +13,15 @@ import java.util.regex.Pattern;
  */
 public enum Technique {
     SUM("let the computer do the sum",
-            "[0-9A-Za-z_)$\\]]\\s*[-+*]\\s*[0-9A-Za-z_(]", null, null, "\\(\\s*[-+*]\\s"),
+            // a sign between two things (12 + 30), or one that changes a variable by itself (sold += 1, sold++)
+            "[0-9A-Za-z_)$\\]]\\s*(?:(?:[-+*/%]|//|\\*\\*)\\s*[0-9A-Za-z_(]|[-+*/%]=|\\+\\+|--)", null, null,
+            "\\(\\s*(?:[-+*/]|incf|decf|1[+-]|mod|rem)(?=[\\s()])"),
     VARIABLE("use a variable",
-            "(?mi)^\\s*(let\\s+)?[a-z_]\\w*\\$?\\s*=", "\\b[A-Za-z_]\\w*\\s*=(?!=)", "(?m)^\\s*[A-Za-z_]\\w*\\s*=(?!=)",
+            "(?mi)^\\s*(let\\s+)?[a-z_]\\w*\\$?\\s*=", "\\b[A-Za-z_]\\w*\\s*[-+*/%]?=(?!=)",
+            "(?m)^\\s*[A-Za-z_]\\w*(?:\\s*,\\s*[A-Za-z_]\\w*)*\\s*(?:[-+*/%]|//|\\*\\*)?=(?!=)",
             "\\(\\s*(defvar|defparameter|setq|setf|let\\*?)\\b"),
     DECISION("use an if",
-            "(?i)\\bif\\b", "\\bif\\b", null, "\\(\\s*(if|when|unless|cond)\\b"),
+            "(?i)\\bif\\b", "\\bif\\b|\\?", null, "\\(\\s*(if|when|unless|cond)\\b"),
     LOOP("use a loop",
             "(?i)\\b(for|while|repeat|do)\\b", "\\b(for|while)\\b", null, "\\(\\s*(loop|dotimes|dolist|do)\\b"),
     WHILE("use a while loop",
@@ -28,11 +31,11 @@ public enum Technique {
             "\\b[A-Za-z_][\\w<>\\[\\]]*\\s+(?!main\\b|if\\b|for\\b|while\\b|switch\\b)[A-Za-z_]\\w*\\s*\\([^()]*\\)\\s*\\{",
             "\\bdef\\s+\\w+\\s*\\(", "\\(\\s*defun\\s"),
     LIST("use a list",
-            "(?i)\\bdim\\b", "\\[", null, "\\(\\s*(list|vector|make-array)\\b|'\\("),
+            "(?i)\\bdim\\b", "\\[|\\b(?:Array)?List\\b", null, "\\(\\s*(list|vector|make-array)\\b|['#]\\("),
     NOTE("leave a note in your code",
             "(?im)^\\s*[#']|\\brem\\b|//", "//|/\\*", "#", ";"),
     REMAINDER("ask the computer for the remainder",
-            "(?i)\\bmod\\s*\\(", "%", null, "\\(\\s*(mod|rem)\\s");
+            "(?i)\\bmod\\b", "%", null, "\\(\\s*(mod|rem)\\s");
 
     private static final Pattern QUOTED = Pattern.compile("\"(?:\\\\.|[^\"\\\\\\n])*\"");
     private static final Pattern SINGLE_QUOTED = Pattern.compile("'(?:\\\\.|[^'\\\\\\n])*'");

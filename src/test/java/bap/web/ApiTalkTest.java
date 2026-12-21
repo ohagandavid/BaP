@@ -60,8 +60,8 @@ class ApiTalkTest {
         String sent = ApiServer.lastSent();
         assertTrue(sent.contains("Their project: Pet Shop Labels, for Paws and Claws, the pet shop. Their current task (7 of 20), \\\"A box for the answer\\\""), sent);
         assertTrue(sent.contains("Total: 8") && sent.contains("To finish it their code must use a variable and let the computer do the sum."), sent);
-        api.talk("/api/help", sam, "code=cats+%3D+3&task=0");
-        assertTrue(ApiServer.lastSent().contains("My task: Say hello: Make the robot say hello"), "a finished task still on the page");
+        api.talk("/api/help", sam, "code=cats+%3D+3&task=25");
+        assertTrue(ApiServer.lastSent().contains("My task: Adding boxes: With"), "the task just finished, still on the page");
     }
 
     @Test
@@ -69,11 +69,11 @@ class ApiTalkTest {
         String sam = api.signedUp("PYTHON");
         FakeClaude.get().reply("Easy: print(\"Hello, world!\")");
         String body = api.talk("/api/chat", sam, "message=Tell+me");
-        assertTrue(body.contains("Nice try, Sam!") && !body.contains("print(\\\"Hello"), body);
+        assertTrue(body.contains("I won't write it for you, Sam") && !body.contains("print(\\\"Hello"), body);
         api.finished(sam, 1);
         FakeClaude.get().reply("Sure! Type print(\"I am Bolt\") and press Run.");
         body = api.talk("/api/chat", sam, "message=Tell+me");
-        assertTrue(body.contains("Nice try, Sam!") && !body.contains("I am Bolt"), body);
+        assertTrue(body.contains("I won't write it for you, Sam") && !body.contains("I am Bolt"), body);
         FakeClaude.get().reply("Sure! Type print(\"Hello, world!\") and press Run.");
         assertTrue(api.talk("/api/chat", sam, "message=And+the+last+one%3F").contains("print(\\\"Hello, world!\\\")"), "the words of a task already finished give nothing away");
     }

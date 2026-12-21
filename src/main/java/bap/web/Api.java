@@ -35,6 +35,8 @@ public final class Api {
     private final Sandbox sandbox;
     private final Claude claude;
     private final Curriculum tasks;
+    /** Held while a player's save is read, marked and written, so two runs at once cannot lose a finished task. */
+    private final Object saving = new Object();
     /** Each player's chat with the boss, by player id, kept while the server runs. */
     private final Map<String, Conversation> chats = new ConcurrentHashMap<>();
 
@@ -106,14 +108,14 @@ public final class Api {
     }
 
     /**
-     * The task the page is showing, counted from 0: the one the player is on, or an earlier
-     * one they have just finished and not yet left. Anything else the page says is taken as
-     * the one they are on.
+     * The task the page is showing, counted from 0: the one the player is on, or the one
+     * before it, which they have just finished and not yet left. Anything else the page
+     * says is taken as the one they are on.
      */
     private static int shown(Player player, Map<String, String> form) {
         try {
             int task = Integer.parseInt(form.getOrDefault("task", ""));
-            return task >= 0 && task < player.done() ? task : player.done();
+            return task >= 0 && task == player.done() - 1 ? task : player.done();
         } catch (NumberFormatException e) {
             return player.done();
         }
@@ -125,31 +127,36 @@ public final class Api {
             send(exchange, 403, error("Sign up first."));
             return;
         }
-        Player player = found.get();
-        int index = shown(player, form);
-        boolean done = index < player.done();
+        Player asking = found.get();
         String code = form.getOrDefault("code", "");
         if (code.isBlank()) {
-            send(exchange, 200, ran("", null, done, Office.typeFirst(player)));
+            send(exchange, 200, ran("", null, shown(asking, form) < asking.done(), Office.typeFirst(asking)));
             return;
         }
-        Run run = sandbox.run(player.language(), code);
-        String problem = Explain.run(player.language(), run.errors(), run.exitCode(), Sandbox.SECONDS);
-        player = player.withCode(code);
-        Optional<Curriculum.Place> place = tasks.at(index);
+        Run run = sandbox.run(asking.language(), code);
+        String problem = Explain.run(asking.language(), run.errors(), run.exitCode(), Sandbox.SECONDS);
+        boolean done;
         String boss;
-        if (place.isEmpty()) {
-            boss = Office.freePlay(player, problem != null);
-        } else {
-            Marking marking = Marking.of(place.get().task(), player.language(), code, run.output());
-            if (problem == null && marking.done()) {
-                // A task finished again, before Next task is pressed, is not counted twice.
-                if (!done) player = player.finishedTask();
-                done = true;
+        // The save is read again, marked and written in one step: while this code ran, a run in
+        // another tab may have finished a task, and its progress must not be written over.
+        synchronized (saving) {
+            Player player = players.find(id).orElseThrow().withCode(code);
+            int index = shown(player, form);
+            done = index < player.done();
+            Optional<Curriculum.Place> place = tasks.at(index);
+            if (place.isEmpty()) {
+                boss = Office.freePlay(player, problem != null);
+            } else {
+                Marking marking = Marking.of(place.get().task(), player.language(), code, run.output());
+                if (problem == null && marking.done()) {
+                    // A task finished again, before Next task is pressed, is not counted twice.
+                    if (!done) player = player.finishedTask();
+                    done = true;
+                }
+                boss = Office.afterRun(player, place.get(), marking, problem != null);
             }
-            boss = Office.afterRun(player, place.get(), marking, problem != null);
+            players.save(id, player);
         }
-        players.save(id, player);
         send(exchange, 200, ran(run.output(), problem, done, boss));
     }
 

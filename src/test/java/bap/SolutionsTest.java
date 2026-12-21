@@ -54,7 +54,7 @@ class SolutionsTest {
 
     @ParameterizedTest
     @EnumSource(Language.class)
-    void theSolutionOfEveryTaskPrintsItsGoalAndUsesTheIdeasItsTaskAsksFor(Language language) throws Exception {
+    void theSolutionsOfAll200TasksPrintTheirGoalsAndUseTheIdeasTheirTasksAskFor(Language language) throws Exception {
         List<Callable<String>> jobs = new ArrayList<>();
         for (int p = 1; p <= beginner.projects().size(); p++) {
             List<Task> tasks = beginner.projects().get(p - 1).tasks();

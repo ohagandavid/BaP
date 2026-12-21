@@ -57,12 +57,12 @@ class ApiRunTest {
     void aRunIsMarkedAgainstTheTaskThePageShowsOrElseTheOneThePlayerIsOn() throws Exception {
         String sam = api.signedUp("PYTHON");
         api.finished(sam, 2);
-        // On task 3 (Hello, then I am Bolt): anything but a finished task's number means the task they are on.
-        for (String task : new String[] {"2", "7", "-1", "x", ""}) {
+        // On task 3 (Hello, then I am Bolt): anything but the number of the task just finished means the task they are on.
+        for (String task : new String[] {"2", "7", "0", "-1", "x", ""}) {
             assertTrue(api.run(sam, "print('I am Bolt')", task).contains("\"done\":false"), "task=" + task);
         }
         assertTrue(api.run(sam, "print('I am Bolt')").contains("\"done\":false"), "no task named");
-        assertTrue(api.run(sam, "print('I am Bolt')", "1").contains("\"done\":true"), "task 2, finished before, is still on the page");
+        assertTrue(api.run(sam, "print('I am Bolt')", "1").contains("\"done\":true"), "task 2, just finished, is still on the page");
         assertTrue(api.state(sam).body().contains("\"index\":2,"), "and nothing new was finished");
         assertTrue(api.run(sam, "print('Hello')\nprint('I am Bolt')", "2").contains("\"done\":true"));
         assertTrue(api.state(sam).body().contains("\"index\":3,"));

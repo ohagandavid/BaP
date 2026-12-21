@@ -28,12 +28,28 @@ class TechniqueTest {
         uses(Technique.SUM, JAVA, "System.out.println(8 * 7);");
         uses(Technique.SUM, BASIC, "PRINT price$ - 25");
         uses(Technique.SUM, LISP, "(princ (+ 12 30))");
+        uses(Technique.SUM, LISP, "(princ (+(* 2 3) 4))");
+        uses(Technique.SUM, PYTHON, "print(130 / 2)");
+        uses(Technique.SUM, PYTHON, "print(2 ** 5 // 3)");
         lacks(Technique.SUM, PYTHON, "print(42)");
         lacks(Technique.SUM, PYTHON, "print(\"12 + 30\")");
         lacks(Technique.SUM, PYTHON, "print('12 + 30')");
         lacks(Technique.SUM, PYTHON, "print(-5)  # 12 + 30");
-        lacks(Technique.SUM, JAVA, "for (int i = 0; i < 3; i++) { System.out.println(\"a - b\"); }");
+        lacks(Technique.SUM, JAVA, "if (a < 3) { System.out.println(\"a - b\"); } // a + b");
         lacks(Technique.SUM, LISP, "(princ 42) ; (+ 12 30)");
+        lacks(Technique.SUM, LISP, "(princ \"+ 1\")");
+    }
+
+    @Test
+    void changingAVariableByItselfIsASumToo() {
+        uses(Technique.SUM, PYTHON, "sold = 0\nsold += 1\nprint(sold)");
+        uses(Technique.SUM, PYTHON, "lemons -= 6");
+        uses(Technique.SUM, JAVA, "sold *= 2;");
+        uses(Technique.SUM, JAVA, "int sold = 0;\nsold++;");
+        uses(Technique.SUM, JAVA, "week--;");
+        uses(Technique.SUM, LISP, "(incf sold)");
+        uses(Technique.SUM, LISP, "(decf lemons 6)");
+        uses(Technique.SUM, LISP, "(princ (1+ n))");
     }
 
     @Test
@@ -44,6 +60,9 @@ class TechniqueTest {
         uses(Technique.VARIABLE, BASIC, "  LET cats = 3");
         uses(Technique.VARIABLE, LISP, "(defvar cats 3)");
         uses(Technique.VARIABLE, LISP, "(setq cats 5)");
+        uses(Technique.VARIABLE, PYTHON, "cats, dogs = 3, 5");
+        uses(Technique.VARIABLE, PYTHON, "    total += 5");
+        uses(Technique.VARIABLE, JAVA, "total += 5;");
         lacks(Technique.VARIABLE, PYTHON, "print(3)");
         lacks(Technique.VARIABLE, PYTHON, "print(\"a\", end=\"\")");
         lacks(Technique.VARIABLE, JAVA, "if (3 == 3) { System.out.println(3 <= 4); }");
@@ -59,6 +78,7 @@ class TechniqueTest {
         uses(Technique.DECISION, BASIC, "if cats > 2 then");
         uses(Technique.DECISION, LISP, "(cond ((> cats 2) (princ \"many\")))");
         uses(Technique.DECISION, LISP, "(if (> cats 2) (princ \"many\"))");
+        uses(Technique.DECISION, JAVA, "return a > b ? a : b;");
         lacks(Technique.DECISION, PYTHON, "print(\"if only\")");
         lacks(Technique.DECISION, LISP, "(princ \"if\")");
         lacks(Technique.DECISION, BASIC, "REM if it rains\nPRINT 1");
@@ -110,6 +130,9 @@ class TechniqueTest {
         uses(Technique.LIST, BASIC, "DIM scores(2)");
         uses(Technique.LIST, LISP, "(defvar scores (list 50 80))");
         uses(Technique.LIST, LISP, "(defvar scores '(50 80))");
+        uses(Technique.LIST, LISP, "(defvar scores #(50 80))");
+        uses(Technique.LIST, JAVA, "java.util.List<Integer> scores = java.util.List.of(50, 80);");
+        uses(Technique.LIST, JAVA, "var scores = new java.util.ArrayList<Integer>();");
         lacks(Technique.LIST, PYTHON, "print(50)");
         lacks(Technique.LIST, BASIC, "PRINT \"dim\"");
         lacks(Technique.LIST, LISP, "(princ 50)");
@@ -135,6 +158,7 @@ class TechniqueTest {
         uses(Technique.REMAINDER, PYTHON, "print(17 % 5)");
         uses(Technique.REMAINDER, JAVA, "System.out.println(17 % 5);");
         uses(Technique.REMAINDER, BASIC, "PRINT MOD(17, 5)");
+        uses(Technique.REMAINDER, BASIC, "left = mod (17, 5)");
         uses(Technique.REMAINDER, LISP, "(princ (mod 17 5))");
         lacks(Technique.REMAINDER, PYTHON, "print(2)");
         lacks(Technique.REMAINDER, BASIC, "PRINT 2 : REM mod(17, 5)");

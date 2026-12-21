@@ -18,8 +18,10 @@ public record Player(String firstName, String company, Language language, boolea
         return new Player(firstName, company, language, hints, done + 1, code);
     }
 
-    /** The same player having last run this code. */
+    /** The same player having last run this code: its first 10,000 characters, never ending on half of a character that takes two. */
     public Player withCode(String ran) {
-        return new Player(firstName, company, language, hints, done, ran.length() > MAX_CODE ? ran.substring(0, MAX_CODE) : ran);
+        if (ran.length() <= MAX_CODE) return new Player(firstName, company, language, hints, done, ran);
+        int keep = Character.isHighSurrogate(ran.charAt(MAX_CODE - 1)) ? MAX_CODE - 1 : MAX_CODE;
+        return new Player(firstName, company, language, hints, done, ran.substring(0, keep));
     }
 }

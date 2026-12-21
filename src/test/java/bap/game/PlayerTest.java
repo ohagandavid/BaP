@@ -28,4 +28,12 @@ class PlayerTest {
         assertEquals("x".repeat(10_000), sam.withCode("x".repeat(10_000) + "y").code());
         assertEquals(0, sam.withCode("print(2)").done());
     }
+
+    @Test
+    void aCharacterThatTakesTwoIsNeverCutInHalf() {
+        Player sam = Player.signUp("Sam", "Rocket Robots", "PYTHON", true);
+        String smile = "\uD83D\uDE00";
+        assertEquals("x".repeat(9_999), sam.withCode("x".repeat(9_999) + smile + "y").code(), "the smile would be cut at 10,000");
+        assertEquals("x".repeat(9_998) + smile, sam.withCode("x".repeat(9_998) + smile + "yy").code(), "a whole smile fits");
+    }
 }
