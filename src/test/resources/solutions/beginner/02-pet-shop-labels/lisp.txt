@@ -1,0 +1,88 @@
+=== 1
+(defvar cats 3)
+(princ cats) (terpri)
+=== 2
+(defvar fish 12)
+(princ fish) (terpri)
+=== 3
+(defvar cats 3)
+(princ "cats") (terpri)
+(princ cats) (terpri)
+=== 4
+(defvar dogs 5)
+(princ "Dogs: ") (princ dogs) (terpri)
+=== 5
+(defvar cats 3)
+(defvar dogs 5)
+(princ "Cats: ") (princ cats) (terpri)
+(princ "Dogs: ") (princ dogs) (terpri)
+=== 6
+(defvar cats 3)
+(defvar dogs 5)
+(princ (+ cats dogs)) (terpri)
+=== 7
+(defvar cats 3)
+(defvar dogs 5)
+(defvar total (+ cats dogs))
+(princ "Total: ") (princ total) (terpri)
+=== 8
+(defvar cats 5)
+(defvar dogs 5)
+(defvar total (+ cats dogs))
+(princ "Cats: ") (princ cats) (terpri)
+(princ "Dogs: ") (princ dogs) (terpri)
+(princ "Total: ") (princ total) (terpri)
+=== 9
+(defvar name "Rex")
+(princ name) (terpri)
+=== 10
+(defvar name "Rex")
+(princ "My name is ") (princ name) (terpri)
+=== 11
+(defvar name "Polly")
+(defvar pet "parrot")
+(princ name) (princ " is a ") (princ pet) (terpri)
+=== 12
+(defvar name "Rex")
+(defvar age 4)
+(princ name) (princ " is ") (princ age) (princ " years old") (terpri)
+=== 13
+(defvar price 3)
+(princ "Goldfish: ") (princ price) (princ " coins") (terpri)
+=== 14
+(defvar price 3)
+(defvar fish 5)
+(princ (* price fish)) (terpri)
+=== 15
+(defvar price 3)
+(defvar fish 5)
+(defvar cost (* price fish))
+(princ fish) (princ " goldfish cost ") (princ cost) (princ " coins") (terpri)
+=== 16
+(defvar cats 3)
+(defvar parrots 2)
+(princ "Legs: ") (princ (+ (* cats 4) (* parrots 2))) (terpri)
+=== 17
+(defvar dogs 5)
+(defvar days 7)
+(princ "Tins: ") (princ (* dogs days 2)) (terpri)
+=== 18
+(defvar name "Bella")
+(princ name) (princ " is here") (terpri)
+(princ name) (princ " wants a walk") (terpri)
+(princ "Good dog ") (princ name) (terpri)
+=== 19
+(defvar name "Max")
+(princ name) (princ " is here") (terpri)
+(princ name) (princ " wants a walk") (terpri)
+(princ "Good dog ") (princ name) (terpri)
+=== 20
+(defvar name "Coco")
+(defvar pet "rabbit")
+(defvar age 2)
+(defvar price 15)
+(princ "Name: ") (princ name) (terpri)
+(princ "Pet: ") (princ pet) (terpri)
+(princ "Age: ") (princ age) (terpri)
+(princ "Price: ") (princ price) (princ " coins") (terpri)
+(princ "Two for ") (princ (* price 2)) (princ " coins") (terpri)

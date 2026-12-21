@@ -1,0 +1,159 @@
+=== 1
+int[] scores = {50, 80, 65};
+System.out.println(scores[0]);
+=== 2
+int[] scores = {50, 80, 65};
+System.out.println(scores[0]);
+System.out.println(scores[1]);
+System.out.println(scores[2]);
+=== 3
+String[] games = {"Pong", "Snake", "Racer"};
+System.out.println(games[1]);
+=== 4
+String[] games = {"Pong", "Snake", "Racer"};
+int[] scores = {50, 80, 65};
+System.out.println(games[1] + " high score: " + scores[1]);
+=== 5
+int[] scores = {70, 95, 65, 90};
+for (int score : scores) {
+    System.out.println(score);
+}
+=== 6
+String[] games = {"Pong", "Snake", "Racer", "Blocks"};
+for (String game : games) {
+    System.out.println("Play " + game);
+}
+=== 7
+int[] scores = {70, 95, 65, 90};
+int total = 0;
+for (int score : scores) {
+    total = total + score;
+}
+System.out.println("Total: " + total);
+=== 8
+int[] scores = {70, 95, 65, 90};
+int players = 0;
+for (int score : scores) {
+    players = players + 1;
+}
+System.out.println("Players: " + players);
+=== 9
+int[] scores = {70, 95, 65, 90};
+int best = 0;
+for (int score : scores) {
+    if (score > best) {
+        best = score;
+    }
+}
+System.out.println("Best: " + best);
+=== 10
+int[] scores = {70, 95, 65, 90};
+int lowest = 100;
+for (int score : scores) {
+    if (score < lowest) {
+        lowest = score;
+    }
+}
+System.out.println("Lowest: " + lowest);
+=== 11
+int[] scores = {70, 95, 65, 90};
+int stickers = 0;
+for (int score : scores) {
+    if (score > 75) {
+        stickers = stickers + 1;
+    }
+}
+System.out.println("Stickers: " + stickers);
+=== 12
+int[] scores = {70, 95, 65, 90};
+for (int score : scores) {
+    if (score >= 80) {
+        System.out.println(score + " Prize");
+    } else {
+        System.out.println(score + " Try again");
+    }
+}
+=== 13
+int[] scores = {70, 95, 65, 90};
+scores[1] = 0;
+for (int score : scores) {
+    System.out.println(score);
+}
+=== 14
+int[] scores = {70, 95, 65, 90};
+for (int i = 0; i < 4; i++) {
+    scores[i] = scores[i] * 2;
+}
+for (int score : scores) {
+    System.out.println(score);
+}
+=== 15
+String[] names = {"Ava", "Ben", "Cy", "Dee"};
+int[] scores = {70, 95, 65, 90};
+for (int i = 0; i < 4; i++) {
+    System.out.println(names[i] + " " + scores[i]);
+}
+=== 16
+String[] names = {"Ava", "Ben", "Cy", "Dee"};
+int[] scores = {70, 95, 65, 90};
+int best = 0;
+String winner = "";
+for (int i = 0; i < 4; i++) {
+    if (scores[i] > best) {
+        best = scores[i];
+        winner = names[i];
+    }
+}
+System.out.println("Winner: " + winner + " with " + best);
+=== 17
+void medal(int score) {
+    if (score >= 90) {
+        System.out.println("Gold");
+    } else if (score >= 70) {
+        System.out.println("Silver");
+    } else {
+        System.out.println("Bronze");
+    }
+}
+
+void main() {
+    int[] scores = {70, 95, 65, 90};
+    for (int score : scores) {
+        medal(score);
+    }
+}
+=== 18
+int[] wins = {3, 5, 2, 4};
+for (int win : wins) {
+    for (int i = 0; i < win; i++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}
+=== 19
+int[] scores = {70, 95, 65, 90};
+for (int i = 3; i >= 0; i--) {
+    System.out.println(scores[i]);
+}
+=== 20
+String[] names = {"Ava", "Ben", "Cy", "Dee"};
+int[] scores = {70, 95, 65, 90};
+int total = 0;
+int best = 0;
+String winner = "";
+System.out.println("GAME ZONE SCORES");
+for (int i = 0; i < 4; i++) {
+    if (scores[i] >= 80) {
+        System.out.println(names[i] + " " + scores[i] + " Prize");
+    } else {
+        System.out.println(names[i] + " " + scores[i]);
+    }
+    total = total + scores[i];
+    if (scores[i] > best) {
+        best = scores[i];
+        winner = names[i];
+    }
+}
+System.out.println("Total: " + total);
+System.out.println("Best: " + best);
+System.out.println("Winner: " + winner);

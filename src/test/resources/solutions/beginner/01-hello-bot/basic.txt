@@ -1,0 +1,60 @@
+=== 1
+PRINT "Hello, world!"
+=== 2
+PRINT "I am Bolt"
+=== 3
+PRINT "Hello"
+PRINT "I am Bolt"
+=== 4
+PRINT "What do robots eat for a snack?"
+PRINT "Computer chips!"
+=== 5
+PRINT "********"
+PRINT "* BOLT *"
+PRINT "********"
+=== 6
+PRINT 7
+=== 7
+PRINT 12 + 30
+=== 8
+PRINT 90 - 25
+=== 9
+PRINT 8 * 7
+=== 10
+PRINT 24 * 60 * 60
+=== 11
+PRINT (2 + 3) * 4
+=== 12
+PRINT "2 + 2"
+PRINT 2 + 2
+=== 13
+PRINT "Battery: ", 50 + 25
+=== 14
+PRINT "3 + 4 = ", 3 + 4
+=== 15
+PRINT "Bolt has ", 4 * 5, " fingers"
+=== 16
+PRINT 3
+PRINT 2
+PRINT 1
+PRINT "Go!"
+=== 17
+REM This makes Bolt talk about notes.
+PRINT "Notes are for people"
+=== 18
+PRINT "+-----+"
+PRINT "| o o |"
+PRINT "|  ^  |"
+PRINT "| --- |"
+PRINT "+-----+"
+=== 19
+PRINT "Morning: ", 12
+PRINT "Afternoon: ", 30
+PRINT "Total: ", 12 + 30
+=== 20
+REM Bolt's welcome speech.
+PRINT "Hello, I am Bolt"
+PRINT "Welcome to our company"
+PRINT "I can do sums"
+PRINT "6 x 7 = ", 6 * 7
+PRINT "Goodbye!"

@@ -6,6 +6,7 @@ const $ = (id) => document.getElementById(id);
 const FIRST_NAME = /^\p{L}+(?:['-]\p{L}+)*$/u;
 let language = 'PYTHON';
 let lastRan = ''; // what the last run printed and what went wrong, for Help to show the boss
+let shown = 0; // the task on the page, counted from 0: a run and a talk say which one they are about
 
 async function ask(method, path, form) {
   const options = { method, headers: {} };
@@ -78,10 +79,35 @@ function renderOffice(player, office) {
   document.title = `${player.company} · Build a Programmer`;
   $('company-name').textContent = player.company;
   $('badge').textContent = `${player.firstName} · ${player.languageLabel}`;
-  $('task-text').textContent = office.task;
+  // The code they last ran is back in the box, unless they have typed something since the page opened.
+  if (!$('code').value) $('code').value = player.code;
+  Colours.paint($('code-colours'), $('code').value, language);
+  renderTask(office);
+  $('chat').replaceChildren();
+  say(office.greeting);
+  show('office');
+}
+
+// The words the boss asks with: a name in `backticks` is shown as code.
+function writeAsk(element, text) {
+  element.replaceChildren(...text.split('`').map((part, i) => {
+    if (i % 2 === 0) return document.createTextNode(part);
+    const code = document.createElement('code');
+    code.textContent = part;
+    return code;
+  }));
+}
+
+function renderTask(office) {
+  shown = office.index;
+  $('task-where').textContent = office.where;
+  $('task-title').textContent = office.title;
+  writeAsk($('task-text'), office.ask);
   $('task-hint').textContent = office.hint || '';
   $('task-hint').hidden = !office.hint;
-  markDone(office.done);
+  $('goal').textContent = office.goal.join('\n');
+  $('goal-box').hidden = office.finished;
+  markDone(false);
   const sheet = $('cheat-sheet');
   sheet.replaceChildren();
   for (const entry of office.cheatSheet) {
@@ -92,27 +118,36 @@ function renderOffice(player, office) {
     const how = document.createElement('p');
     how.textContent = entry.how;
     const example = document.createElement('pre');
+    example.dataset.testid = 'card-code';
     Colours.paint(example, entry.example, language);
     card.append(title, how, example);
     sheet.append(card);
   }
-  $('chat').replaceChildren();
-  say(office.greeting);
-  $('help').onclick = () => talk('api/help', { code: $('code').value, ran: lastRan }, 'Help!', office.helpLine);
-  Colours.paint($('code-colours'), $('code').value, language);
-  show('office');
+  $('help').onclick = () => talk('api/help', { code: $('code').value, ran: lastRan, task: shown }, 'Help!', office.helpLine);
 }
 
+// A finished task shows its tick and offers the next one.
 function markDone(done) {
   $('task-done').hidden = !done;
+  $('next').hidden = !done;
   document.querySelector('.task').classList.toggle('finished', done);
+}
+
+// Next task: the task card, goal and cheat sheet change; the chat and the player's code stay.
+async function next() {
+  const state = (await ask('GET', 'api/state')).body;
+  renderTask(state.office);
+  $('output').textContent = '';
+  $('problem').hidden = true;
+  lastRan = '';
+  if (state.office.news) say(state.office.news);
 }
 
 async function run() {
   $('run').disabled = true;
   $('running').hidden = false;
   try {
-    const answer = await ask('POST', 'api/run', { code: $('code').value });
+    const answer = await ask('POST', 'api/run', { code: $('code').value, task: shown });
     if (!answer.ok) { say(answer.body.error); return; }
     const r = answer.body;
     $('output').textContent = r.output;
@@ -156,12 +191,13 @@ $('signup-form').addEventListener('submit', async (e) => {
 });
 
 $('run').addEventListener('click', run);
+$('next').addEventListener('click', next);
 $('ask-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const message = $('ask').value.trim();
   if (!message) return;
   $('ask').value = '';
-  talk('api/chat', { message }, message);
+  talk('api/chat', { message, task: shown }, message);
 });
 $('code').addEventListener('input', (e) => Colours.paint($('code-colours'), e.target.value, language));
 // The coloured copy scrolls with the box the child types in.

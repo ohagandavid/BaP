@@ -1,0 +1,267 @@
+card: say
+title: Printing
+how: In Java, System.out.println shows words on the screen. The words go inside quote marks, inside the brackets, and the line ends with a semicolon.
+show:
+System.out.println("Hi there");
+
+card: lines
+title: One line after another
+how: Each println makes a new line. The computer does them in order, from the top down.
+show:
+System.out.println("One");
+System.out.println("Two");
+
+card: numbers
+title: Numbers
+how: A number needs no quote marks.
+show:
+System.out.println(25);
+
+card: sums
+title: Sums
+how: Leave out the quote marks and Java works the sum out. Use + to add, - to take away and * for times. Brackets are worked out first.
+show:
+System.out.println(2 + 3);
+System.out.println((2 + 3) * 10);
+
+card: join
+title: Words and numbers on one line
+how: A + joins words to what comes next. Put the space inside the quote marks, and give a sum brackets of its own.
+show:
+System.out.println("Eggs: " + (2 + 3));
+
+card: notes
+title: Notes
+how: A note starts with //. Java skips the rest of that line.
+show:
+// This prints a greeting.
+System.out.println("Hi there");
+
+card: box
+title: Variables
+how: A variable is a box with a name. The first time, say what it holds: int is a whole number. Then use its name wherever you need what is inside.
+show:
+int apples = 4;
+System.out.println(apples);
+System.out.println("Apples: " + apples);
+
+card: wordbox
+title: Variables for words
+how: A variable for words is a String, with a capital S. Put quote marks round the words, but never round the variable's name.
+show:
+String drink = "milk";
+System.out.println("I like " + drink);
+
+card: change
+title: Changing a variable
+how: Fill a variable again and the old value is gone. Write int only the first time. To add to it, use its own name in the sum.
+show:
+int eggs = 6;
+eggs = eggs + 1;
+System.out.println(eggs);
+
+card: if
+title: If
+how: The test goes in brackets. The lines between { and } only happen when it is true. A line after the } always happens.
+show:
+int apples = 5;
+if (apples > 3) {
+    System.out.println("Lots");
+}
+System.out.println("Bye");
+
+card: else
+title: Otherwise
+how: else gives an if a second path, for when the test is not true.
+show:
+int apples = 2;
+if (apples > 3) {
+    System.out.println("Lots");
+} else {
+    System.out.println("Not many");
+}
+
+card: compare
+title: Comparing
+how: > is more than and < is less than. >= is at least and <= is at most. == asks whether two numbers are equal, and != whether they are not.
+show:
+int eggs = 12;
+if (eggs == 12) {
+    System.out.println("A full box");
+}
+
+card: block
+title: Several lines on one path
+how: Every line between the { and the } of a path belongs to that path.
+show:
+int apples = 5;
+if (apples > 3) {
+    System.out.println("Lots");
+    System.out.println("Share some");
+} else {
+    System.out.println("Not many");
+}
+
+card: elseif
+title: More than two paths
+how: else if adds a middle path. Java takes the first path whose test is true and skips the rest.
+show:
+int eggs = 6;
+if (eggs > 10) {
+    System.out.println("Lots");
+} else if (eggs > 4) {
+    System.out.println("Some");
+} else {
+    System.out.println("Few");
+}
+
+card: andor
+title: And, or, not
+how: && is and: both tests must be true. || is or: one is enough. ! in front of a test in brackets turns it around.
+show:
+int eggs = 6;
+int milk = 0;
+if (eggs > 4 && milk > 0) {
+    System.out.println("Make pancakes");
+}
+if (!(milk > 0)) {
+    System.out.println("Buy milk");
+}
+
+card: ifinside
+title: An if inside an if
+how: An if can go inside a path of another if. Each if has its own { and }.
+show:
+int eggs = 6;
+if (eggs > 0) {
+    if (eggs > 10) {
+        System.out.println("Lots");
+    } else {
+        System.out.println("Some");
+    }
+}
+
+card: repeat
+title: Loops
+how: for repeats the lines between { and }. Here i starts at 0, the loop goes on while i is less than 4, and i++ adds 1 each time: 4 times round.
+show:
+for (int i = 0; i < 4; i++) {
+    System.out.println("Clap");
+}
+
+card: counting
+title: A loop that counts
+how: The loop's variable counts for you. Start it where you like, and use <= to include the last number.
+show:
+for (int i = 1; i <= 3; i++) {
+    System.out.println("Lap " + i);
+}
+
+card: stepping
+title: Counting backwards and in steps
+how: The last part of a for says how the counter changes. i = i + 10 goes up in tens. i-- takes 1 away, to count down.
+show:
+for (int i = 0; i <= 20; i = i + 10) {
+    System.out.println(i);
+}
+for (int i = 5; i >= 1; i--) {
+    System.out.println(i);
+}
+
+card: while
+title: While loops
+how: while repeats the lines between { and } for as long as its test is true. Something inside must change, or it never stops.
+show:
+int drops = 0;
+while (drops < 3) {
+    drops = drops + 1;
+    System.out.println(drops);
+}
+
+card: remainder
+title: Remainders
+how: % gives what is left over after sharing. 7 % 2 is 1, because 7 shared between 2 leaves 1 over.
+show:
+System.out.println(7 % 2);
+int eggs = 6;
+if (eggs % 2 == 0) {
+    System.out.println("Even");
+}
+
+card: sameline
+title: Staying on the same line
+how: System.out.print, without the ln, does not start a new line. A println with empty brackets ends the line.
+show:
+System.out.print("ab");
+System.out.print("cd");
+System.out.println();
+
+card: nest
+title: A loop inside a loop
+how: A loop can go inside a loop. For every time round the outside loop, the inside loop does all of its turns.
+show:
+for (int row = 0; row < 2; row++) {
+    for (int col = 0; col < 3; col++) {
+        System.out.print("o");
+    }
+    System.out.println();
+}
+
+card: function
+title: Functions
+how: A function is a name for the lines between its { and }. void means it gives nothing back. Once you have functions, your main lines go inside void main() { }.
+show:
+void wave() {
+    System.out.println("Bye bye");
+}
+void main() {
+    wave();
+}
+
+card: inputs
+title: Functions with inputs
+how: The brackets hold the function's inputs, each with what it holds: int or String. Give a value for each when you use the function.
+show:
+void wave(String who) {
+    System.out.println("Bye " + who);
+}
+void main() {
+    wave("Zed");
+}
+
+card: answer
+title: Functions that give an answer
+how: return gives an answer back. In place of void, say what the answer is: int for a whole number.
+show:
+int twice(int n) {
+    return n * 2;
+}
+void main() {
+    System.out.println(twice(8));
+}
+
+card: list
+title: Lists
+how: Java calls a list like this an array: int[] holds numbers and String[] holds words. Pick an item by its place, in square brackets. Places are counted from 0.
+show:
+String[] fruit = {"apple", "plum", "fig"};
+System.out.println(fruit[0]);
+
+card: each
+title: Going through a list
+how: This kind of for takes the items of a list one at a time. Say what an item is: int or String.
+show:
+String[] fruit = {"apple", "plum"};
+for (String item : fruit) {
+    System.out.println(item);
+}
+
+card: places
+title: Places in a list
+how: An item can be changed by its place. A counting loop can visit every place: with 3 items the places are 0, 1 and 2.
+show:
+int[] ages = {7, 9, 4};
+ages[1] = 10;
+for (int i = 0; i < 3; i++) {
+    System.out.println(ages[i]);
+}

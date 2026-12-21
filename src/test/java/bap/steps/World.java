@@ -9,4 +9,6 @@ public class World {
     Page page;
     /** The Claude API key this scenario gave the app, if it gave one. */
     String givenKey;
+    /** The code the player last put in the code box. */
+    String code;
 }

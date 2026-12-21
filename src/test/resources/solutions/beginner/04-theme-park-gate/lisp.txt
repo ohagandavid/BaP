@@ -1,0 +1,155 @@
+=== 1
+(defvar height 130)
+(if (> height 120)
+    (progn
+      (princ "You can ride") (terpri)))
+=== 2
+(defvar height 110)
+(if (> height 120)
+    (progn
+      (princ "You can ride") (terpri)))
+(princ "Next please") (terpri)
+=== 3
+(defvar height 110)
+(if (> height 120)
+    (progn
+      (princ "You can ride") (terpri))
+    (progn
+      (princ "Sorry, too small") (terpri)))
+=== 4
+(defvar height 150)
+(princ "Height: ") (princ height) (terpri)
+(if (> height 120)
+    (progn
+      (princ "You can ride") (terpri))
+    (progn
+      (princ "Sorry, too small") (terpri)))
+=== 5
+(defvar age 4)
+(if (< age 6)
+    (progn
+      (princ "All aboard") (terpri))
+    (progn
+      (princ "Too big for this one") (terpri)))
+=== 6
+(defvar visitor 100)
+(if (= visitor 100)
+    (progn
+      (princ "You win a prize") (terpri))
+    (progn
+      (princ "Welcome") (terpri)))
+=== 7
+(defvar day 3)
+(if (/= day 7)
+    (progn
+      (princ "The ghost train is open") (terpri))
+    (progn
+      (princ "The ghost train is shut") (terpri)))
+=== 8
+(defvar tokens 5)
+(if (>= tokens 5)
+    (progn
+      (princ "Enjoy the ride") (terpri))
+    (progn
+      (princ "Not enough tokens") (terpri)))
+=== 9
+(defvar friends 6)
+(if (<= friends 4)
+    (progn
+      (princ "Hop in") (terpri))
+    (progn
+      (princ "Too many of you") (terpri)))
+=== 10
+(defvar height 125)
+(if (> height 120)
+    (progn
+      (princ "You can ride") (terpri)
+      (princ "Hold on tight") (terpri))
+    (progn
+      (princ "Sorry, too small") (terpri)))
+=== 11
+(defvar money 20)
+(defvar cost (* 8 3))
+(if (> cost money)
+    (progn
+      (princ "Not enough money") (terpri))
+    (progn
+      (princ "Here are your tickets") (terpri)))
+=== 12
+(defvar money 30)
+(defvar cost (* 8 3))
+(defvar change 0)
+(if (>= money cost)
+    (progn
+      (setq change (- money cost))
+      (princ "Change: ") (princ change) (terpri))
+    (progn
+      (princ "Not enough money") (terpri)))
+=== 13
+(defvar riders 0)
+(defvar height 140)
+(if (> height 120)
+    (setq riders (+ riders 1)))
+(princ "Riders: ") (princ riders) (terpri)
+=== 14
+(defvar amy 140)
+(defvar ben 100)
+(defvar cal 125)
+(defvar riders 0)
+(if (> amy 120)
+    (setq riders (+ riders 1)))
+(if (> ben 120)
+    (setq riders (+ riders 1)))
+(if (> cal 120)
+    (setq riders (+ riders 1)))
+(princ "Riders: ") (princ riders) (terpri)
+=== 15
+(defvar coins 12)
+(if (>= coins 10)
+    (progn
+      (setq coins (- coins 10))
+      (princ "Fast pass bought") (terpri)))
+(princ "Coins left: ") (princ coins) (terpri)
+=== 16
+(defvar coins 7)
+(if (>= coins 10)
+    (progn
+      (setq coins (- coins 10))
+      (princ "Fast pass bought") (terpri)))
+(princ "Coins left: ") (princ coins) (terpri)
+=== 17
+(defvar water 25)
+(defvar rocket 18)
+(if (< water rocket)
+    (progn
+      (princ "Go to the water ride") (terpri))
+    (progn
+      (princ "Go to the rocket ride") (terpri)))
+=== 18
+(defvar best 40)
+(defvar score 55)
+(if (> score best)
+    (setq best score))
+(princ "Best: ") (princ best) (terpri)
+=== 19
+(defvar best 40)
+(defvar score 30)
+(if (> score best)
+    (setq best score))
+(princ "Best: ") (princ best) (terpri)
+=== 20
+(defvar height 135)
+(defvar tokens 6)
+(princ "Welcome to Funland") (terpri)
+(if (> height 120)
+    (progn
+      (princ "Tall enough") (terpri))
+    (progn
+      (princ "Too small") (terpri)))
+(if (>= tokens 5)
+    (progn
+      (princ "Enough tokens") (terpri)
+      (setq tokens (- tokens 5)))
+    (progn
+      (princ "Not enough tokens") (terpri)))
+(princ "Tokens left: ") (princ tokens) (terpri)

@@ -1,0 +1,88 @@
+=== 1
+cats = 3
+print(cats)
+=== 2
+fish = 12
+print(fish)
+=== 3
+cats = 3
+print("cats")
+print(cats)
+=== 4
+dogs = 5
+print("Dogs:", dogs)
+=== 5
+cats = 3
+dogs = 5
+print("Cats:", cats)
+print("Dogs:", dogs)
+=== 6
+cats = 3
+dogs = 5
+print(cats + dogs)
+=== 7
+cats = 3
+dogs = 5
+total = cats + dogs
+print("Total:", total)
+=== 8
+cats = 5
+dogs = 5
+total = cats + dogs
+print("Cats:", cats)
+print("Dogs:", dogs)
+print("Total:", total)
+=== 9
+name = "Rex"
+print(name)
+=== 10
+name = "Rex"
+print("My name is", name)
+=== 11
+name = "Polly"
+pet = "parrot"
+print(name, "is a", pet)
+=== 12
+name = "Rex"
+age = 4
+print(name, "is", age, "years old")
+=== 13
+price = 3
+print("Goldfish:", price, "coins")
+=== 14
+price = 3
+fish = 5
+print(price * fish)
+=== 15
+price = 3
+fish = 5
+cost = price * fish
+print(fish, "goldfish cost", cost, "coins")
+=== 16
+cats = 3
+parrots = 2
+print("Legs:", cats * 4 + parrots * 2)
+=== 17
+dogs = 5
+days = 7
+print("Tins:", dogs * days * 2)
+=== 18
+name = "Bella"
+print(name, "is here")
+print(name, "wants a walk")
+print("Good dog", name)
+=== 19
+name = "Max"
+print(name, "is here")
+print(name, "wants a walk")
+print("Good dog", name)
+=== 20
+name = "Coco"
+pet = "rabbit"
+age = 2
+price = 15
+print("Name:", name)
+print("Pet:", pet)
+print("Age:", age)
+print("Price:", price, "coins")
+print("Two for", price * 2, "coins")

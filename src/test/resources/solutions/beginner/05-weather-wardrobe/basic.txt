@@ -1,0 +1,204 @@
+=== 1
+temp = 30
+IF temp > 25 THEN
+  PRINT "Wear shorts"
+ELSIF temp > 15 THEN
+  PRINT "Wear a hoodie"
+ELSE
+  PRINT "Wear a coat"
+ENDIF
+=== 2
+temp = 18
+PRINT "Temperature: ", temp
+IF temp > 25 THEN
+  PRINT "Wear shorts"
+ELSIF temp > 15 THEN
+  PRINT "Wear a hoodie"
+ELSE
+  PRINT "Wear a coat"
+ENDIF
+=== 3
+temp = 3
+IF temp > 25 THEN
+  PRINT "Wear shorts"
+ELSIF temp > 15 THEN
+  PRINT "Wear a hoodie"
+ELSIF temp > 5 THEN
+  PRINT "Wear a coat"
+ELSE
+  PRINT "Wear a coat, hat and gloves"
+ENDIF
+=== 4
+wind = 50
+IF wind > 60 THEN
+  PRINT "Storm"
+ELSIF wind > 30 THEN
+  PRINT "Windy"
+ELSIF wind > 10 THEN
+  PRINT "Breezy"
+ELSE
+  PRINT "Calm"
+ENDIF
+=== 5
+temp = 28
+sunny = 1
+IF temp > 25 AND sunny = 1 THEN
+  PRINT "Wear a sun hat"
+ELSE
+  PRINT "No hat today"
+ENDIF
+=== 6
+temp = 8
+sunny = 1
+IF temp > 25 AND sunny = 1 THEN
+  PRINT "Wear a sun hat"
+ELSE
+  PRINT "No hat today"
+ENDIF
+=== 7
+rain = 0
+snow = 1
+IF rain = 1 OR snow = 1 THEN
+  PRINT "Wear boots"
+ELSE
+  PRINT "Wear sandals"
+ENDIF
+=== 8
+rain = 0
+snow = 0
+IF rain = 1 OR snow = 1 THEN
+  PRINT "Wear boots"
+ELSE
+  PRINT "Wear sandals"
+ENDIF
+=== 9
+sunny = 0
+IF NOT (sunny = 1) THEN
+  PRINT "Switch the lights on"
+ELSE
+  PRINT "Lights off"
+ENDIF
+=== 10
+temp = 14
+IF temp >= 10 AND temp <= 20 THEN
+  PRINT "Spring weather"
+ELSE
+  PRINT "Not spring weather"
+ENDIF
+=== 11
+temp = 38
+IF temp < 0 OR temp > 35 THEN
+  PRINT "Field closed"
+ELSE
+  PRINT "Field open"
+ENDIF
+=== 12
+rain = 1
+wind = 50
+IF rain = 1 THEN
+  IF wind > 40 THEN
+    PRINT "Wear a raincoat"
+  ELSE
+    PRINT "Take an umbrella"
+  ENDIF
+ELSE
+  PRINT "No rain today"
+ENDIF
+=== 13
+rain = 1
+wind = 10
+IF rain = 1 THEN
+  IF wind > 40 THEN
+    PRINT "Wear a raincoat"
+  ELSE
+    PRINT "Take an umbrella"
+  ENDIF
+ELSE
+  PRINT "No rain today"
+ENDIF
+=== 14
+temp = 24
+IF temp > 20 THEN
+  wear$ = "T-shirt"
+ELSE
+  wear$ = "hoodie"
+ENDIF
+PRINT "Today: ", wear$
+=== 15
+layers = 1
+temp = 4
+wind = 35
+IF temp < 15 THEN
+  layers = layers + 1
+ENDIF
+IF temp < 5 THEN
+  layers = layers + 1
+ENDIF
+IF wind > 30 THEN
+  layers = layers + 1
+ENDIF
+PRINT "Layers: ", layers
+=== 16
+temp = 30
+IF temp > 20 THEN
+  PRINT "Sun cream"
+ENDIF
+IF temp > 25 THEN
+  PRINT "Sun hat"
+ENDIF
+IF temp > 28 THEN
+  PRINT "Water bottle"
+ENDIF
+=== 17
+rain = 20 + 25
+IF rain > 50 THEN
+  PRINT "Red warning"
+ELSIF rain > 30 THEN
+  PRINT "Amber warning"
+ELSIF rain > 10 THEN
+  PRINT "Yellow warning"
+ELSE
+  PRINT "No warning"
+ENDIF
+=== 18
+rain = 0
+temp = 12
+wind = 20
+IF rain = 0 AND temp >= 10 AND wind < 50 THEN
+  PRINT "The trip is on"
+ELSE
+  PRINT "The trip is off"
+ENDIF
+=== 19
+rain = 0
+temp = 12
+wind = 60
+IF rain = 1 THEN
+  PRINT "Too wet"
+ELSIF temp < 10 THEN
+  PRINT "Too cold"
+ELSIF wind >= 50 THEN
+  PRINT "Too windy"
+ELSE
+  PRINT "The trip is on"
+ENDIF
+=== 20
+temp = 12
+rain = 1
+wind = 20
+PRINT "Temperature: ", temp
+IF temp > 25 THEN
+  PRINT "Wear shorts"
+ELSIF temp > 15 THEN
+  PRINT "Wear a hoodie"
+ELSE
+  PRINT "Wear a coat"
+ENDIF
+IF rain = 1 THEN
+  IF wind > 40 THEN
+    PRINT "Wear a raincoat"
+  ELSE
+    PRINT "Take an umbrella"
+  ENDIF
+ENDIF
+PRINT "Have a good day"

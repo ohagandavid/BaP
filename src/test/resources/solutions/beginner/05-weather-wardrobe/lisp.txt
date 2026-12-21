@@ -1,0 +1,190 @@
+=== 1
+(defvar temp 30)
+(cond ((> temp 25)
+       (princ "Wear shorts") (terpri))
+      ((> temp 15)
+       (princ "Wear a hoodie") (terpri))
+      (t
+       (princ "Wear a coat") (terpri)))
+=== 2
+(defvar temp 18)
+(princ "Temperature: ") (princ temp) (terpri)
+(cond ((> temp 25)
+       (princ "Wear shorts") (terpri))
+      ((> temp 15)
+       (princ "Wear a hoodie") (terpri))
+      (t
+       (princ "Wear a coat") (terpri)))
+=== 3
+(defvar temp 3)
+(cond ((> temp 25)
+       (princ "Wear shorts") (terpri))
+      ((> temp 15)
+       (princ "Wear a hoodie") (terpri))
+      ((> temp 5)
+       (princ "Wear a coat") (terpri))
+      (t
+       (princ "Wear a coat, hat and gloves") (terpri)))
+=== 4
+(defvar wind 50)
+(cond ((> wind 60)
+       (princ "Storm") (terpri))
+      ((> wind 30)
+       (princ "Windy") (terpri))
+      ((> wind 10)
+       (princ "Breezy") (terpri))
+      (t
+       (princ "Calm") (terpri)))
+=== 5
+(defvar temp 28)
+(defvar sunny 1)
+(if (and (> temp 25) (= sunny 1))
+    (progn
+      (princ "Wear a sun hat") (terpri))
+    (progn
+      (princ "No hat today") (terpri)))
+=== 6
+(defvar temp 8)
+(defvar sunny 1)
+(if (and (> temp 25) (= sunny 1))
+    (progn
+      (princ "Wear a sun hat") (terpri))
+    (progn
+      (princ "No hat today") (terpri)))
+=== 7
+(defvar rain 0)
+(defvar snow 1)
+(if (or (= rain 1) (= snow 1))
+    (progn
+      (princ "Wear boots") (terpri))
+    (progn
+      (princ "Wear sandals") (terpri)))
+=== 8
+(defvar rain 0)
+(defvar snow 0)
+(if (or (= rain 1) (= snow 1))
+    (progn
+      (princ "Wear boots") (terpri))
+    (progn
+      (princ "Wear sandals") (terpri)))
+=== 9
+(defvar sunny 0)
+(if (not (= sunny 1))
+    (progn
+      (princ "Switch the lights on") (terpri))
+    (progn
+      (princ "Lights off") (terpri)))
+=== 10
+(defvar temp 14)
+(if (and (>= temp 10) (<= temp 20))
+    (progn
+      (princ "Spring weather") (terpri))
+    (progn
+      (princ "Not spring weather") (terpri)))
+=== 11
+(defvar temp 38)
+(if (or (< temp 0) (> temp 35))
+    (progn
+      (princ "Field closed") (terpri))
+    (progn
+      (princ "Field open") (terpri)))
+=== 12
+(defvar rain 1)
+(defvar wind 50)
+(if (= rain 1)
+    (if (> wind 40)
+        (progn
+          (princ "Wear a raincoat") (terpri))
+        (progn
+          (princ "Take an umbrella") (terpri)))
+    (progn
+      (princ "No rain today") (terpri)))
+=== 13
+(defvar rain 1)
+(defvar wind 10)
+(if (= rain 1)
+    (if (> wind 40)
+        (progn
+          (princ "Wear a raincoat") (terpri))
+        (progn
+          (princ "Take an umbrella") (terpri)))
+    (progn
+      (princ "No rain today") (terpri)))
+=== 14
+(defvar temp 24)
+(defvar wear "")
+(if (> temp 20)
+    (setq wear "T-shirt")
+    (setq wear "hoodie"))
+(princ "Today: ") (princ wear) (terpri)
+=== 15
+(defvar layers 1)
+(defvar temp 4)
+(defvar wind 35)
+(if (< temp 15)
+    (setq layers (+ layers 1)))
+(if (< temp 5)
+    (setq layers (+ layers 1)))
+(if (> wind 30)
+    (setq layers (+ layers 1)))
+(princ "Layers: ") (princ layers) (terpri)
+=== 16
+(defvar temp 30)
+(if (> temp 20)
+    (progn
+      (princ "Sun cream") (terpri)))
+(if (> temp 25)
+    (progn
+      (princ "Sun hat") (terpri)))
+(if (> temp 28)
+    (progn
+      (princ "Water bottle") (terpri)))
+=== 17
+(defvar rain (+ 20 25))
+(cond ((> rain 50)
+       (princ "Red warning") (terpri))
+      ((> rain 30)
+       (princ "Amber warning") (terpri))
+      ((> rain 10)
+       (princ "Yellow warning") (terpri))
+      (t
+       (princ "No warning") (terpri)))
+=== 18
+(defvar rain 0)
+(defvar temp 12)
+(defvar wind 20)
+(if (and (= rain 0) (>= temp 10) (< wind 50))
+    (progn
+      (princ "The trip is on") (terpri))
+    (progn
+      (princ "The trip is off") (terpri)))
+=== 19
+(defvar rain 0)
+(defvar temp 12)
+(defvar wind 60)
+(cond ((= rain 1)
+       (princ "Too wet") (terpri))
+      ((< temp 10)
+       (princ "Too cold") (terpri))
+      ((>= wind 50)
+       (princ "Too windy") (terpri))
+      (t
+       (princ "The trip is on") (terpri)))
+=== 20
+(defvar temp 12)
+(defvar rain 1)
+(defvar wind 20)
+(princ "Temperature: ") (princ temp) (terpri)
+(cond ((> temp 25)
+       (princ "Wear shorts") (terpri))
+      ((> temp 15)
+       (princ "Wear a hoodie") (terpri))
+      (t
+       (princ "Wear a coat") (terpri)))
+(if (= rain 1)
+    (if (> wind 40)
+        (progn
+          (princ "Wear a raincoat") (terpri))
+        (progn
+          (princ "Take an umbrella") (terpri))))
+(princ "Have a good day") (terpri)

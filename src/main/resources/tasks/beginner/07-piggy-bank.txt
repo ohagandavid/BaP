@@ -1,0 +1,229 @@
+project: Piggy Bank
+customer: Penny and her piggy bank
+brief: Penny is saving up for a bike, and she wants an app that answers her questions. How many weeks until she has enough? What if she saves more each week? Nobody knows in advance how many times these loops will go round. They keep going while something is true.
+ideas: looping while something is true; counting the times round; remainders; odd and even; loops that decide
+
+task: While
+ask: A while loop keeps going as long as its test is true. Start `coins` at 0. While `coins` is less than 5, add 1 to it and print it.
+hint: Each time round, the loop asks its question again. When coins reaches 5 the answer is no, and the loop stops.
+uses: while
+needs: while variable
+goal:
+1
+2
+3
+4
+5
+
+task: Saving up
+ask: Penny saves 3 coins a week. Start `saved` at 0. While `saved` is less than 12, add 3 to it and print it.
+hint: The same loop, going up in threes.
+uses: while
+needs: while variable
+goal:
+3
+6
+9
+12
+
+task: Spending
+ask: Penny has 20 coins and spends 4 a day on stickers. Start `coins` at 20. While `coins` is more than 0, take 4 away and print what is left.
+hint: This loop counts down. It stops when there is nothing left.
+uses: while
+needs: while variable
+goal:
+16
+12
+8
+4
+0
+
+task: How many weeks?
+ask: The bike costs 50 coins and Penny saves 8 a week. Start `saved` and `weeks` at 0. While `saved` is less than 50, add 8 to `saved` and 1 to `weeks`. After the loop print Weeks: 7.
+hint: The loop changes two variables each time round. One holds the money and the other counts the weeks.
+uses: while change
+needs: while variable
+goal:
+Weeks: 7
+
+task: Week by week
+ask: Show Penny every week. The bike still costs 50 coins and she saves 8 a week. Use the same loop, and inside it print the week and the savings like this: Week 1 saved 8
+hint: Put the print inside the loop, after the two sums.
+uses: while join
+needs: while variable
+goal:
+Week 1 saved 8
+Week 2 saved 16
+Week 3 saved 24
+Week 4 saved 32
+Week 5 saved 40
+Week 6 saved 48
+Week 7 saved 56
+
+task: A growing amount
+ask: Penny saves 1 coin in week 1, 2 coins in week 2, 3 in week 3, and so on. Start `saved` and `week` at 0. While `saved` is less than 30, add 1 to `week` and then add `week` to `saved`. Print Weeks: 8.
+hint: Add 1 to week first. Then week is the right number of coins to add to saved.
+uses: while change
+needs: while variable
+goal:
+Weeks: 8
+
+task: Grandad's offer
+ask: Grandad offers to double Penny's money every week. Start `coins` at 1. While `coins` is at most 100, double it and print it.
+hint: The loop stops as soon as coins goes past 100.
+uses: while
+needs: while variable
+goal:
+2
+4
+8
+16
+32
+64
+128
+
+task: Count down with while
+ask: A while loop can do a countdown too. Start `n` at 5. While `n` is more than 0, print it and then take 1 away. After the loop print Done.
+hint: Print first, then take 1 away. If you forget to take 1 away, the loop never stops.
+uses: while
+needs: while variable
+goal:
+5
+4
+3
+2
+1
+Done
+
+task: What is left over
+ask: Penny shares 17 coins between 5 friends. The remainder is what is left over when the sharing is done. Print the remainder of 17 shared between 5.
+hint: The cheat sheet shows how to ask for a remainder.
+uses: remainder
+needs: remainder
+goal:
+2
+
+task: Odd or even
+ask: A number is even when sharing it between 2 leaves nothing over. Put 14 in `coins`. If the remainder of `coins` shared between 2 is equal to 0 print Even, otherwise print Odd.
+hint: Work out the remainder, and compare it with 0.
+uses: remainder else
+needs: remainder decision
+goal:
+Even
+
+task: Odd and even in a loop
+ask: For each number from 1 to 6, print the number and then the word odd or even.
+hint: A counting loop with the odd or even test inside it.
+uses: remainder counting else
+needs: remainder loop decision
+goal:
+1 odd
+2 even
+3 odd
+4 even
+5 odd
+6 even
+
+task: Every third week
+ask: Every third week Penny gets a bonus. For weeks 1 to 9 print the week number, and add the word Bonus! when the week shares between 3 with nothing left over.
+hint: A week is a bonus week when its remainder for 3 is 0.
+uses: remainder counting else
+needs: remainder loop decision
+goal:
+1
+2
+3 Bonus!
+4
+5
+6 Bonus!
+7
+8
+9 Bonus!
+
+task: Bonuses add up
+ask: Penny saves 5 coins every week for 8 weeks, and 10 extra in every fourth week. Add it all up in a loop and print Saved: 60.
+hint: Every week add 5. In weeks where the remainder for 4 is 0, add 10 as well.
+uses: remainder counting change
+needs: remainder loop decision
+goal:
+Saved: 60
+
+task: Stop at the target
+ask: Penny has 14 coins and saves 6 a week. The bike costs 50. Start `saved` at 14. While it is less than 50, add 6 and print it.
+hint: The loop does not have to start from 0.
+uses: while
+needs: while variable
+goal:
+20
+26
+32
+38
+44
+50
+
+task: The coin machine
+ask: A machine swaps 5 small coins for 1 big coin. Put 23 in `small` and 0 in `big`. While `small` is at least 5, take 5 away from it and add 1 to `big`. Print both.
+hint: Each time round, the loop makes one swap. It stops when there are too few small coins left.
+uses: while change
+needs: while variable
+goal:
+Big coins: 4
+Small coins: 3
+
+task: Catching up
+ask: Penny has 10 coins and saves 10 a week. Her brother Ravi has 40 and saves 4 a week. Put their coins in `penny` and `ravi` and start `weeks` at 0. While `penny` is at most `ravi`, add a week's savings to each and 1 to `weeks`. Print Weeks: 6.
+hint: The loop keeps going while Penny has not passed Ravi. Three variables change each time round.
+uses: while change compare
+needs: while variable
+goal:
+Weeks: 6
+
+task: The money box
+ask: Penny's money box holds 40 coins, and she drops in 7 at a time. Start `saved` at 0. While `saved` plus 7 is at most 40, add 7. Then print how much is saved and how much room is left.
+hint: The test has a sum in it. It checks whether the next 7 coins would still fit.
+uses: while sums join
+needs: while variable sum
+goal:
+Saved: 35
+Room left: 5
+
+task: Three prizes
+ask: Penny saves 5 coins a week for a ball (10 coins), a book (25) and a bike (50). Start `saved` at 0. While it is less than 50, add 5 and print the total. Add the word ball when the total is equal to 10, book when it is 25, and bike when it is 50.
+hint: Inside the loop, a chain decides whether to print the number alone or with a word.
+uses: while elseif
+needs: while decision variable
+goal:
+5
+10 ball
+15
+20
+25 book
+30
+35
+40
+45
+50 bike
+
+task: Lucky threes
+ask: How many of the numbers from 1 to 20 share between 3 with nothing left over? Start `lucky` at 0, test every number in a loop, and print Lucky numbers: 6.
+hint: Add 1 to lucky whenever the remainder for 3 is 0.
+uses: remainder counting change
+needs: remainder loop decision
+goal:
+Lucky numbers: 6
+
+task: Penny's plan
+ask: Make Penny's whole plan. The bike costs 60 coins. She starts with 12 and saves 7 a week, plus a bonus of 5 in every fourth week. While she has less than 60, add a week and its savings and print them. After the loop, say which week she buys the bike and how many coins she has left over.
+hint: Inside the loop: add 1 to the week, add 7, add the bonus if the week's remainder for 4 is 0, then print. The coins left are what she saved minus 60.
+uses: while remainder join
+needs: while decision remainder variable
+goal:
+Week 1 saved 19
+Week 2 saved 26
+Week 3 saved 33
+Week 4 saved 45
+Week 5 saved 52
+Week 6 saved 59
+Week 7 saved 66
+Bike bought in week 7
+Coins left: 6

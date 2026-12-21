@@ -36,11 +36,19 @@ public final class PlayerStore {
         p.setProperty("company", player.company());
         p.setProperty("language", player.language().name());
         p.setProperty("hints", Boolean.toString(player.hints()));
-        p.setProperty("firstTaskDone", Boolean.toString(player.firstTaskDone()));
+        p.setProperty("done", Integer.toString(player.done()));
+        p.setProperty("code", player.code());
         Files.createDirectories(dir);
         try (Writer out = Files.newBufferedWriter(dir.resolve(id + ".properties"), StandardCharsets.UTF_8)) {
             p.store(out, "A BaP player");
         }
+    }
+
+    /** How many tasks a save says are finished. A save from before there were projects only says whether the first one is. */
+    private static int done(Properties p) {
+        String done = p.getProperty("done");
+        if (done != null) return Integer.parseInt(done);
+        return Boolean.parseBoolean(p.getProperty("firstTaskDone")) ? 1 : 0;
     }
 
     /** The player with this id, if there is one. An id that is not one of ours finds nobody. */
@@ -54,6 +62,6 @@ public final class PlayerStore {
         }
         return Optional.of(new Player(p.getProperty("firstName"), p.getProperty("company"),
                 Language.of(p.getProperty("language")), Boolean.parseBoolean(p.getProperty("hints")),
-                Boolean.parseBoolean(p.getProperty("firstTaskDone"))));
+                done(p), p.getProperty("code", "")));
     }
 }

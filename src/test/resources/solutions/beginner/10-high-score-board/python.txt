@@ -1,0 +1,130 @@
+=== 1
+scores = [50, 80, 65]
+print(scores[0])
+=== 2
+scores = [50, 80, 65]
+print(scores[0])
+print(scores[1])
+print(scores[2])
+=== 3
+games = ["Pong", "Snake", "Racer"]
+print(games[1])
+=== 4
+games = ["Pong", "Snake", "Racer"]
+scores = [50, 80, 65]
+print(games[1], "high score:", scores[1])
+=== 5
+scores = [70, 95, 65, 90]
+for score in scores:
+    print(score)
+=== 6
+games = ["Pong", "Snake", "Racer", "Blocks"]
+for game in games:
+    print("Play", game)
+=== 7
+scores = [70, 95, 65, 90]
+total = 0
+for score in scores:
+    total = total + score
+print("Total:", total)
+=== 8
+scores = [70, 95, 65, 90]
+players = 0
+for score in scores:
+    players = players + 1
+print("Players:", players)
+=== 9
+scores = [70, 95, 65, 90]
+best = 0
+for score in scores:
+    if score > best:
+        best = score
+print("Best:", best)
+=== 10
+scores = [70, 95, 65, 90]
+lowest = 100
+for score in scores:
+    if score < lowest:
+        lowest = score
+print("Lowest:", lowest)
+=== 11
+scores = [70, 95, 65, 90]
+stickers = 0
+for score in scores:
+    if score > 75:
+        stickers = stickers + 1
+print("Stickers:", stickers)
+=== 12
+scores = [70, 95, 65, 90]
+for score in scores:
+    if score >= 80:
+        print(score, "Prize")
+    else:
+        print(score, "Try again")
+=== 13
+scores = [70, 95, 65, 90]
+scores[1] = 0
+for score in scores:
+    print(score)
+=== 14
+scores = [70, 95, 65, 90]
+for i in range(4):
+    scores[i] = scores[i] * 2
+for score in scores:
+    print(score)
+=== 15
+names = ["Ava", "Ben", "Cy", "Dee"]
+scores = [70, 95, 65, 90]
+for i in range(4):
+    print(names[i], scores[i])
+=== 16
+names = ["Ava", "Ben", "Cy", "Dee"]
+scores = [70, 95, 65, 90]
+best = 0
+winner = ""
+for i in range(4):
+    if scores[i] > best:
+        best = scores[i]
+        winner = names[i]
+print("Winner:", winner, "with", best)
+=== 17
+def medal(score):
+    if score >= 90:
+        print("Gold")
+    elif score >= 70:
+        print("Silver")
+    else:
+        print("Bronze")
+
+scores = [70, 95, 65, 90]
+for score in scores:
+    medal(score)
+=== 18
+wins = [3, 5, 2, 4]
+for win in wins:
+    for i in range(win):
+        print("*", end="")
+    print()
+=== 19
+scores = [70, 95, 65, 90]
+for i in range(3, -1, -1):
+    print(scores[i])
+=== 20
+names = ["Ava", "Ben", "Cy", "Dee"]
+scores = [70, 95, 65, 90]
+total = 0
+best = 0
+winner = ""
+print("GAME ZONE SCORES")
+for i in range(4):
+    if scores[i] >= 80:
+        print(names[i], scores[i], "Prize")
+    else:
+        print(names[i], scores[i])
+    total = total + scores[i]
+    if scores[i] > best:
+        best = scores[i]
+        winner = names[i]
+print("Total:", total)
+print("Best:", best)
+print("Winner:", winner)

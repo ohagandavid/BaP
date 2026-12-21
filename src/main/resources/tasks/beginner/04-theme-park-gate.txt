@@ -1,0 +1,170 @@
+project: Theme Park Gate
+customer: Funland theme park
+brief: Funland wants a robot gate for its rides. The gate measures each visitor, counts their tokens and decides what to say. So your code has to decide too: do one thing if something is true, and another thing if it is not.
+ideas: if; otherwise; comparing numbers (more than, less than, equal, not equal, at least, at most); several lines on one path
+
+task: Only if it is true
+ask: A visitor is 130 cm tall. Put 130 in `height`. If `height` is more than 120, print: You can ride
+hint: The print belongs to the if. It only happens when the test is true.
+uses: if
+needs: decision variable
+goal:
+You can ride
+
+task: When it is not true
+ask: The next visitor is 110 cm tall. Change `height` to 110. Keep the if that prints You can ride for more than 120, and after it always print Next please. This time the first message should not appear.
+hint: Next please does not belong to the if, so it prints every time. The cheat sheet shows where an if ends.
+uses: if
+needs: decision variable
+goal:
+Next please
+
+task: Otherwise
+ask: Small visitors should hear something kind. If `height` is more than 120 print You can ride, otherwise print Sorry, too small. Try it with `height` as 110.
+hint: The cheat sheet shows how to give an if a second path, for when the test is not true.
+uses: else
+needs: decision variable
+goal:
+Sorry, too small
+
+task: Test the other path
+ask: Good programmers test every path. Change `height` to 150. Print Height: 150 using the variable, then let the same if decide: more than 120 is You can ride, otherwise Sorry, too small.
+hint: Only the number changes, plus one new print before the if.
+uses: else join
+needs: decision variable
+goal:
+Height: 150
+You can ride
+
+task: Less than
+ask: The baby train is only for small children. Put 4 in `age`. If `age` is less than 6 print All aboard, otherwise print Too big for this one.
+hint: Less than is the sign that points the other way.
+uses: compare else
+needs: decision variable
+goal:
+All aboard
+
+task: Exactly equal
+ask: Visitor number 100 wins a prize. Put 100 in `visitor`. If `visitor` is equal to 100 print You win a prize, otherwise print Welcome.
+hint: Asking whether two things are equal has its own sign. The cheat sheet shows it.
+uses: compare else
+needs: decision variable
+goal:
+You win a prize
+
+task: Not equal
+ask: The ghost train is shut on day 7 of the week. Put 3 in `day`. If `day` is not equal to 7 print The ghost train is open, otherwise print The ghost train is shut.
+hint: The cheat sheet shows the sign for not equal.
+uses: compare else
+needs: decision variable
+goal:
+The ghost train is open
+
+task: At least
+ask: The big wheel costs 5 tokens. Put 5 in `tokens`. If `tokens` is at least 5 (that means 5 or more) print Enjoy the ride, otherwise print Not enough tokens.
+hint: More than 5 would turn away someone with exactly 5. Use the sign for more than or equal.
+uses: compare else
+needs: decision variable
+goal:
+Enjoy the ride
+
+task: At most
+ask: A teacup holds at most 4 people. Put 6 in `friends`. If `friends` is at most 4 (that means 4 or fewer) print Hop in, otherwise print Too many of you.
+hint: At most 4 means less than or equal to 4.
+uses: compare else
+needs: decision variable
+goal:
+Too many of you
+
+task: Two lines on one path
+ask: A path can hold more than one line. Put 125 in `height`. If it is more than 120 print You can ride and then Hold on tight. Otherwise print Sorry, too small.
+hint: The cheat sheet shows how to keep several lines together on one path.
+uses: block else
+needs: decision variable
+goal:
+You can ride
+Hold on tight
+
+task: A sum decides
+ask: Tickets cost 8 coins each. A family wants 3 and has 20 coins. Put 20 in `money` and work out `cost` as 8 * 3. If `cost` is more than `money` print Not enough money, otherwise print Here are your tickets.
+hint: You can compare two variables, just like a variable and a number.
+uses: compare else
+needs: decision variable sum
+goal:
+Not enough money
+
+task: Change from the till
+ask: Now the family has 30 coins, and the tickets still cost 24. If `money` is at least `cost`, work out the change and print Change: 6. Otherwise print Not enough money.
+hint: The change is the money minus the cost. Work it out on the path where they can pay.
+uses: compare block
+needs: decision variable sum
+goal:
+Change: 6
+
+task: Count the riders
+ask: An if can change a variable. Start `riders` at 0. A visitor with a `height` of 140 arrives. If they are more than 120 cm tall, add 1 to `riders`. Then print Riders: 1.
+hint: Inside the if, add 1 to riders. The print comes after the if.
+uses: if change
+needs: decision variable
+goal:
+Riders: 1
+
+task: Three friends
+ask: Amy is 140 cm tall, Ben is 100 and Cal is 125. Put their heights in `amy`, `ben` and `cal`, and start `riders` at 0. Give each friend an if of their own that adds 1 to `riders` when they are more than 120 cm tall. Print Riders: 2.
+hint: Three ifs, one after another. Each one tests a different variable.
+uses: if change
+needs: decision variable
+goal:
+Riders: 2
+
+task: Fast pass
+ask: A fast pass costs 10 coins. Put 12 in `coins`. If `coins` is at least 10, take 10 away and print Fast pass bought. After the if, always print how many coins are left.
+hint: Two lines belong to the if: the taking away and the message. The last print is outside it.
+uses: block change
+needs: decision variable
+goal:
+Fast pass bought
+Coins left: 2
+
+task: Not enough for a pass
+ask: Test the other path. The next visitor has only 7 coins, and a fast pass still costs 10. Change `coins` to 7 and run the same code.
+hint: With 7 coins the if is skipped, so nothing is taken away.
+uses: block change
+needs: decision variable
+goal:
+Coins left: 7
+
+task: The shorter queue
+ask: There are 25 people queuing for the water ride and 18 for the rocket ride. Put them in `water` and `rocket`. If `water` is less than `rocket` print Go to the water ride, otherwise print Go to the rocket ride.
+hint: Compare the two variables with each other.
+uses: compare else
+needs: decision variable
+goal:
+Go to the rocket ride
+
+task: A new best score
+ask: At the coconut stall the best score so far is 40. Put 40 in `best` and 55 in `score`. If `score` is more than `best`, copy `score` into `best`. Then print Best: 55.
+hint: Inside the if, best gets a new value: whatever is in score.
+uses: if change
+needs: decision variable
+goal:
+Best: 55
+
+task: Not beaten
+ask: The best score is still 40, and the next player scores 30. Change `score` to 30 and run the same check. The best score should stay as it was.
+hint: 30 is not more than 40, so the if is skipped and best keeps its old value.
+uses: if change
+needs: decision variable
+goal:
+Best: 40
+
+task: The gate
+ask: Build the whole gate for a visitor with a `height` of 135 and 6 `tokens`. Print the welcome. More than 120 cm tall is Tall enough, otherwise Too small. With at least 5 tokens, print Enough tokens and take 5 away; otherwise print Not enough tokens. Last, print the tokens left.
+hint: One print, then two ifs that each have an otherwise, then one last print.
+uses: else block change
+needs: decision variable
+goal:
+Welcome to Funland
+Tall enough
+Enough tokens
+Tokens left: 1

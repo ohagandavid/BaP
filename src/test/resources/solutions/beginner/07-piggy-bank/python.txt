@@ -1,0 +1,131 @@
+=== 1
+coins = 0
+while coins < 5:
+    coins = coins + 1
+    print(coins)
+=== 2
+saved = 0
+while saved < 12:
+    saved = saved + 3
+    print(saved)
+=== 3
+coins = 20
+while coins > 0:
+    coins = coins - 4
+    print(coins)
+=== 4
+saved = 0
+weeks = 0
+while saved < 50:
+    saved = saved + 8
+    weeks = weeks + 1
+print("Weeks:", weeks)
+=== 5
+saved = 0
+weeks = 0
+while saved < 50:
+    saved = saved + 8
+    weeks = weeks + 1
+    print("Week", weeks, "saved", saved)
+=== 6
+saved = 0
+week = 0
+while saved < 30:
+    week = week + 1
+    saved = saved + week
+print("Weeks:", week)
+=== 7
+coins = 1
+while coins <= 100:
+    coins = coins * 2
+    print(coins)
+=== 8
+n = 5
+while n > 0:
+    print(n)
+    n = n - 1
+print("Done")
+=== 9
+print(17 % 5)
+=== 10
+coins = 14
+if coins % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+=== 11
+for i in range(1, 7):
+    if i % 2 == 0:
+        print(i, "even")
+    else:
+        print(i, "odd")
+=== 12
+for week in range(1, 10):
+    if week % 3 == 0:
+        print(week, "Bonus!")
+    else:
+        print(week)
+=== 13
+saved = 0
+for week in range(1, 9):
+    saved = saved + 5
+    if week % 4 == 0:
+        saved = saved + 10
+print("Saved:", saved)
+=== 14
+saved = 14
+while saved < 50:
+    saved = saved + 6
+    print(saved)
+=== 15
+small = 23
+big = 0
+while small >= 5:
+    small = small - 5
+    big = big + 1
+print("Big coins:", big)
+print("Small coins:", small)
+=== 16
+penny = 10
+ravi = 40
+weeks = 0
+while penny <= ravi:
+    penny = penny + 10
+    ravi = ravi + 4
+    weeks = weeks + 1
+print("Weeks:", weeks)
+=== 17
+saved = 0
+while saved + 7 <= 40:
+    saved = saved + 7
+print("Saved:", saved)
+print("Room left:", 40 - saved)
+=== 18
+saved = 0
+while saved < 50:
+    saved = saved + 5
+    if saved == 10:
+        print(saved, "ball")
+    elif saved == 25:
+        print(saved, "book")
+    elif saved == 50:
+        print(saved, "bike")
+    else:
+        print(saved)
+=== 19
+lucky = 0
+for i in range(1, 21):
+    if i % 3 == 0:
+        lucky = lucky + 1
+print("Lucky numbers:", lucky)
+=== 20
+saved = 12
+week = 0
+while saved < 60:
+    week = week + 1
+    saved = saved + 7
+    if week % 4 == 0:
+        saved = saved + 5
+    print("Week", week, "saved", saved)
+print("Bike bought in week", week)
+print("Coins left:", saved - 60)

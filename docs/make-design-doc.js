@@ -11,11 +11,14 @@
 //   - item                  bullets
 //   > text                  a note (indented, italic, with a rule)
 //   | a | b |               a table; the first row is the header, the |---| row is skipped;
+//                           \| is a bar inside a cell, and <br> starts a new line in one
 //   Table: caption          a line just before a table gives it a numbered caption
+//   Table: caption {2,6,9}  ... and its columns these widths, in proportion
 //   ![caption](tests/out/home.png)        a numbered figure, 17 cm wide
 //   ![caption](tests/out/home.png){8}     ... 8 cm wide
 //   ---                     page break
-//   **bold**, *italic*, `code` inline
+//   **bold**, *italic*, `code` inline; \* is a star that is just a star, and inside `code`
+//                           every character is itself and runs of spaces are kept
 //   {{name}}                a value: date, unitTests (JUnit), coverage, stories, or anything
 //                           docs/design-data.js exports, if there is one
 const fs = require('fs'), path = require('path');
@@ -66,16 +69,20 @@ const VALUES = {
 
 // ---------------- tiny ODF writer ----------------
 const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const inline = s => x(s).replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>').replace(/`(.+?)`/g, '<text:span text:style-name="Code">$1</text:span>').replace(/\*(.+?)\*/g, '<text:span text:style-name="Em">$1</text:span>');
+const STAR = '\ue000'; // a star written \* stays a star: it is put back after bold and italic are found
+// inside `code` every character is itself; runs of spaces are kept, and <br> starts a new line
+const code = t => x(t).split('&lt;br&gt;').map(l => l.replace(/^ +/, m => `<text:s text:c="${m.length}"/>`).replace(/ {2,}/g, m => ` <text:s text:c="${m.length - 1}"/>`)).join('<text:line-break/>');
+const words = t => x(t.replace(/\\\*/g, STAR)).replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>').replace(/\*(.+?)\*/g, '<text:span text:style-name="Em">$1</text:span>').replace(/&lt;br&gt;/g, '<text:line-break/>').replaceAll(STAR, '*');
+const inline = s => String(s).split('`').map((part, i) => i % 2 ? `<text:span text:style-name="Code">${code(part)}</text:span>` : words(part)).join('');
 const body = [], autos = [];
 let fig = 0, tab = 0;
 const H = (lvl, t) => body.push(`<text:h text:style-name="Heading_20_${lvl}" text:outline-level="${lvl}">${x(t)}</text:h>`);
 const P = (t, st = 'Text_20_body') => body.push(`<text:p text:style-name="${st}">${inline(t)}</text:p>`);
 const L = items => body.push(`<text:list text:style-name="Bullets">${items.map(i => `<text:list-item><text:p text:style-name="List_20_text">${inline(i)}</text:p></text:list-item>`).join('')}</text:list>`);
-function T(head, rows, caption) {
+function T(head, rows, caption, given) {
   const n = ++tab, total = 17.19;
-  // columns as wide as their longest cell, within reason
-  const widths = head.map((h, i) => Math.min(60, Math.max(6, ...[h, ...rows.map(r => r[i] || '')].map(c => String(c).length))));
+  // columns as wide as their longest cell, within reason, unless the caption gave their widths
+  const widths = given || head.map((h, i) => Math.min(60, Math.max(6, ...[h, ...rows.map(r => r[i] || '')].map(c => String(c).length))));
   const sum = widths.reduce((a, b) => a + b, 0);
   autos.push(`<style:style style:name="Tab${n}" style:family="table"><style:table-properties style:width="${total}cm" table:align="margins" fo:margin-top="0.1cm" fo:margin-bottom="0.15cm"/></style:style>`);
   widths.forEach((w, i) => autos.push(`<style:style style:name="Tab${n}.C${i}" style:family="table-column"><style:table-column-properties style:column-width="${(w / sum * total).toFixed(2)}cm"/></style:style>`));
@@ -110,7 +117,8 @@ if (missing.size) { console.error(`docs/design.md uses unknown values: ${[...mis
 const lines = md.split('\n');
 let title = NAME;
 const toc = lines.filter(l => /^## /.test(l)).map(l => l.slice(3).trim()).filter(h => h !== 'Contents');
-const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+// a row's cells: parted by bars, except a bar written \| which is the cell's own
+const cells = l => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|'));
 for (let i = 0; i < lines.length; i++) {
   const l = lines[i], t = l.trim();
   if (!t) continue;
@@ -134,12 +142,15 @@ for (let i = 0; i < lines.length; i++) {
     }
     i--; L(items);
   } else if (/^Table: /.test(t) || t.startsWith('|')) {
-    let caption = null;
-    if (/^Table: /.test(t)) { caption = t.slice(7); i++; }
+    let caption = null, given = null;
+    if (/^Table: /.test(t)) {
+      const m = t.slice(7).match(/^(.*?)(?:\s*\{([\d.,\s]+)\})?$/);
+      caption = m[1]; given = m[2] ? m[2].split(',').map(Number) : null; i++;
+    }
     const rows = [];
     while (i < lines.length && lines[i].trim().startsWith('|')) { if (!/^\|[\s:|-]+\|$/.test(lines[i].trim())) rows.push(cells(lines[i])); i++; }
     i--;
-    if (rows.length) T(rows[0], rows.slice(1), caption);
+    if (rows.length) T(rows[0], rows.slice(1), caption, given);
   } else if (t.startsWith('> ')) {
     let s = t.slice(2);
     while (i + 1 < lines.length && lines[i + 1].trim().startsWith('> ')) s += ' ' + lines[++i].trim().slice(2);

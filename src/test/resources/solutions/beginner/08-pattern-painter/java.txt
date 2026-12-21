@@ -1,0 +1,172 @@
+=== 1
+System.out.print("Wall");
+System.out.println("paper");
+=== 2
+for (int i = 0; i < 8; i++) {
+    System.out.print("*");
+}
+System.out.println();
+=== 3
+for (int i = 0; i < 8; i++) {
+    System.out.print("*");
+}
+System.out.println();
+for (int i = 0; i < 8; i++) {
+    System.out.print("-");
+}
+System.out.println();
+=== 4
+for (int i = 1; i <= 9; i++) {
+    System.out.print(i + " ");
+}
+System.out.println();
+=== 5
+for (int i = 0; i < 5; i++) {
+    System.out.print("*");
+    System.out.print("-");
+}
+System.out.println();
+=== 6
+for (int row = 0; row < 3; row++) {
+    for (int col = 0; col < 6; col++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}
+=== 7
+for (int row = 0; row < 4; row++) {
+    for (int col = 0; col < 10; col++) {
+        System.out.print("#");
+    }
+    System.out.println();
+}
+=== 8
+int rows = 2;
+int width = 12;
+for (int row = 0; row < rows; row++) {
+    for (int col = 0; col < width; col++) {
+        System.out.print("+");
+    }
+    System.out.println();
+}
+=== 9
+for (int row = 1; row <= 3; row++) {
+    System.out.print(row + " ");
+    for (int col = 0; col < 5; col++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}
+=== 10
+for (int row = 1; row <= 5; row++) {
+    for (int col = 0; col < row; col++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}
+=== 11
+for (int row = 5; row >= 1; row--) {
+    for (int col = 0; col < row; col++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}
+=== 12
+for (int row = 1; row <= 4; row++) {
+    for (int col = 1; col <= row; col++) {
+        System.out.print(col + " ");
+    }
+    System.out.println();
+}
+=== 13
+for (int row = 1; row <= 5; row++) {
+    for (int col = 1; col <= 5; col++) {
+        System.out.print((row * col) + " ");
+    }
+    System.out.println();
+}
+=== 14
+for (int row = 1; row <= 6; row++) {
+    for (int col = 0; col < 8; col++) {
+        if (row % 2 == 1) {
+            System.out.print("*");
+        } else {
+            System.out.print("-");
+        }
+    }
+    System.out.println();
+}
+=== 15
+for (int row = 0; row < 4; row++) {
+    for (int col = 1; col <= 8; col++) {
+        if (col % 2 == 1) {
+            System.out.print("*");
+        } else {
+            System.out.print("-");
+        }
+    }
+    System.out.println();
+}
+=== 16
+for (int row = 1; row <= 4; row++) {
+    for (int col = 1; col <= 8; col++) {
+        if ((row + col) % 2 == 0) {
+            System.out.print("*");
+        } else {
+            System.out.print(".");
+        }
+    }
+    System.out.println();
+}
+=== 17
+for (int row = 1; row <= 4; row++) {
+    for (int col = 1; col <= 6; col++) {
+        if (row == 1 || row == 4 || col == 1 || col == 6) {
+            System.out.print("*");
+        } else {
+            System.out.print(".");
+        }
+    }
+    System.out.println();
+}
+=== 18
+for (int row = 1; row <= 5; row++) {
+    for (int col = 1; col <= 5; col++) {
+        if (row == col) {
+            System.out.print("*");
+        } else {
+            System.out.print(".");
+        }
+    }
+    System.out.println();
+}
+=== 19
+int stars = 0;
+for (int row = 1; row <= 6; row++) {
+    for (int col = 0; col < row; col++) {
+        stars = stars + 1;
+    }
+}
+System.out.println("Stars: " + stars);
+=== 20
+int width = 10;
+int rows = 4;
+for (int col = 0; col < width; col++) {
+    System.out.print("=");
+}
+System.out.println();
+for (int row = 1; row <= rows; row++) {
+    for (int col = 1; col <= width; col++) {
+        if ((row + col) % 2 == 0) {
+            System.out.print("*");
+        } else {
+            System.out.print(".");
+        }
+    }
+    System.out.println();
+}
+for (int col = 0; col < width; col++) {
+    System.out.print("=");
+}
+System.out.println();
+System.out.println("Size: " + width + " by " + rows);

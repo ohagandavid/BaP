@@ -1,0 +1,269 @@
+card: say
+title: Printing
+how: In BASIC, PRINT shows words on the screen. The words go inside quote marks.
+show:
+PRINT "Hi there"
+
+card: lines
+title: One line after another
+how: Each PRINT makes a new line. The computer does them in order, from the top down.
+show:
+PRINT "One"
+PRINT "Two"
+
+card: numbers
+title: Numbers
+how: A number needs no quote marks.
+show:
+PRINT 25
+
+card: sums
+title: Sums
+how: Leave out the quote marks and BASIC works the sum out. Use + to add, - to take away and * for times. Brackets are worked out first.
+show:
+PRINT 2 + 3
+PRINT (2 + 3) * 10
+
+card: join
+title: Words and numbers on one line
+how: Put a comma between the things you want to print. They come out side by side, so put the space inside the quote marks.
+show:
+PRINT "Apples: ", 2 + 3
+
+card: notes
+title: Notes
+how: A note starts with REM. BASIC skips the rest of that line.
+show:
+REM This prints a greeting.
+PRINT "Hi there"
+
+card: box
+title: Variables
+how: A variable is a box with a name. Fill it with =, then use its name wherever you need what is inside.
+show:
+apples = 4
+PRINT apples
+PRINT "Apples: ", apples
+
+card: wordbox
+title: Variables for words
+how: A variable for words has a $ on the end of its name. Put quote marks round the words, but never round the variable's name.
+show:
+drink$ = "milk"
+PRINT "I like ", drink$
+
+card: change
+title: Changing a variable
+how: Fill a variable again and the old value is gone. To add to it, use its own name in the sum.
+show:
+eggs = 6
+eggs = eggs + 1
+PRINT eggs
+
+card: if
+title: If
+how: The lines between IF ... THEN and ENDIF only happen when the test is true. A line after ENDIF always happens.
+show:
+apples = 5
+IF apples > 3 THEN
+  PRINT "Lots of apples"
+ENDIF
+PRINT "Bye"
+
+card: else
+title: Otherwise
+how: ELSE gives an IF a second path, for when the test is not true.
+show:
+apples = 2
+IF apples > 3 THEN
+  PRINT "Lots"
+ELSE
+  PRINT "Not many"
+ENDIF
+
+card: compare
+title: Comparing
+how: > is more than and < is less than. >= is at least and <= is at most. = asks whether two things are equal, and <> whether they are not.
+show:
+eggs = 12
+IF eggs = 12 THEN
+  PRINT "A full box"
+ENDIF
+
+card: block
+title: Several lines on one path
+how: Every line between THEN and ELSE belongs to the first path, and every line between ELSE and ENDIF to the second.
+show:
+apples = 5
+IF apples > 3 THEN
+  PRINT "Lots"
+  PRINT "Share some"
+ELSE
+  PRINT "Not many"
+ENDIF
+
+card: elseif
+title: More than two paths
+how: ELSIF adds a middle path. BASIC takes the first path whose test is true and skips the rest.
+show:
+eggs = 6
+IF eggs > 10 THEN
+  PRINT "Lots"
+ELSIF eggs > 4 THEN
+  PRINT "Some"
+ELSE
+  PRINT "Few"
+ENDIF
+
+card: andor
+title: And, or, not
+how: AND needs both tests to be true. OR needs just one. NOT in front of a test in brackets turns it around.
+show:
+eggs = 6
+milk = 0
+IF eggs > 4 AND milk > 0 THEN
+  PRINT "Make pancakes"
+ENDIF
+IF NOT (milk > 0) THEN
+  PRINT "Buy milk"
+ENDIF
+
+card: ifinside
+title: An if inside an if
+how: An IF can go inside a path of another IF. Each IF needs its own ENDIF.
+show:
+eggs = 6
+IF eggs > 0 THEN
+  IF eggs > 10 THEN
+    PRINT "Lots of eggs"
+  ELSE
+    PRINT "Some eggs"
+  ENDIF
+ENDIF
+
+card: repeat
+title: Loops
+how: FOR repeats the lines down to NEXT. This loop goes round 4 times.
+show:
+FOR i = 1 TO 4
+  PRINT "Clap"
+NEXT i
+
+card: counting
+title: A loop that counts
+how: The loop's variable counts for you, from the first number to the last.
+show:
+FOR i = 1 TO 3
+  PRINT "Lap ", i
+NEXT i
+
+card: stepping
+title: Counting backwards and in steps
+how: STEP sets the size of each step. A minus step counts down.
+show:
+FOR i = 0 TO 20 STEP 10
+  PRINT i
+NEXT i
+FOR i = 5 TO 1 STEP -1
+  PRINT i
+NEXT i
+
+card: while
+title: While loops
+how: WHILE repeats the lines down to WEND for as long as its test is true. Something inside must change, or it never stops.
+show:
+drops = 0
+WHILE drops < 3
+  drops = drops + 1
+  PRINT drops
+WEND
+
+card: remainder
+title: Remainders
+how: MOD gives what is left over after sharing. MOD(7, 2) is 1, because 7 shared between 2 leaves 1 over.
+show:
+PRINT MOD(7, 2)
+eggs = 6
+IF MOD(eggs, 2) = 0 THEN
+  PRINT "An even number"
+ENDIF
+
+card: sameline
+title: Staying on the same line
+how: A semicolon at the end of a PRINT stops it starting a new line. A PRINT with nothing after it ends the line.
+show:
+PRINT "ab";
+PRINT "cd";
+PRINT
+
+card: nest
+title: A loop inside a loop
+how: A loop can go inside a loop. For every time round the outside loop, the inside loop does all of its turns.
+show:
+FOR row = 1 TO 2
+  FOR col = 1 TO 3
+    PRINT "o";
+  NEXT col
+  PRINT
+NEXT row
+
+card: function
+title: Functions
+how: BASIC calls a function a SUB: a name for the lines down to END SUB. Write the name with brackets to run them.
+show:
+SUB wave()
+  PRINT "Bye bye"
+END SUB
+wave()
+
+card: inputs
+title: Functions with inputs
+how: Names in the brackets are the SUB's inputs, and one for words ends in $. Give a value for each when you use it.
+show:
+SUB wave(who$)
+  PRINT "Bye ", who$
+END SUB
+wave("Zed")
+
+card: answer
+title: Functions that give an answer
+how: RETURN gives an answer back to wherever the SUB was used.
+show:
+SUB twice(n)
+  RETURN n * 2
+END SUB
+PRINT twice(8)
+
+card: list
+title: Lists
+how: DIM makes a list with room for that many items (BASIC calls it an array). Fill and pick items by their place, in brackets. Places are counted from 1, and a list of words has a $ on its name.
+show:
+DIM fruit$(3)
+fruit$(1) = "apple"
+fruit$(2) = "plum"
+fruit$(3) = "fig"
+PRINT fruit$(1)
+
+card: each
+title: Going through a list
+how: A counting loop visits every place of a list in turn.
+show:
+DIM fruit$(2)
+fruit$(1) = "apple"
+fruit$(2) = "plum"
+FOR place = 1 TO 2
+  PRINT fruit$(place)
+NEXT place
+
+card: places
+title: Places in a list
+how: An item can be changed by its place. A counting loop can visit every place: with 3 items the places are 1, 2 and 3.
+show:
+DIM ages(3)
+ages(1) = 7
+ages(2) = 9
+ages(3) = 4
+ages(2) = 10
+FOR i = 1 TO 3
+  PRINT ages(i)
+NEXT i

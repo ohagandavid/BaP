@@ -1,0 +1,134 @@
+=== 1
+(defvar coins 0)
+(loop while (< coins 5) do
+  (setq coins (+ coins 1))
+  (princ coins) (terpri))
+=== 2
+(defvar saved 0)
+(loop while (< saved 12) do
+  (setq saved (+ saved 3))
+  (princ saved) (terpri))
+=== 3
+(defvar coins 20)
+(loop while (> coins 0) do
+  (setq coins (- coins 4))
+  (princ coins) (terpri))
+=== 4
+(defvar saved 0)
+(defvar weeks 0)
+(loop while (< saved 50) do
+  (setq saved (+ saved 8))
+  (setq weeks (+ weeks 1)))
+(princ "Weeks: ") (princ weeks) (terpri)
+=== 5
+(defvar saved 0)
+(defvar weeks 0)
+(loop while (< saved 50) do
+  (setq saved (+ saved 8))
+  (setq weeks (+ weeks 1))
+  (princ "Week ") (princ weeks) (princ " saved ") (princ saved) (terpri))
+=== 6
+(defvar saved 0)
+(defvar week 0)
+(loop while (< saved 30) do
+  (setq week (+ week 1))
+  (setq saved (+ saved week)))
+(princ "Weeks: ") (princ week) (terpri)
+=== 7
+(defvar coins 1)
+(loop while (<= coins 100) do
+  (setq coins (* coins 2))
+  (princ coins) (terpri))
+=== 8
+(defvar n 5)
+(loop while (> n 0) do
+  (princ n) (terpri)
+  (setq n (- n 1)))
+(princ "Done") (terpri)
+=== 9
+(princ (mod 17 5)) (terpri)
+=== 10
+(defvar coins 14)
+(if (= (mod coins 2) 0)
+    (progn
+      (princ "Even") (terpri))
+    (progn
+      (princ "Odd") (terpri)))
+=== 11
+(loop for i from 1 to 6 do
+  (if (= (mod i 2) 0)
+      (progn
+        (princ i) (princ " even") (terpri))
+      (progn
+        (princ i) (princ " odd") (terpri))))
+=== 12
+(loop for week from 1 to 9 do
+  (if (= (mod week 3) 0)
+      (progn
+        (princ week) (princ " Bonus!") (terpri))
+      (progn
+        (princ week) (terpri))))
+=== 13
+(defvar saved 0)
+(loop for week from 1 to 8 do
+  (setq saved (+ saved 5))
+  (if (= (mod week 4) 0)
+      (setq saved (+ saved 10))))
+(princ "Saved: ") (princ saved) (terpri)
+=== 14
+(defvar saved 14)
+(loop while (< saved 50) do
+  (setq saved (+ saved 6))
+  (princ saved) (terpri))
+=== 15
+(defvar small 23)
+(defvar big 0)
+(loop while (>= small 5) do
+  (setq small (- small 5))
+  (setq big (+ big 1)))
+(princ "Big coins: ") (princ big) (terpri)
+(princ "Small coins: ") (princ small) (terpri)
+=== 16
+(defvar penny 10)
+(defvar ravi 40)
+(defvar weeks 0)
+(loop while (<= penny ravi) do
+  (setq penny (+ penny 10))
+  (setq ravi (+ ravi 4))
+  (setq weeks (+ weeks 1)))
+(princ "Weeks: ") (princ weeks) (terpri)
+=== 17
+(defvar saved 0)
+(loop while (<= (+ saved 7) 40) do
+  (setq saved (+ saved 7)))
+(princ "Saved: ") (princ saved) (terpri)
+(princ "Room left: ") (princ (- 40 saved)) (terpri)
+=== 18
+(defvar saved 0)
+(loop while (< saved 50) do
+  (setq saved (+ saved 5))
+  (cond ((= saved 10)
+         (princ saved) (princ " ball") (terpri))
+        ((= saved 25)
+         (princ saved) (princ " book") (terpri))
+        ((= saved 50)
+         (princ saved) (princ " bike") (terpri))
+        (t
+         (princ saved) (terpri))))
+=== 19
+(defvar lucky 0)
+(loop for i from 1 to 20 do
+  (if (= (mod i 3) 0)
+      (setq lucky (+ lucky 1))))
+(princ "Lucky numbers: ") (princ lucky) (terpri)
+=== 20
+(defvar saved 12)
+(defvar week 0)
+(loop while (< saved 60) do
+  (setq week (+ week 1))
+  (setq saved (+ saved 7))
+  (if (= (mod week 4) 0)
+      (setq saved (+ saved 5)))
+  (princ "Week ") (princ week) (princ " saved ") (princ saved) (terpri))
+(princ "Bike bought in week ") (princ week) (terpri)
+(princ "Coins left: ") (princ (- saved 60)) (terpri)

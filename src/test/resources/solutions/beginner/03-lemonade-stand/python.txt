@@ -1,0 +1,123 @@
+=== 1
+cups = 10
+print(cups)
+cups = 8
+print(cups)
+=== 2
+sold = 0
+sold = sold + 1
+print(sold)
+=== 3
+sold = 0
+sold = sold + 1
+print(sold)
+sold = sold + 1
+print(sold)
+sold = sold + 1
+print(sold)
+=== 4
+sold = 3
+sold = sold + 4
+print("Sold:", sold)
+=== 5
+lemons = 20
+lemons = lemons - 6
+print("Lemons left:", lemons)
+=== 6
+lemons = 20
+lemons = lemons - 6
+print(lemons)
+lemons = lemons - 6
+print(lemons)
+=== 7
+money = 0
+money = money + 2
+money = money + 2
+money = money + 2
+print("Money:", money)
+=== 8
+cups = 5
+print("Before:", cups)
+cups = cups + 10
+print("After:", cups)
+=== 9
+sold = 12
+sold = sold * 2
+print("Sold:", sold)
+=== 10
+price = 2
+sold = 9
+money = price * sold
+print("Money:", money)
+=== 11
+price = 3
+sold = 9
+money = price * sold
+print("Money:", money)
+=== 12
+money = 27
+money = money - 5
+money = money - 4
+print("Money left:", money)
+=== 13
+taken = 40
+spent = 15
+profit = taken - spent
+print("Profit:", profit)
+=== 14
+total = 0
+total = total + 2
+print(total)
+total = total + 5
+print(total)
+total = total + 1
+print(total)
+=== 15
+customers = 0
+cups = 0
+customers = customers + 1
+cups = cups + 2
+customers = customers + 1
+cups = cups + 5
+customers = customers + 1
+cups = cups + 1
+print("Customers:", customers)
+print("Cups:", cups)
+=== 16
+sold = 8
+morning = sold
+sold = sold + 6
+print("Morning:", morning)
+print("All day:", sold)
+=== 17
+cups = 15
+lemons = 40
+used = cups * 2
+spare = lemons - used
+print("Lemons used:", used)
+print("Lemons spare:", spare)
+=== 18
+sign = "Open"
+print(sign)
+sign = "Sold out"
+print(sign)
+=== 19
+total = 0
+total = total + 8
+print("Friday:", total)
+total = total + 15
+print("Saturday:", total)
+total = total + 12
+print("Sunday:", total)
+=== 20
+price = 3
+sold = 0
+sold = sold + 10
+sold = sold + 14
+spent = 20
+taken = price * sold
+profit = taken - spent
+print("Cups sold:", sold)
+print("Money taken:", taken)
+print("Money spent:", spent)
+print("Profit:", profit)

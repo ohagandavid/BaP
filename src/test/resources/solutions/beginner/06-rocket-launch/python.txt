@@ -1,0 +1,86 @@
+=== 1
+for i in range(3):
+    print("Hip hip hooray")
+=== 2
+for i in range(5):
+    print("Beep")
+=== 3
+for i in range(3):
+    print("Check")
+    print("OK")
+=== 4
+print("Start")
+for i in range(4):
+    print("Beep")
+print("Stop")
+=== 5
+for i in range(1, 6):
+    print(i)
+=== 6
+for i in range(1, 5):
+    print("Stage", i)
+=== 7
+for i in range(5, 10):
+    print("Seat", i)
+=== 8
+for i in range(10, 0, -1):
+    print(i)
+print("Liftoff!")
+=== 9
+for i in range(2, 11, 2):
+    print(i)
+=== 10
+for i in range(10, 51, 10):
+    print(i, "seconds")
+=== 11
+for i in range(1, 6):
+    print(i * 3)
+=== 12
+for i in range(1, 11):
+    print("7 x", i, "=", 7 * i)
+=== 13
+total = 0
+for i in range(1, 11):
+    total = total + i
+print("Total:", total)
+=== 14
+total = 0
+for i in range(1, 5):
+    total = total + i * 100
+print("Fuel needed:", total)
+=== 15
+power = 1
+for i in range(5):
+    power = power * 2
+    print(power)
+=== 16
+for i in range(1, 7):
+    print(i)
+    if i == 3:
+        print("Engines on")
+=== 17
+for i in range(1, 7):
+    if i < 4:
+        print(i, "low")
+    else:
+        print(i, "high")
+=== 18
+big = 0
+for i in range(1, 21):
+    if i > 12:
+        big = big + 1
+print("Big numbers:", big)
+=== 19
+beeps = 4
+for i in range(beeps):
+    print("Beep")
+print("Beeps:", beeps)
+=== 20
+fuel = 0
+for i in range(1, 4):
+    print("Stage", i, "ready")
+    fuel = fuel + i * 100
+print("Fuel:", fuel)
+for i in range(3, 0, -1):
+    print(i)
+print("Liftoff!")
