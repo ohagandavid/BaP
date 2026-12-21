@@ -47,6 +47,7 @@ class TechniqueTest {
         uses(Technique.SUM, JAVA, "sold *= 2;");
         uses(Technique.SUM, JAVA, "int sold = 0;\nsold++;");
         uses(Technique.SUM, JAVA, "week--;");
+        uses(Technique.SUM, JAVA, "++sold;");
         uses(Technique.SUM, LISP, "(incf sold)");
         uses(Technique.SUM, LISP, "(decf lemons 6)");
         uses(Technique.SUM, LISP, "(princ (1+ n))");

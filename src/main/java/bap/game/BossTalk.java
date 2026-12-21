@@ -10,8 +10,10 @@ import java.util.regex.Pattern;
  * message Help sends, and the guard that keeps the finished code out of the chat.
  */
 public final class BossTalk {
-    /** A print command in any of the languages, as code writes it: print( or println(, PRINT ", (princ or (format. */
-    private static final Pattern PRINT_COMMAND = Pattern.compile("\\b(?:print|println)\\s*\\(|\\bprint\\s*\"|\\(\\s*(?:princ|format)\\b", Pattern.CASE_INSENSITIVE);
+    /** A print command as code writes it with brackets: print( or println(, (princ or (format. */
+    private static final Pattern PRINT_COMMAND = Pattern.compile("\\b(?:print|println)\\s*\\(|\\(\\s*(?:princ|format)\\b", Pattern.CASE_INSENSITIVE);
+    /** BASIC's print command needs no bracket; in any other language print "these words" is just a sentence. */
+    private static final Pattern BASIC_PRINT = Pattern.compile("\\bprint\\s*[(\"]", Pattern.CASE_INSENSITIVE);
     /** Words in quote marks, as code would print them. */
     private static final Pattern QUOTED = Pattern.compile("\"([^\"\\n]+)\"|'([^'\\n]+)'");
     /** A quoted piece this short says nothing about the goal. */
@@ -27,8 +29,9 @@ public final class BossTalk {
             + "|^[\\s`]*PRINT\\b"                                     // BASIC, in the cheat sheet's capitals
             + "|^[\\s`]*\\(\\s*(?:princ|terpri|defvar|defun|setq|setf|dotimes|dolist|loop|cond|progn)\\b" // Lisp
             + "|[;{}][\\s`]*$"                                        // how Java's lines end
-            + "|^[\\s`]*[A-Za-z_]\\w*\\$?\\s*=(?!=)\\s*\\S"           // filling a variable
+            + "|^[\\s`]*[A-Za-z_]\\w*\\$?\\s*[-+*/%]?=(?!=)\\s*\\S"   // filling or changing a variable
             + "|^\\s*(?:for\\s+\\w+\\s+in\\b|(?:while|if|elif)\\b.*[<>=!(]|def\\s+\\w+\\s*\\().*:\\s*$" // Python's block openers
+            + "|^\\s*(?:else\\s*:|return\\s+\\S.*)\\s*$"                // and what follows them
             + "|^\\s*(?:FOR|NEXT|WHILE|WEND|IF|ELSIF|ELSE|ENDIF|SUB|END SUB|DIM)\\b"); // BASIC's
 
     private BossTalk() {}
@@ -70,19 +73,20 @@ public final class BossTalk {
     }
 
     /**
-     * Whether an answer gives away the finished code: a print command with quoted words of
-     * the goal after it on its line, or two or more lines of code. Words about printing, or
-     * the goal's words quoted in a sentence, give nothing away. It is a backstop behind
-     * Claude's instructions, not a proof.
+     * Whether an answer gives away the finished code to a player of this language: a print
+     * command with quoted words of the goal after it on its line, or two or more lines of
+     * code. Words about printing, or the goal's words quoted in a sentence, give nothing
+     * away. It is a backstop behind Claude's instructions, not a proof.
      */
-    public static boolean givesAway(String answer, List<String> goal) {
+    public static boolean givesAway(String answer, List<String> goal, Language language) {
+        Pattern print = language == Language.BASIC ? BASIC_PRINT : PRINT_COMMAND;
         List<String> lines = answer.lines().toList();
-        return lines.stream().anyMatch(line -> printsTheGoal(line, goal))
+        return lines.stream().anyMatch(line -> printsTheGoal(line, goal, print))
                 || lines.stream().filter(line -> CODE.matcher(line).find()).count() >= LINES_OF_A_PROGRAM;
     }
 
-    private static boolean printsTheGoal(String line, List<String> goal) {
-        Matcher command = PRINT_COMMAND.matcher(line);
+    private static boolean printsTheGoal(String line, List<String> goal, Pattern print) {
+        Matcher command = print.matcher(line);
         if (!command.find()) return false;
         Matcher quoted = QUOTED.matcher(line.substring(command.start()));
         while (quoted.find()) {

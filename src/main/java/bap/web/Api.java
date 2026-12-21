@@ -182,7 +182,7 @@ public final class Api {
         String said;
         try {
             Optional<String> answer = claude.answer(BossTalk.instructions(player, place), chat.with(message));
-            said = answer.map(a -> place != null && BossTalk.givesAway(a, place.task().goal()) ? BossTalk.hintInstead(player) : a)
+            said = answer.map(a -> place != null && BossTalk.givesAway(a, place.task().goal(), player.language()) ? BossTalk.hintInstead(player) : a)
                     .orElse(BossTalk.backToWork(player));
             chat.remember(message, said);
         } catch (IOException e) {

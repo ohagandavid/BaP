@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 public enum Technique {
     SUM("let the computer do the sum",
             // a sign between two things (12 + 30), or one that changes a variable by itself (sold += 1, sold++)
-            "[0-9A-Za-z_)$\\]]\\s*(?:(?:[-+*/%]|//|\\*\\*)\\s*[0-9A-Za-z_(]|[-+*/%]=|\\+\\+|--)", null, null,
+            "[0-9A-Za-z_)$\\]]\\s*(?:(?:[-+*/%]|//|\\*\\*)\\s*[0-9A-Za-z_(]|[-+*/%]=|\\+\\+|--)|(?:\\+\\+|--)[A-Za-z_]", null, null,
             "\\(\\s*(?:[-+*/]|incf|decf|1[+-]|mod|rem)(?=[\\s()])"),
     VARIABLE("use a variable",
             "(?mi)^\\s*(let\\s+)?[a-z_]\\w*\\$?\\s*=", "\\b[A-Za-z_]\\w*\\s*[-+*/%]?=(?!=)",
