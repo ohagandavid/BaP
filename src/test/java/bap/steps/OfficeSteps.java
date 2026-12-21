@@ -150,6 +150,7 @@ public class OfficeSteps {
     @When("^they type (.+) in the code box$")
     public void typeCode(String code) {
         office().typeCode(code);
+        world.code = code;
     }
 
     @Then("the word print, the brackets and the words in quotes are each a different colour")

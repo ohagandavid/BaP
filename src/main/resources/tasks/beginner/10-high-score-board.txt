@@ -154,7 +154,7 @@ Winner: Ben with 95
 task: Medals
 ask: Make a function called `medal` that takes a score. It prints Gold for at least 90, Silver for at least 70 and Bronze for anything else. Use it on every score in 70, 95, 65 and 90 with a loop.
 hint: The function tests one score. The loop hands it each score in turn.
-uses: each inputs elseif
+uses: inputs elseif
 needs: list loop function decision
 goal:
 Silver

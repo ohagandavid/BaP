@@ -6,11 +6,16 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import bap.boss.FakeClaude;
+import bap.game.Curriculum;
+import bap.game.Player;
 import bap.pages.OfficePage;
 import bap.pages.SetupPage;
+import bap.store.TaskFiles;
+import bap.support.Solutions;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -18,7 +23,6 @@ import java.util.List;
  * set answers and keeps what it was sent, so the steps can check what the boss was told.
  */
 public class BossSteps {
-    private static final String FINISHED = "print(\"Hello, world!\")";
     private final World world;
 
     public BossSteps(World world) {
@@ -44,9 +48,16 @@ public class BossSteps {
         for (int i = 1; i <= count; i++) office().askBoss("Question " + i);
     }
 
+    /** The first line of the reference solution of the task the player is on: the code that prints its goal. */
+    private String finished() throws IOException {
+        Player player = ProjectSteps.saved(world);
+        Curriculum.Place place = TaskFiles.beginner().at(player.done()).orElseThrow();
+        return Solutions.of(player.language(), place.projectNumber(), place.taskNumber()).lines().findFirst().orElseThrow();
+    }
+
     @Given("Claude would answer with the finished code")
-    public void wouldGiveItAway() {
-        FakeClaude.get().reply("Sure! Type " + FINISHED + " and press Run.");
+    public void wouldGiveItAway() throws IOException {
+        FakeClaude.get().reply("Sure! Type " + finished() + " and press Run.");
     }
 
     @Given("Claude cannot be reached")
@@ -74,9 +85,9 @@ public class BossSteps {
     }
 
     @Then("the chat does not show the finished code")
-    public void finishedCodeHidden() {
-        assertThat(office().bossMessages().last()).not().containsText(FINISHED);
-        assertFalse(office().chat().innerText().contains(FINISHED));
+    public void finishedCodeHidden() throws IOException {
+        assertThat(office().bossMessages().last()).not().containsText(finished());
+        assertFalse(office().chat().innerText().contains(finished()));
     }
 
     @Then("the boss gives a hint instead")

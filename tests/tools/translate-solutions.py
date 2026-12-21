@@ -4,7 +4,8 @@
 The beginner tasks use only what all four languages share, so each Python solution has a
 line-for-line twin in the other three. This reads solutions/beginner/<project>/python.txt
 and writes java.txt, basic.txt and lisp.txt beside it, in the style the cheat sheets teach.
-Run tests/tools/check-tasks.py afterwards: it runs all four and compares them with the goals.
+Run SolutionsTest afterwards (./gradlew test --tests '*SolutionsTest'): it runs all four
+in the sandbox and marks them against their tasks' goals.
 
 usage: tests/tools/translate-solutions.py
 """

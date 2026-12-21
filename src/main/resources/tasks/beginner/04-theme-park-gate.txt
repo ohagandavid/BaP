@@ -96,7 +96,7 @@ Not enough money
 task: Change from the till
 ask: Now the family has 30 coins, and the tickets still cost 24. If `money` is at least `cost`, work out the change and print Change: 6. Otherwise print Not enough money.
 hint: The change is the money minus the cost. Work it out on the path where they can pay.
-uses: compare block else
+uses: compare block
 needs: decision variable sum
 goal:
 Change: 6

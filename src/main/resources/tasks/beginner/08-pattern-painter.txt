@@ -133,7 +133,7 @@ goal:
 task: Stripes across
 ask: Print 6 rows of 8. Rows with an odd number are stars, and rows with an even number are dashes.
 hint: Test the row number's remainder for 2 to choose the character.
-uses: nest remainder else
+uses: nest remainder
 needs: loop decision remainder
 goal:
 ********
@@ -146,7 +146,7 @@ goal:
 task: Stripes down
 ask: Print 4 rows of 8. This time the columns take turns: a star where the column number is odd and a dash where it is even.
 hint: The same test, but on the inside loop's counter.
-uses: nest remainder else
+uses: nest remainder
 needs: loop decision remainder
 goal:
 *-*-*-*-
@@ -157,7 +157,7 @@ goal:
 task: Checks
 ask: Print 4 rows of 8 in a check pattern. Add the row number and the column number: print a star when the answer is even and a dot when it is odd.
 hint: Work out the remainder of row plus column for 2.
-uses: nest remainder else
+uses: nest remainder
 needs: loop decision remainder
 goal:
 *.*.*.*.
@@ -168,7 +168,7 @@ goal:
 task: A frame
 ask: Print a frame 4 rows tall and 6 wide: stars around the edge and dots inside. A place is on the edge when the row is 1 or 4, or the column is 1 or 6.
 hint: Four tests joined with or decide between a star and a dot.
-uses: nest andor else
+uses: nest andor
 needs: loop decision
 goal:
 ******
@@ -179,7 +179,7 @@ goal:
 task: A diagonal
 ask: Print 5 rows of 5. Put a star where the row number is equal to the column number, and a dot everywhere else.
 hint: Compare the two counters with each other.
-uses: nest compare else
+uses: nest compare
 needs: loop decision
 goal:
 *....

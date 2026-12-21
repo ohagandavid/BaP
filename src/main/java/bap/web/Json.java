@@ -1,8 +1,16 @@
 package bap.web;
 
-/** Just enough JSON writing for what the page is sent: strings, with null for nothing. */
+import java.util.List;
+import java.util.stream.Collectors;
+
+/** Just enough JSON writing for what the page is sent: strings, with null for nothing, and lists of them. */
 final class Json {
     private Json() {}
+
+    /** A JSON array of the texts as strings. */
+    static String strings(List<String> texts) {
+        return texts.stream().map(Json::string).collect(Collectors.joining(",", "[", "]"));
+    }
 
     /** A JSON string of the text, or null. */
     static String string(String text) {

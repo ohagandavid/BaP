@@ -46,6 +46,13 @@
     </header>
     <div class="columns">
       <section class="column chat" data-testid="chat-column">
+        <div class="task" role="region" aria-label="Your task">
+          <p id="task-where" class="where" data-testid="task-where"></p>
+          <h2><span id="task-title" data-testid="task-title"></span> <span id="task-done" class="done-mark" data-testid="task-done" hidden>✓ Done!</span></h2>
+          <p id="task-text"></p>
+          <p id="task-hint" class="hint" data-testid="hint"></p>
+          <button type="button" id="next" class="next" hidden>Next task ▶</button>
+        </div>
         <h2>Chat with the boss</h2>
         <ol id="chat" role="log" aria-label="Chat with the boss"></ol>
         <form id="ask-form" class="ask" novalidate>
@@ -55,11 +62,6 @@
         </form>
       </section>
       <section class="column code" data-testid="code-column">
-        <div class="task" role="region" aria-label="Your task">
-          <h2 id="task-title">Your task <span id="task-done" class="done-mark" data-testid="task-done" hidden>✓ Done!</span></h2>
-          <p id="task-text"></p>
-          <p id="task-hint" class="hint" data-testid="hint"></p>
-        </div>
         <label for="code" class="code-label">Your code</label>
         <div class="editor">
           <pre id="code-colours" data-testid="code-colours" aria-hidden="true"></pre>
@@ -69,9 +71,16 @@
           <button type="button" id="run" class="run">▶ Run</button>
           <span id="running" class="running" hidden>Running…</span>
         </div>
-        <div class="output" role="region" aria-label="Output">
-          <pre id="output" data-testid="output"></pre>
-          <p id="problem" class="problem" data-testid="problem" hidden></p>
+        <div class="results">
+          <div class="result output" role="region" aria-label="Output">
+            <h3>Your output</h3>
+            <pre id="output" data-testid="output"></pre>
+            <p id="problem" class="problem" data-testid="problem" hidden></p>
+          </div>
+          <div id="goal-box" class="result goal" role="region" aria-label="Goal">
+            <h3>Goal</h3>
+            <pre id="goal" data-testid="goal"></pre>
+          </div>
         </div>
       </section>
       <section class="column cheat" data-testid="cheat-column">

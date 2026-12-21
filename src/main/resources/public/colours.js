@@ -3,10 +3,12 @@
 // colour at each depth, so a child can see which bracket closes which.
 const Colours = (() => {
   const KEYWORDS = {
-    PYTHON: ['print', 'input', 'if', 'elif', 'else', 'for', 'while', 'in', 'def', 'return', 'and', 'or', 'not', 'True', 'False', 'None'],
-    BASIC: ['PRINT', 'INPUT', 'LET', 'IF', 'THEN', 'ELSE', 'FOR', 'TO', 'NEXT', 'GOTO', 'GOSUB', 'RETURN', 'END', 'AND', 'OR', 'NOT'],
+    PYTHON: ['print', 'input', 'if', 'elif', 'else', 'for', 'while', 'in', 'range', 'def', 'return', 'and', 'or', 'not', 'True', 'False', 'None'],
+    BASIC: ['PRINT', 'INPUT', 'LET', 'IF', 'THEN', 'ELSE', 'ELSIF', 'ENDIF', 'FOR', 'TO', 'STEP', 'NEXT', 'WHILE', 'WEND', 'SUB', 'END',
+      'RETURN', 'DIM', 'REM', 'MOD', 'AND', 'OR', 'NOT', 'GOTO', 'GOSUB'],
     JAVA: ['System', 'out', 'println', 'print', 'public', 'class', 'static', 'void', 'int', 'String', 'if', 'else', 'for', 'while', 'return', 'new', 'true', 'false'],
-    LISP: ['princ', 'print', 'defun', 'let', 'if', 'cond', 'loop', 'setq', 'list', 'car', 'cdr', 't', 'nil'],
+    LISP: ['princ', 'terpri', 'print', 'defvar', 'setq', 'setf', 'defun', 'let', 'if', 'cond', 'progn', 'loop', 'dotimes', 'dolist', 'while',
+      'for', 'from', 'to', 'downto', 'by', 'do', 'and', 'or', 'not', 'mod', 'list', 'nth', 'car', 'cdr', 't', 'nil'],
   };
   const OPEN = '([{', CLOSE = ')]}';
   const DEPTHS = 4;
