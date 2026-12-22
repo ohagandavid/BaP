@@ -1,0 +1,184 @@
+=== 1
+SUB cheer()
+  PRINT "Pizza time!"
+END SUB
+
+cheer()
+=== 2
+SUB cheer()
+  PRINT "Pizza time!"
+END SUB
+
+cheer()
+cheer()
+cheer()
+=== 3
+SUB pizza()
+  PRINT "Roll the dough"
+  PRINT "Add the toppings"
+  PRINT "Bake it"
+END SUB
+
+pizza()
+=== 4
+SUB pizza()
+  PRINT "Roll the dough"
+  PRINT "Add the toppings"
+  PRINT "Bake it"
+END SUB
+
+pizza()
+PRINT "Next pizza"
+pizza()
+=== 5
+SUB ring()
+  PRINT "Ding!"
+END SUB
+
+FOR i = 1 TO 4
+  ring()
+NEXT i
+=== 6
+SUB greet(who$)
+  PRINT "Hello ", who$
+END SUB
+
+greet("Tony")
+=== 7
+SUB greet(who$)
+  PRINT "Hello ", who$
+END SUB
+
+greet("Tony")
+greet("Maria")
+greet("Bolt")
+=== 8
+SUB slices(pizzas)
+  PRINT "Slices: ", pizzas * 8
+END SUB
+
+slices(3)
+=== 9
+SUB slices(pizzas)
+  PRINT "Slices: ", pizzas * 8
+END SUB
+
+slices(1)
+slices(5)
+slices(10)
+=== 10
+SUB order(n, topping$)
+  PRINT n, " ", topping$, " pizzas coming up"
+END SUB
+
+order(2, "cheese")
+order(3, "mushroom")
+=== 11
+SUB price(pizzas)
+  RETURN pizzas * 9
+END SUB
+
+PRINT price(4)
+=== 12
+SUB price(pizzas)
+  RETURN pizzas * 9
+END SUB
+
+PRINT 3, " pizzas cost ", price(3), " coins"
+=== 13
+SUB price(pizzas)
+  RETURN pizzas * 9
+END SUB
+
+PRINT "Total: ", price(6) + 5
+=== 14
+SUB size(people)
+  IF people < 3 THEN
+    PRINT "Small pizza"
+  ELSIF people < 6 THEN
+    PRINT "Medium pizza"
+  ELSE
+    PRINT "Large pizza"
+  ENDIF
+END SUB
+
+size(2)
+size(4)
+size(8)
+=== 15
+SUB delivery(streets)
+  IF streets < 5 THEN
+    RETURN 2
+  ELSE
+    RETURN 6
+  ENDIF
+END SUB
+
+PRINT "Delivery: ", delivery(3)
+PRINT "Delivery: ", delivery(9)
+=== 16
+SUB stars(n)
+  FOR i = 1 TO n
+    PRINT "*";
+  NEXT i
+  PRINT
+END SUB
+
+stars(5)
+stars(3)
+stars(1)
+=== 17
+SUB price(pizzas)
+  RETURN pizzas * 9
+END SUB
+
+SUB bill(pizzas)
+  PRINT "Pizzas: ", pizzas
+  PRINT "Cost: ", price(pizzas)
+  PRINT "Thank you!"
+END SUB
+
+bill(2)
+=== 18
+SUB food(n)
+  RETURN n * 9
+END SUB
+
+SUB drinks(n)
+  RETURN n * 2
+END SUB
+
+PRINT "Total: ", food(3) + drinks(4)
+=== 19
+SUB bigger(a, b)
+  IF a > b THEN
+    RETURN a
+  ELSE
+    RETURN b
+  ENDIF
+END SUB
+
+PRINT bigger(12, 7)
+PRINT bigger(3, 30)
+=== 20
+SUB price(pizzas)
+  RETURN pizzas * 9
+END SUB
+
+SUB delivery(streets)
+  IF streets < 5 THEN
+    RETURN 2
+  ELSE
+    RETURN 6
+  ENDIF
+END SUB
+
+SUB receipt(who$, pizzas, streets)
+  PRINT "Order for ", who$
+  PRINT pizzas, " pizzas cost ", price(pizzas), " coins"
+  PRINT "Delivery: ", delivery(streets)
+  PRINT "Total: ", price(pizzas) + delivery(streets)
+  PRINT "Thank you ", who$
+END SUB
+
+receipt("Maria", 4, 9)

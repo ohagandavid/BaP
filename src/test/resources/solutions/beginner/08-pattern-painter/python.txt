@@ -1,0 +1,129 @@
+=== 1
+print("Wall", end="")
+print("paper")
+=== 2
+for i in range(8):
+    print("*", end="")
+print()
+=== 3
+for i in range(8):
+    print("*", end="")
+print()
+for i in range(8):
+    print("-", end="")
+print()
+=== 4
+for i in range(1, 10):
+    print(i, end=" ")
+print()
+=== 5
+for i in range(5):
+    print("*", end="")
+    print("-", end="")
+print()
+=== 6
+for row in range(3):
+    for col in range(6):
+        print("*", end="")
+    print()
+=== 7
+for row in range(4):
+    for col in range(10):
+        print("#", end="")
+    print()
+=== 8
+rows = 2
+width = 12
+for row in range(rows):
+    for col in range(width):
+        print("+", end="")
+    print()
+=== 9
+for row in range(1, 4):
+    print(row, end=" ")
+    for col in range(5):
+        print("*", end="")
+    print()
+=== 10
+for row in range(1, 6):
+    for col in range(row):
+        print("*", end="")
+    print()
+=== 11
+for row in range(5, 0, -1):
+    for col in range(row):
+        print("*", end="")
+    print()
+=== 12
+for row in range(1, 5):
+    for col in range(1, row + 1):
+        print(col, end=" ")
+    print()
+=== 13
+for row in range(1, 6):
+    for col in range(1, 6):
+        print(row * col, end=" ")
+    print()
+=== 14
+for row in range(1, 7):
+    for col in range(8):
+        if row % 2 == 1:
+            print("*", end="")
+        else:
+            print("-", end="")
+    print()
+=== 15
+for row in range(4):
+    for col in range(1, 9):
+        if col % 2 == 1:
+            print("*", end="")
+        else:
+            print("-", end="")
+    print()
+=== 16
+for row in range(1, 5):
+    for col in range(1, 9):
+        if (row + col) % 2 == 0:
+            print("*", end="")
+        else:
+            print(".", end="")
+    print()
+=== 17
+for row in range(1, 5):
+    for col in range(1, 7):
+        if row == 1 or row == 4 or col == 1 or col == 6:
+            print("*", end="")
+        else:
+            print(".", end="")
+    print()
+=== 18
+for row in range(1, 6):
+    for col in range(1, 6):
+        if row == col:
+            print("*", end="")
+        else:
+            print(".", end="")
+    print()
+=== 19
+stars = 0
+for row in range(1, 7):
+    for col in range(row):
+        stars = stars + 1
+print("Stars:", stars)
+=== 20
+width = 10
+rows = 4
+for col in range(width):
+    print("=", end="")
+print()
+for row in range(1, rows + 1):
+    for col in range(1, width + 1):
+        if (row + col) % 2 == 0:
+            print("*", end="")
+        else:
+            print(".", end="")
+    print()
+for col in range(width):
+    print("=", end="")
+print()
+print("Size:", width, "by", rows)

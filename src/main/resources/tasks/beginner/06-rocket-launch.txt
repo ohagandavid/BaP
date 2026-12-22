@@ -1,0 +1,248 @@
+project: Rocket Launch
+customer: Star Base
+brief: Star Base launches a rocket every week, and every launch means countdowns, checklists and fuel sums: the same steps again and again. Doing things again and again is what computers do best. It is called a loop.
+ideas: doing something several times with a loop; a loop that counts; counting backwards and in steps; sums and decisions inside a loop
+
+task: Again and again
+ask: The crew give three cheers. Use a loop to print Hip hip hooray three times.
+hint: Write the print once, inside a loop that goes round three times.
+uses: repeat
+needs: loop
+goal:
+Hip hip hooray
+Hip hip hooray
+Hip hip hooray
+
+task: Five beeps
+ask: The radio beeps five times before every launch. Use a loop to print Beep five times.
+hint: The same loop as before, with a different number and a different word.
+uses: repeat
+needs: loop
+goal:
+Beep
+Beep
+Beep
+Beep
+Beep
+
+task: Two lines each time
+ask: A loop can repeat several lines. Each time round, print Check on one line and OK on the next. Go round three times.
+hint: Both prints go inside the loop.
+uses: repeat
+needs: loop
+goal:
+Check
+OK
+Check
+OK
+Check
+OK
+
+task: Start and stop
+ask: Print Start once, then Beep four times with a loop, then Stop once.
+hint: Only the Beep is inside the loop. Start comes before it and Stop comes after.
+uses: repeat
+needs: loop
+goal:
+Start
+Beep
+Beep
+Beep
+Beep
+Stop
+
+task: A loop that counts
+ask: A loop can count for you. Use a loop to print the numbers 1 to 5.
+hint: The loop keeps its count in a variable. Print that variable each time round.
+uses: counting
+needs: loop
+goal:
+1
+2
+3
+4
+5
+
+task: Count the stages
+ask: The rocket has four stages. Use a loop to print Stage 1 up to Stage 4.
+hint: Print the word and the loop's counter together.
+uses: counting join
+needs: loop
+goal:
+Stage 1
+Stage 2
+Stage 3
+Stage 4
+
+task: Start somewhere else
+ask: The crew sit in seats 5 to 9. Use a loop to print Seat 5 up to Seat 9.
+hint: A counting loop does not have to start at 1.
+uses: counting join
+needs: loop
+goal:
+Seat 5
+Seat 6
+Seat 7
+Seat 8
+Seat 9
+
+task: Countdown
+ask: Loops can count backwards. Print 10 down to 1 with a loop, and then print Liftoff!
+hint: The cheat sheet shows how to make a loop count down. Liftoff! comes after the loop.
+uses: stepping
+needs: loop
+goal:
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Liftoff!
+
+task: Count in twos
+ask: The even-numbered engines fire first. Use a loop that goes up in twos to print 2, 4, 6, 8 and 10.
+hint: The cheat sheet shows how to change the size of a loop's steps.
+uses: stepping
+needs: loop
+goal:
+2
+4
+6
+8
+10
+
+task: Every ten seconds
+ask: Mission control calls out the time every ten seconds. Use a loop to print 10 seconds, 20 seconds, and so on up to 50 seconds.
+hint: Count from 10 to 50 in steps of 10, and print the counter with a word after it.
+uses: stepping join
+needs: loop
+goal:
+10 seconds
+20 seconds
+30 seconds
+40 seconds
+50 seconds
+
+task: Sums in a loop
+ask: Each engine burns 3 tanks of fuel. For 1 engine up to 5 engines, print how many tanks that is: the counter times 3.
+hint: Inside the loop, print a sum that uses the counter.
+uses: counting sums
+needs: loop sum
+goal:
+3
+6
+9
+12
+15
+
+task: A times table
+ask: The crew practise their 7 times table. Print it up to 7 x 10, with each line like this: 7 x 1 = 7
+hint: One print inside the loop: the words 7 x, the counter, an equals sign, and the sum.
+uses: counting join
+needs: loop sum
+goal:
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70
+
+task: Add them all up
+ask: A loop can keep a running total. Start `total` at 0. In a loop, add each number from 1 to 10 to it. After the loop print Total: 55.
+hint: Inside the loop, total becomes total plus the counter. The print comes after the loop.
+uses: counting change
+needs: loop variable
+goal:
+Total: 55
+
+task: Fuel for every stage
+ask: Stage 1 needs 100 tanks of fuel, stage 2 needs 200, stage 3 needs 300 and stage 4 needs 400: the stage number times 100. Add them up in a loop and print Fuel needed: 1000.
+hint: Each time round, add the counter times 100 to a total.
+uses: counting change
+needs: loop variable sum
+goal:
+Fuel needed: 1000
+
+task: Doubling
+ask: The rocket's power doubles every second. Start `power` at 1. Loop five times: double `power`, then print it.
+hint: Inside the loop, power becomes power times 2.
+uses: repeat change
+needs: loop variable
+goal:
+2
+4
+8
+16
+32
+
+task: A loop with an if
+ask: Count the seconds from 1 to 6. Print each number, and when the counter is equal to 3 also print Engines on.
+hint: Put an if inside the loop, after the print.
+uses: counting if
+needs: loop decision
+goal:
+1
+2
+3
+Engines on
+4
+5
+6
+
+task: Low or high
+ask: The rocket climbs through levels 1 to 6. Print each level with the word low after it if it is less than 4, and the word high if it is not.
+hint: Inside the loop, an if with an otherwise chooses which print to use.
+uses: counting else
+needs: loop decision
+goal:
+1 low
+2 low
+3 low
+4 high
+5 high
+6 high
+
+task: Count the big ones
+ask: How many of the numbers from 1 to 20 are more than 12? Start `big` at 0. Loop from 1 to 20, and add 1 to `big` whenever the counter is more than 12. Print Big numbers: 8.
+hint: A loop to visit each number, an if to test it, and a variable to keep count.
+uses: counting if change
+needs: loop decision variable
+goal:
+Big numbers: 8
+
+task: A number in a box
+ask: Keep the number of beeps in a variable. Put 4 in `beeps`. Loop that many times printing Beep, then print Beeps: 4 using the variable.
+hint: Where the loop says how many times to go round, use the variable.
+uses: repeat box
+needs: loop variable
+goal:
+Beep
+Beep
+Beep
+Beep
+Beeps: 4
+
+task: Launch day
+ask: Run the whole launch. For stages 1 to 3, print that the stage is ready and add the stage number times 100 to `fuel`. Print the fuel. Then count down from 3 and print Liftoff!
+hint: Two loops, one after the other. The first counts up and adds fuel. The second counts down.
+uses: counting stepping change
+needs: loop variable
+goal:
+Stage 1 ready
+Stage 2 ready
+Stage 3 ready
+Fuel: 600
+3
+2
+1
+Liftoff!

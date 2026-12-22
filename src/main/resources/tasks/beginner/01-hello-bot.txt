@@ -1,0 +1,174 @@
+project: Hello Bot
+customer: your own company
+brief: Every company needs someone at the front door to say hello. Yours is getting Bolt, a talking robot. Teach Bolt to greet visitors, tell a joke, show off its sums and read out its battery level.
+ideas: printing words; one line after another; numbers and sums; words and numbers on one line; notes in the code
+
+task: Say hello
+ask: Make the robot say hello: print the words Hello, world!
+hint: Words you want to show go inside quote marks.
+uses: say
+goal:
+Hello, world!
+
+task: Say its name
+ask: The robot is called Bolt. Make it say: I am Bolt
+hint: It works just like the last task, with different words inside the quote marks.
+uses: say
+goal:
+I am Bolt
+
+task: Two lines
+ask: Bolt can say more than one thing. Make it say Hello on the first line and I am Bolt on the second.
+hint: Use one print for each line. The computer does them in order, from the top down.
+uses: lines
+goal:
+Hello
+I am Bolt
+
+task: Tell a joke
+ask: Visitors love a joke. Make Bolt ask the question on one line and give the answer on the next.
+hint: Two lines, so two prints. Copy the question mark and the exclamation mark too.
+uses: lines
+goal:
+What do robots eat for a snack?
+Computer chips!
+
+task: Name badge
+ask: Make Bolt a name badge: a row of 8 stars, then * BOLT * with a star at each end, then 8 more stars.
+hint: Stars and spaces are just letters to the computer. Put them inside the quote marks, and count them.
+uses: lines
+goal:
+********
+* BOLT *
+********
+
+task: A number
+ask: Bolt counts the visitors: 7 so far today. Print the number 7. Numbers do not need quote marks.
+hint: Print it the same way as words, but leave out the quote marks.
+uses: numbers
+goal:
+7
+
+task: Adding
+ask: Bolt is quick at sums. Print the answer to 12 + 30, and let the computer do the adding.
+hint: Leave out the quote marks, and the computer works the sum out before it prints.
+uses: sums
+needs: sum
+goal:
+42
+
+task: Taking away
+ask: 90 visitors came today and 25 have gone home. Print the answer to 90 - 25.
+hint: Taking away works just like adding, with a minus sign.
+uses: sums
+needs: sum
+goal:
+65
+
+task: Times
+ask: Bolt has 8 boxes with 7 bolts in each. Print the answer to 8 times 7. On a keyboard the times sign is the star: *
+hint: Write the sum with a star where the times sign would go.
+uses: sums
+needs: sum
+goal:
+56
+
+task: A big sum
+ask: How many seconds are there in a day? Print the answer to 24 * 60 * 60.
+hint: You can multiply three numbers in one sum.
+uses: sums
+needs: sum
+goal:
+86400
+
+task: Brackets first
+ask: Print the answer to (2 + 3) * 4. The part in brackets is worked out first.
+hint: Without the brackets the computer would do 3 * 4 first and get 14. With them it gets 20.
+uses: sums
+needs: sum
+goal:
+20
+
+task: Words or a sum?
+ask: Quote marks make it words; no quote marks make it a sum. Print the words 2 + 2 on one line, and the answer to 2 + 2 on the next.
+hint: The first print has quote marks and the second does not.
+uses: say sums
+needs: sum
+goal:
+2 + 2
+4
+
+task: Battery level
+ask: Words and a number can share a line. Print Battery: and then the answer to 50 + 25, on the same line.
+hint: Give print the words first and the sum second. The cheat sheet shows how to put two things in one print.
+uses: join
+needs: sum
+goal:
+Battery: 75
+
+task: Show the working
+ask: Print 3 + 4 = and then the answer, worked out by the computer.
+hint: The words 3 + 4 = go inside quote marks. The sum comes after them, outside the quote marks.
+uses: join
+needs: sum
+goal:
+3 + 4 = 7
+
+task: A number in the middle
+ask: Bolt has 4 hands with 5 fingers on each. Print Bolt has 20 fingers, with the 20 worked out as 4 * 5.
+hint: Three parts this time: words, then the sum, then more words.
+uses: join
+needs: sum
+goal:
+Bolt has 20 fingers
+
+task: Open the doors
+ask: Bolt opens the doors with a countdown. Print 3, 2, 1 and Go! each on its own line.
+hint: Four lines, so four prints. The numbers need no quote marks, but Go! does.
+uses: lines numbers
+goal:
+3
+2
+1
+Go!
+
+task: Leave a note
+ask: Programmers leave notes in their code for the next person, and the computer skips them. Write a note that says what your code does, then make Bolt say: Notes are for people
+hint: The cheat sheet shows the mark that starts a note. The computer skips the rest of that line.
+uses: notes
+needs: note
+goal:
+Notes are for people
+
+task: Bolt's face
+ask: Draw Bolt's face for the welcome screen, five lines tall. Copy the goal exactly: every line is 7 characters wide.
+hint: One print for each line. The spaces inside the quote marks count too.
+uses: lines
+goal:
++-----+
+| o o |
+|  ^  |
+| --- |
++-----+
+
+task: Visitors today
+ask: Print today's visitor report. There were 12 visitors in the morning and 30 in the afternoon. Let the computer work out the total.
+hint: Three lines. Only the last one needs a sum: 12 + 30.
+uses: join lines
+needs: sum
+goal:
+Morning: 12
+Afternoon: 30
+Total: 42
+
+task: Bolt's welcome
+ask: Put it all together. Bolt greets a visitor, shows off a sum and says goodbye. Work the 42 out as 6 * 7, and start your code with a note.
+hint: Five prints, one of them with a sum on the end, and a note at the top.
+uses: lines join notes
+needs: sum note
+goal:
+Hello, I am Bolt
+Welcome to our company
+I can do sums
+6 x 7 = 42
+Goodbye!

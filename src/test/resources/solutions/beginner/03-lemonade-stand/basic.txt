@@ -1,0 +1,123 @@
+=== 1
+cups = 10
+PRINT cups
+cups = 8
+PRINT cups
+=== 2
+sold = 0
+sold = sold + 1
+PRINT sold
+=== 3
+sold = 0
+sold = sold + 1
+PRINT sold
+sold = sold + 1
+PRINT sold
+sold = sold + 1
+PRINT sold
+=== 4
+sold = 3
+sold = sold + 4
+PRINT "Sold: ", sold
+=== 5
+lemons = 20
+lemons = lemons - 6
+PRINT "Lemons left: ", lemons
+=== 6
+lemons = 20
+lemons = lemons - 6
+PRINT lemons
+lemons = lemons - 6
+PRINT lemons
+=== 7
+money = 0
+money = money + 2
+money = money + 2
+money = money + 2
+PRINT "Money: ", money
+=== 8
+cups = 5
+PRINT "Before: ", cups
+cups = cups + 10
+PRINT "After: ", cups
+=== 9
+sold = 12
+sold = sold * 2
+PRINT "Sold: ", sold
+=== 10
+price = 2
+sold = 9
+money = price * sold
+PRINT "Money: ", money
+=== 11
+price = 3
+sold = 9
+money = price * sold
+PRINT "Money: ", money
+=== 12
+money = 27
+money = money - 5
+money = money - 4
+PRINT "Money left: ", money
+=== 13
+taken = 40
+spent = 15
+profit = taken - spent
+PRINT "Profit: ", profit
+=== 14
+total = 0
+total = total + 2
+PRINT total
+total = total + 5
+PRINT total
+total = total + 1
+PRINT total
+=== 15
+customers = 0
+cups = 0
+customers = customers + 1
+cups = cups + 2
+customers = customers + 1
+cups = cups + 5
+customers = customers + 1
+cups = cups + 1
+PRINT "Customers: ", customers
+PRINT "Cups: ", cups
+=== 16
+sold = 8
+morning = sold
+sold = sold + 6
+PRINT "Morning: ", morning
+PRINT "All day: ", sold
+=== 17
+cups = 15
+lemons = 40
+used = cups * 2
+spare = lemons - used
+PRINT "Lemons used: ", used
+PRINT "Lemons spare: ", spare
+=== 18
+sign$ = "Open"
+PRINT sign$
+sign$ = "Sold out"
+PRINT sign$
+=== 19
+total = 0
+total = total + 8
+PRINT "Friday: ", total
+total = total + 15
+PRINT "Saturday: ", total
+total = total + 12
+PRINT "Sunday: ", total
+=== 20
+price = 3
+sold = 0
+sold = sold + 10
+sold = sold + 14
+spent = 20
+taken = price * sold
+profit = taken - spent
+PRINT "Cups sold: ", sold
+PRINT "Money taken: ", taken
+PRINT "Money spent: ", spent
+PRINT "Profit: ", profit

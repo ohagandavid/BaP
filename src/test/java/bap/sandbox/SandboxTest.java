@@ -69,6 +69,15 @@ class SandboxTest {
     }
 
     @Test
+    void javaCodeWithItsOwnMainGetsJustTheClassAndAWayToStartIt() {
+        String withFunctions = "void cheer() {\n    System.out.println(1);\n}\nvoid main() {\n    cheer();\n}";
+        assertEquals("public class Main { " + withFunctions + "\npublic static void main(String[] args) { new Main().main(); }}\n",
+                Sandbox.source(Language.JAVA, withFunctions));
+        String staticMain = "static int twice(int n) { return n * 2; }\npublic static void main(String[] args) { System.out.println(twice(4)); }";
+        assertEquals("public class Main { " + staticMain + "\n}\n", Sandbox.source(Language.JAVA, staticMain));
+    }
+
+    @Test
     void basicCodeAlwaysEndsItsLastLine() {
         assertEquals("PRINT 1\n", Sandbox.source(Language.BASIC, "PRINT 1"));
         assertEquals("PRINT 1\n", Sandbox.source(Language.BASIC, "PRINT 1\n"));

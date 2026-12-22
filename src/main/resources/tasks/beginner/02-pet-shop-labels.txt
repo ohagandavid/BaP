@@ -1,0 +1,176 @@
+project: Pet Shop Labels
+customer: Paws and Claws, the pet shop
+brief: Paws and Claws wants a label for every animal in the shop: its name, how many there are, and what they cost. The numbers change every day, so the labels keep them in variables: boxes with a name on, that are easy to change.
+ideas: variables that hold numbers; variables that hold words; sums with variables; printing variables beside words
+
+task: A box for a number
+ask: A variable is a box with a name on it. Make a variable called `cats` and put 3 in it. Then print `cats`.
+hint: Fill the box first. Then print its name, without quote marks, and out comes what is inside.
+uses: box
+needs: variable
+goal:
+3
+
+task: Another box
+ask: The shop has 12 fish. Make a variable called `fish` that holds 12, and print it.
+hint: Just like the cats: name the box, fill it, print it.
+uses: box
+needs: variable
+goal:
+12
+
+task: The name or the box?
+ask: With quote marks you get the word; without them you get what is in the box. Put 3 in `cats`. Print the word cats, then print the variable `cats`.
+hint: Two prints: the first with quote marks, the second without.
+uses: box say
+needs: variable
+goal:
+cats
+3
+
+task: A label
+ask: Put 5 in a variable called `dogs`. Then print the label Dogs: 5, using the variable for the number.
+hint: Words first, then the variable, in one print, like the words and the sum on Bolt's battery level.
+uses: box join
+needs: variable
+goal:
+Dogs: 5
+
+task: Two boxes
+ask: Make two variables: `cats` is 3 and `dogs` is 5. Print a label for each.
+hint: Two boxes and two prints.
+uses: box join
+needs: variable
+goal:
+Cats: 3
+Dogs: 5
+
+task: Adding boxes
+ask: With `cats` as 3 and `dogs` as 5, print how many animals that is altogether. Add the variables, not the numbers.
+hint: A sum can use the names of boxes in place of numbers.
+uses: box sums
+needs: variable sum
+goal:
+8
+
+task: A box for the answer
+ask: Put the answer in a box of its own. With `cats` as 3 and `dogs` as 5, make `total` equal to `cats` + `dogs`, and print Total: 8.
+hint: The computer works the sum out first, then puts the answer in the box.
+uses: box sums join
+needs: variable sum
+goal:
+Total: 8
+
+task: Change one number
+ask: Two more cats have arrived, so `cats` is now 5. Print both labels and the total. If your code uses variables, only one number has to change.
+hint: Change the number that goes into cats. Everything that uses cats follows along.
+uses: box sums join
+needs: variable sum
+goal:
+Cats: 5
+Dogs: 5
+Total: 10
+
+task: A box for words
+ask: Variables can hold words too. Put the word Rex in a variable called `name`, and print the variable.
+hint: The word goes in quote marks when you fill the box. The box's name never has quote marks.
+uses: wordbox
+needs: variable
+goal:
+Rex
+
+task: Meet the pet
+ask: With Rex in `name`, print: My name is Rex
+hint: Words in quote marks first, then the variable.
+uses: wordbox join
+needs: variable
+goal:
+My name is Rex
+
+task: Two word boxes
+ask: Put Polly in `name` and parrot in `pet`. Use both variables to print: Polly is a parrot
+hint: A variable, then words, then the other variable.
+uses: wordbox join
+needs: variable
+goal:
+Polly is a parrot
+
+task: Words and numbers
+ask: Rex is 4. Put Rex in `name` and 4 in `age`, and print: Rex is 4 years old
+hint: Four parts: a variable, some words, a variable, some words.
+uses: box wordbox join
+needs: variable
+goal:
+Rex is 4 years old
+
+task: Price tag
+ask: A goldfish costs 3 coins. Put 3 in `price` and print the tag: Goldfish: 3 coins
+hint: Words, then the variable, then more words.
+uses: box join
+needs: variable
+goal:
+Goldfish: 3 coins
+
+task: Buying several
+ask: Someone buys 5 goldfish at 3 coins each. With `price` as 3 and `fish` as 5, print what they pay: the price times the number of fish.
+hint: Multiply the two variables with a star.
+uses: box sums
+needs: variable sum
+goal:
+15
+
+task: The receipt
+ask: With `price` as 3 and `fish` as 5, put what they pay in a variable called `cost`, and print: 5 goldfish cost 15 coins
+hint: Work out cost first. Then print a variable, words, a variable and more words.
+uses: box sums join
+needs: variable sum
+goal:
+5 goldfish cost 15 coins
+
+task: Count the legs
+ask: The shop has 3 cats and 2 parrots. A cat has 4 legs and a parrot has 2. Use the variables `cats` and `parrots` to work out all the legs, and print Legs: 16.
+hint: Legs is cats times 4, plus parrots times 2. One sum can do both.
+uses: box sums join
+needs: variable sum
+goal:
+Legs: 16
+
+task: Feeding time
+ask: Each dog eats 2 tins a day. With `dogs` as 5 and `days` as 7, work out how many tins the shop needs for the week, and print Tins: 70.
+hint: Multiply three things: the dogs, the days and the 2 tins.
+uses: box sums join
+needs: variable sum
+goal:
+Tins: 70
+
+task: One box, many times
+ask: A variable can be used as often as you like. Put Bella in `name` and print these three lines, using the variable each time.
+hint: Fill the box once at the top. Then three prints that each use it.
+uses: wordbox join lines
+needs: variable
+goal:
+Bella is here
+Bella wants a walk
+Good dog Bella
+
+task: A different dog
+ask: Bella has gone home and Max has arrived. Change one word so the same three lines are about Max.
+hint: Only the line that fills the box needs to change.
+uses: wordbox join lines
+needs: variable
+goal:
+Max is here
+Max wants a walk
+Good dog Max
+
+task: The window label
+ask: Make the label for the shop window. Coco is a rabbit, aged 2, and costs 15 coins. Keep all four in variables: `name`, `pet`, `age` and `price`. Work the last line out from `price`.
+hint: Four boxes at the top, then five prints. The last number is the price times 2.
+uses: box wordbox join
+needs: variable sum
+goal:
+Name: Coco
+Pet: rabbit
+Age: 2
+Price: 15 coins
+Two for 30 coins

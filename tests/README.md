@@ -22,6 +22,16 @@ Every request starts as a story here, approved by the owner before any code is w
   `Then the cheat sheet shows how to print in {word}`. run-code.feature adds
   `When they press Run`, `Then the output reads {string}`, `Then the task is [not] marked done`,
   `Given they have finished the first task`; more-languages.feature adds `Then the output says {word} does not know the word {word}` and the quote-mark and semicolon checks; real-boss.feature adds `When they ask the boss {string}`, `When they ask the boss {int} questions`, `Then the boss answers in the chat`, `Then the chat shows their question as theirs`, `Given Claude cannot be reached`, `Given Claude would answer with the finished code`, `Then the boss says they are away for a moment` and `When they give a Claude API key that Claude does not accept`.
+- beginner-projects.feature adds `Given they have reached task {int} of project {int}` and
+  `Given they have finished every beginner project` (both rewrite the player's save and open
+  the app again), `Then the task card says project {int} of {int}, {string}`,
+  `Then the task card says task {int} of {int}, {string}`, `Then the goal reads {string}` (or
+  `Then the goal reads:` with the lines below it), `When they type this code:` (code of several
+  lines, below it), `When they press Next task`, `Then they are not offered the next task`,
+  `Then their code is still in the code box`, `Then the cheat sheet shows only these cards: A, B`,
+  `Then the boss says to look at line {int}`, and the boss's lines about a finished or a new project.
+  `Given Claude would answer with the finished code` now answers with the reference solution of
+  the task the player is on.
 - **The stand-in Claude.** No test calls the real Claude. `FakeClaude` (`src/test/java/bap/boss/`) is a local HTTP server the test app is pointed at: `reply(text)` sets its answer, `down()` makes it fail, `requests()` gives the Messages request bodies it was sent, and keys starting `FakeClaude.REJECTED` are refused. `Hooks` and the unit tests `reset()` it. The SDK sends the key as `Authorization: Bearer`. The runs are real Docker sandboxes, so the
   machine running the tests needs Docker (`docker-test.sh` hands the container the host's). Every scenario starts on an app
   that has its key (`Hooks`); the test app keeps its data in a throwaway folder.
@@ -29,6 +39,29 @@ Every request starts as a story here, approved by the owner before any code is w
   saves `build/screens/<name>.png` and fails if the screen scrolls or shows "undefined",
   "null" or "NaN". Look at the picture after a visible change. Reuse them, and write new
   steps in the same voice.
+
+## The tasks and their solutions
+
+The beginner tasks are text files in `src/main/resources/tasks/beginner/` (a project file for
+each project, `projects.txt` naming them in order, and `cards/<language>.txt` for the cheat
+sheets). Three tests hold them:
+
+- `TaskFilesTest` (`bap.store`): 10 projects of 20 tasks, every title its own, the same cards
+  under the same titles in every language, no line of a card's example over 42 characters.
+- `SolutionsTest` (`bap`): `src/test/resources/solutions/beginner/<project>/<language>.txt`
+  has a reference solution for every task in every language, "=== 7" starting task 7's. The
+  test runs all 800 in the real sandbox, four at a time, and marks each as a player's run: it
+  must print its task's goal and use the idea its task asks for. It runs the example of every
+  card too. `Solutions.of(language, project, task)` (`bap.support`) gives a solution to a test
+  or a step that needs one.
+- `OfficeFitTest` (`bap`): opens, in each language, the tasks that ask the most of the page
+  (the most cheat-sheet text, the longest task card, the tallest and the widest goal), finishes
+  them, and fails if the page scrolls or the cheat sheet, a card's code or the goal is cut off.
+
+When a task changes, change its Python solution, then run
+`python3 tests/tools/translate-solutions.py`: it writes the BASIC, Java and Lisp solutions from
+the Python ones, line for line, in the style the cheat sheets teach (it knows the constructs
+the beginner tasks use, no more). `SolutionsTest` then says whether all four still print the goal.
 
 ## Page objects
 

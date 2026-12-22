@@ -56,7 +56,7 @@ Feature: The player runs their code and finishes their first task
     Given Sam has started "Rocket Robots" in Python
     And they have finished the first task
     When they open the app again
-    Then the task is marked done
+    Then the task card says task 2 of 20, "Say its name"
 
   @screen-office-output
   Scenario: The office with output

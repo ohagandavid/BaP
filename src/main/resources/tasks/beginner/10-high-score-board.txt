@@ -1,0 +1,200 @@
+project: High Score Board
+customer: Game Zone arcade
+brief: Game Zone wants a board that shows the day's scores: every score, the best one, the total, and who wins a prize. A variable for every score would be far too many. So you will keep them in a list, one name for a whole row of values, and go through it with loops.
+ideas: making a list; picking an item by its place; going through a list with a loop; totals, the best and counting; changing an item
+
+task: A list
+ask: A list keeps several values under one name. Make a list called `scores` that holds 50, 80 and 65. Print the first item.
+hint: The cheat sheet shows how to make a list and how to pick one item by its place.
+uses: list
+needs: list
+goal:
+50
+
+task: Every place
+ask: With `scores` holding 50, 80 and 65, print all three items in order, each with its own print.
+hint: Each item has a place number. The cheat sheet says what number the first place has.
+uses: list
+needs: list
+goal:
+50
+80
+65
+
+task: A list of words
+ask: Lists can hold words too. Make a list called `games` that holds Pong, Snake and Racer. Print the middle one.
+hint: Words in a list need their quote marks, just like words in a variable.
+uses: list
+needs: list
+goal:
+Snake
+
+task: Two lists
+ask: Keep both lists: `games` holds Pong, Snake and Racer, and `scores` holds 50, 80 and 65. Use the middle item of each to print: Snake high score: 80
+hint: An item from a list can go in a print like any variable.
+uses: list join
+needs: list
+goal:
+Snake high score: 80
+
+task: Go through the list
+ask: A loop can visit every item. Make `scores` hold 70, 95, 65 and 90, and use a loop to print each one.
+hint: The cheat sheet shows a loop that takes the items one at a time.
+uses: each
+needs: list loop
+goal:
+70
+95
+65
+90
+
+task: Every game
+ask: Make `games` hold Pong, Snake, Racer and Blocks. Use a loop to print Play and then the name, for every game.
+hint: Inside the loop, print the word Play and then the item.
+uses: each join
+needs: list loop
+goal:
+Play Pong
+Play Snake
+Play Racer
+Play Blocks
+
+task: Add them up
+ask: With `scores` holding 70, 95, 65 and 90, start `total` at 0 and add every score to it in a loop. Print Total: 320.
+hint: A running total, like before. This time the loop hands you the numbers from the list.
+uses: each change
+needs: list loop variable
+goal:
+Total: 320
+
+task: How many?
+ask: Count the scores 70, 95, 65 and 90. Start `players` at 0 and add 1 for every item in the list. Print Players: 4.
+hint: The loop goes round once for each item, so adding 1 each time counts them.
+uses: each change
+needs: list loop variable
+goal:
+Players: 4
+
+task: The best score
+ask: Find the highest of the scores 70, 95, 65 and 90. Start `best` at 0. For every score, if it is more than `best`, copy it into `best`. Print Best: 95.
+hint: This is the best-score check from the theme park, inside a loop.
+uses: each if
+needs: list loop decision
+goal:
+Best: 95
+
+task: The lowest score
+ask: Now find the lowest of 70, 95, 65 and 90. Start `lowest` at 100. For every score, if it is less than `lowest`, copy it in. Print Lowest: 65.
+hint: The same idea turned around: start high, and keep anything smaller.
+uses: each if
+needs: list loop decision
+goal:
+Lowest: 65
+
+task: Count the stickers
+ask: Everyone who scores more than 75 wins a sticker. The scores are 70, 95, 65 and 90. Count the stickers in a loop and print Stickers: 2.
+hint: Add 1 to a counter only when the score passes the test.
+uses: each if change
+needs: list loop decision
+goal:
+Stickers: 2
+
+task: Prize or not
+ask: For every score in 70, 95, 65 and 90, print the score, then Prize if it is at least 80 or Try again if it is not.
+hint: Inside the loop, an if with an otherwise picks the words.
+uses: each else
+needs: list loop decision
+goal:
+70 Try again
+95 Prize
+65 Try again
+90 Prize
+
+task: Change an item
+ask: Lists can change. Start `scores` as 70, 95, 65 and 90. The second player was caught cheating: change the second item to 0, then print every score with a loop.
+hint: Pick the item by its place and give it a new value, just like a variable.
+uses: places each
+needs: list loop
+goal:
+70
+0
+65
+90
+
+task: Double points day
+ask: It is double points day. Start again with 70, 95, 65 and 90. Use a counting loop to visit every place in the list and double the item there. Then print them all.
+hint: A counting loop gives you each place number in turn. Use it to pick the item and to change it.
+uses: places counting
+needs: list loop
+goal:
+140
+190
+130
+180
+
+task: Side by side
+ask: Make a second list called `names` that holds Ava, Ben, Cy and Dee. Their scores are 70, 95, 65 and 90. Use one counting loop to print each name with the score from the same place in `scores`.
+hint: The same place number picks a name from one list and a score from the other.
+uses: places counting join
+needs: list loop
+goal:
+Ava 70
+Ben 95
+Cy 65
+Dee 90
+
+task: Who won?
+ask: Find the winner among Ava, Ben, Cy and Dee, who scored 70, 95, 65 and 90. Go through the places with a counting loop. When a score is more than `best`, copy it into `best` and copy the name from the same place into `winner`. Print the winner and their score.
+hint: Two things are remembered each time the best score is beaten: the score and the name.
+uses: places if
+needs: list loop decision
+goal:
+Winner: Ben with 95
+
+task: Medals
+ask: Make a function called `medal` that takes a score. It prints Gold for at least 90, Silver for at least 70 and Bronze for anything else. Use it on every score in 70, 95, 65 and 90 with a loop.
+hint: The function tests one score. The loop hands it each score in turn.
+uses: inputs elseif
+needs: list loop function decision
+goal:
+Silver
+Gold
+Bronze
+Gold
+
+task: A bar chart
+ask: The four players won 3, 5, 2 and 4 games. Put those in a list called `wins`, and print a row of stars for each player: one star for every win.
+hint: An outside loop goes through the list. An inside loop prints that many stars, and then the line ends.
+uses: each nest sameline
+needs: list loop
+goal:
+***
+*****
+**
+****
+
+task: Last to first
+ask: Print the scores 70, 95, 65 and 90 from the last one back to the first, using a loop that counts backwards through the places.
+hint: Start the counter at the last place and count down to the first.
+uses: places stepping
+needs: list loop
+goal:
+90
+65
+95
+70
+
+task: The score board
+ask: Build the whole board for Ava, Ben, Cy and Dee, who scored 70, 95, 65 and 90. Keep them in `names` and `scores`. Print the title. For every player, print their name and score, and add Prize for a score of at least 80. Keep a running total, the best score and the winner's name as you go, and print them at the end.
+hint: One counting loop does everything: it prints, adds to the total, and checks for a new best.
+uses: places if change
+needs: list loop decision variable
+goal:
+GAME ZONE SCORES
+Ava 70
+Ben 95 Prize
+Cy 65
+Dee 90 Prize
+Total: 320
+Best: 95
+Winner: Ben

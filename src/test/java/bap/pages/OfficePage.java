@@ -5,7 +5,7 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.BoundingBox;
 
-/** The player's office: the chat with the boss, the task and code box, and the cheat sheet. */
+/** The player's office: the task card and the chat with the boss, the code box with the output and the goal, and the cheat sheet. */
 public final class OfficePage {
     private final Page page;
 
@@ -27,6 +27,50 @@ public final class OfficePage {
 
     public Locator hint() {
         return page.getByTestId("hint");
+    }
+
+    /** The line of the task card that says which project this is. */
+    public Locator taskWhere() {
+        return page.getByTestId("task-where");
+    }
+
+    /** The line of the task card that says which task this is. */
+    public Locator taskTitle() {
+        return page.getByTestId("task-title");
+    }
+
+    /** What the screen should show when the code works. */
+    public Locator goal() {
+        return page.getByTestId("goal");
+    }
+
+    public Locator nextButton() {
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Next task"));
+    }
+
+    /** The titles of the cheat sheet's cards, top to bottom. */
+    public Locator cardTitles() {
+        return cheatSheet().getByRole(AriaRole.HEADING);
+    }
+
+    /** How many pixels of the cheat sheet do not fit its column: 0 when all of it shows. */
+    public int cheatSheetHidden() {
+        return ((Number) cheatSheet().evaluate("e => e.scrollHeight - e.clientHeight")).intValue();
+    }
+
+    /** Whether a line of a card's example is too long for its card. */
+    public boolean cardCodeCutOff() {
+        return (Boolean) cheatSheet().getByTestId("card-code").evaluateAll("all => all.some(e => e.scrollWidth > e.clientWidth)");
+    }
+
+    /** Whether some of the goal is out of sight, at the side or below. */
+    public boolean goalCutOff() {
+        return (Boolean) goal().evaluate("e => e.scrollWidth > e.clientWidth || e.scrollHeight > e.clientHeight");
+    }
+
+    /** How tall the chat is, in pixels. */
+    public int chatHeight() {
+        return ((Number) chat().evaluate("e => e.clientHeight")).intValue();
     }
 
     public Locator cheatSheet() {
@@ -89,6 +133,11 @@ public final class OfficePage {
 
     public void typeCode(String code) {
         codeBox().pressSequentially(code);
+    }
+
+    /** Puts code of several lines in the code box at once, in place of what was there. */
+    public void writeCode(String code) {
+        codeBox().fill(code);
     }
 
     /** The colour a piece of typed code is shown in, as the browser computes it. */

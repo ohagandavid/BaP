@@ -1,0 +1,88 @@
+=== 1
+int cats = 3;
+System.out.println(cats);
+=== 2
+int fish = 12;
+System.out.println(fish);
+=== 3
+int cats = 3;
+System.out.println("cats");
+System.out.println(cats);
+=== 4
+int dogs = 5;
+System.out.println("Dogs: " + dogs);
+=== 5
+int cats = 3;
+int dogs = 5;
+System.out.println("Cats: " + cats);
+System.out.println("Dogs: " + dogs);
+=== 6
+int cats = 3;
+int dogs = 5;
+System.out.println(cats + dogs);
+=== 7
+int cats = 3;
+int dogs = 5;
+int total = cats + dogs;
+System.out.println("Total: " + total);
+=== 8
+int cats = 5;
+int dogs = 5;
+int total = cats + dogs;
+System.out.println("Cats: " + cats);
+System.out.println("Dogs: " + dogs);
+System.out.println("Total: " + total);
+=== 9
+String name = "Rex";
+System.out.println(name);
+=== 10
+String name = "Rex";
+System.out.println("My name is " + name);
+=== 11
+String name = "Polly";
+String pet = "parrot";
+System.out.println(name + " is a " + pet);
+=== 12
+String name = "Rex";
+int age = 4;
+System.out.println(name + " is " + age + " years old");
+=== 13
+int price = 3;
+System.out.println("Goldfish: " + price + " coins");
+=== 14
+int price = 3;
+int fish = 5;
+System.out.println(price * fish);
+=== 15
+int price = 3;
+int fish = 5;
+int cost = price * fish;
+System.out.println(fish + " goldfish cost " + cost + " coins");
+=== 16
+int cats = 3;
+int parrots = 2;
+System.out.println("Legs: " + (cats * 4 + parrots * 2));
+=== 17
+int dogs = 5;
+int days = 7;
+System.out.println("Tins: " + (dogs * days * 2));
+=== 18
+String name = "Bella";
+System.out.println(name + " is here");
+System.out.println(name + " wants a walk");
+System.out.println("Good dog " + name);
+=== 19
+String name = "Max";
+System.out.println(name + " is here");
+System.out.println(name + " wants a walk");
+System.out.println("Good dog " + name);
+=== 20
+String name = "Coco";
+String pet = "rabbit";
+int age = 2;
+int price = 15;
+System.out.println("Name: " + name);
+System.out.println("Pet: " + pet);
+System.out.println("Age: " + age);
+System.out.println("Price: " + price + " coins");
+System.out.println("Two for " + (price * 2) + " coins");

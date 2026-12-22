@@ -1,0 +1,137 @@
+=== 1
+height = 130
+if height > 120:
+    print("You can ride")
+=== 2
+height = 110
+if height > 120:
+    print("You can ride")
+print("Next please")
+=== 3
+height = 110
+if height > 120:
+    print("You can ride")
+else:
+    print("Sorry, too small")
+=== 4
+height = 150
+print("Height:", height)
+if height > 120:
+    print("You can ride")
+else:
+    print("Sorry, too small")
+=== 5
+age = 4
+if age < 6:
+    print("All aboard")
+else:
+    print("Too big for this one")
+=== 6
+visitor = 100
+if visitor == 100:
+    print("You win a prize")
+else:
+    print("Welcome")
+=== 7
+day = 3
+if day != 7:
+    print("The ghost train is open")
+else:
+    print("The ghost train is shut")
+=== 8
+tokens = 5
+if tokens >= 5:
+    print("Enjoy the ride")
+else:
+    print("Not enough tokens")
+=== 9
+friends = 6
+if friends <= 4:
+    print("Hop in")
+else:
+    print("Too many of you")
+=== 10
+height = 125
+if height > 120:
+    print("You can ride")
+    print("Hold on tight")
+else:
+    print("Sorry, too small")
+=== 11
+money = 20
+cost = 8 * 3
+if cost > money:
+    print("Not enough money")
+else:
+    print("Here are your tickets")
+=== 12
+money = 30
+cost = 8 * 3
+if money >= cost:
+    change = money - cost
+    print("Change:", change)
+else:
+    print("Not enough money")
+=== 13
+riders = 0
+height = 140
+if height > 120:
+    riders = riders + 1
+print("Riders:", riders)
+=== 14
+amy = 140
+ben = 100
+cal = 125
+riders = 0
+if amy > 120:
+    riders = riders + 1
+if ben > 120:
+    riders = riders + 1
+if cal > 120:
+    riders = riders + 1
+print("Riders:", riders)
+=== 15
+coins = 12
+if coins >= 10:
+    coins = coins - 10
+    print("Fast pass bought")
+print("Coins left:", coins)
+=== 16
+coins = 7
+if coins >= 10:
+    coins = coins - 10
+    print("Fast pass bought")
+print("Coins left:", coins)
+=== 17
+water = 25
+rocket = 18
+if water < rocket:
+    print("Go to the water ride")
+else:
+    print("Go to the rocket ride")
+=== 18
+best = 40
+score = 55
+if score > best:
+    best = score
+print("Best:", best)
+=== 19
+best = 40
+score = 30
+if score > best:
+    best = score
+print("Best:", best)
+=== 20
+height = 135
+tokens = 6
+print("Welcome to Funland")
+if height > 120:
+    print("Tall enough")
+else:
+    print("Too small")
+if tokens >= 5:
+    print("Enough tokens")
+    tokens = tokens - 5
+else:
+    print("Not enough tokens")
+print("Tokens left:", tokens)

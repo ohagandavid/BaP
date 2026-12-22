@@ -6,8 +6,8 @@ packages its row may build on**, which are always rows above it.
 
 | Package       | Holds                                                              | May build on | Serves the web |
 |---------------|--------------------------------------------------------------------|--------------|----------------|
-| `bap.game`    | the rules: names, languages, the API key's form, the office and its first task, the boss's set lines | nothing | no |
-| `bap.store`   | what is kept between runs: the Claude API key and the players' saves, in the data folder | `bap.game` | no |
+| `bap.game`    | the rules: names, languages, the API key's form, the projects and their tasks, the cheat sheets, marking a run, the office, the boss's set lines | nothing | no |
+| `bap.store`   | what is kept between runs: the Claude API key and the players' saves, in the data folder; and the task files that come with BaP | `bap.game` | no |
 | `bap.sandbox` | running a player's code in a throwaway Docker container          | `bap.game` | no |
 | `bap.boss`    | talking to Claude, through Anthropic's Java SDK                   | `bap.game` | no |
 | `bap.web`     | the page's questions under `/api/`, answered in JSON              | `bap.game`, `bap.store`, `bap.sandbox`, `bap.boss` | yes |

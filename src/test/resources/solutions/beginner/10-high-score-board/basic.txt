@@ -1,0 +1,248 @@
+=== 1
+DIM scores(3)
+scores(1) = 50
+scores(2) = 80
+scores(3) = 65
+PRINT scores(1)
+=== 2
+DIM scores(3)
+scores(1) = 50
+scores(2) = 80
+scores(3) = 65
+PRINT scores(1)
+PRINT scores(2)
+PRINT scores(3)
+=== 3
+DIM games$(3)
+games$(1) = "Pong"
+games$(2) = "Snake"
+games$(3) = "Racer"
+PRINT games$(2)
+=== 4
+DIM games$(3)
+games$(1) = "Pong"
+games$(2) = "Snake"
+games$(3) = "Racer"
+DIM scores(3)
+scores(1) = 50
+scores(2) = 80
+scores(3) = 65
+PRINT games$(2), " high score: ", scores(2)
+=== 5
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+FOR place = 1 TO 4
+  PRINT scores(place)
+NEXT place
+=== 6
+DIM games$(4)
+games$(1) = "Pong"
+games$(2) = "Snake"
+games$(3) = "Racer"
+games$(4) = "Blocks"
+FOR place = 1 TO 4
+  PRINT "Play ", games$(place)
+NEXT place
+=== 7
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+total = 0
+FOR place = 1 TO 4
+  total = total + scores(place)
+NEXT place
+PRINT "Total: ", total
+=== 8
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+players = 0
+FOR place = 1 TO 4
+  players = players + 1
+NEXT place
+PRINT "Players: ", players
+=== 9
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+best = 0
+FOR place = 1 TO 4
+  IF scores(place) > best THEN
+    best = scores(place)
+  ENDIF
+NEXT place
+PRINT "Best: ", best
+=== 10
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+lowest = 100
+FOR place = 1 TO 4
+  IF scores(place) < lowest THEN
+    lowest = scores(place)
+  ENDIF
+NEXT place
+PRINT "Lowest: ", lowest
+=== 11
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+stickers = 0
+FOR place = 1 TO 4
+  IF scores(place) > 75 THEN
+    stickers = stickers + 1
+  ENDIF
+NEXT place
+PRINT "Stickers: ", stickers
+=== 12
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+FOR place = 1 TO 4
+  IF scores(place) >= 80 THEN
+    PRINT scores(place), " Prize"
+  ELSE
+    PRINT scores(place), " Try again"
+  ENDIF
+NEXT place
+=== 13
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+scores(2) = 0
+FOR place = 1 TO 4
+  PRINT scores(place)
+NEXT place
+=== 14
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+FOR i = 1 TO 4
+  scores(i) = scores(i) * 2
+NEXT i
+FOR place = 1 TO 4
+  PRINT scores(place)
+NEXT place
+=== 15
+DIM names$(4)
+names$(1) = "Ava"
+names$(2) = "Ben"
+names$(3) = "Cy"
+names$(4) = "Dee"
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+FOR i = 1 TO 4
+  PRINT names$(i), " ", scores(i)
+NEXT i
+=== 16
+DIM names$(4)
+names$(1) = "Ava"
+names$(2) = "Ben"
+names$(3) = "Cy"
+names$(4) = "Dee"
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+best = 0
+winner$ = ""
+FOR i = 1 TO 4
+  IF scores(i) > best THEN
+    best = scores(i)
+    winner$ = names$(i)
+  ENDIF
+NEXT i
+PRINT "Winner: ", winner$, " with ", best
+=== 17
+SUB medal(score)
+  IF score >= 90 THEN
+    PRINT "Gold"
+  ELSIF score >= 70 THEN
+    PRINT "Silver"
+  ELSE
+    PRINT "Bronze"
+  ENDIF
+END SUB
+
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+FOR place = 1 TO 4
+  medal(scores(place))
+NEXT place
+=== 18
+DIM wins(4)
+wins(1) = 3
+wins(2) = 5
+wins(3) = 2
+wins(4) = 4
+FOR place = 1 TO 4
+  FOR i = 1 TO wins(place)
+    PRINT "*";
+  NEXT i
+  PRINT
+NEXT place
+=== 19
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+FOR i = 4 TO 1 STEP -1
+  PRINT scores(i)
+NEXT i
+=== 20
+DIM names$(4)
+names$(1) = "Ava"
+names$(2) = "Ben"
+names$(3) = "Cy"
+names$(4) = "Dee"
+DIM scores(4)
+scores(1) = 70
+scores(2) = 95
+scores(3) = 65
+scores(4) = 90
+total = 0
+best = 0
+winner$ = ""
+PRINT "GAME ZONE SCORES"
+FOR i = 1 TO 4
+  IF scores(i) >= 80 THEN
+    PRINT names$(i), " ", scores(i), " Prize"
+  ELSE
+    PRINT names$(i), " ", scores(i)
+  ENDIF
+  total = total + scores(i)
+  IF scores(i) > best THEN
+    best = scores(i)
+    winner$ = names$(i)
+  ENDIF
+NEXT i
+PRINT "Total: ", total
+PRINT "Best: ", best
+PRINT "Winner: ", winner$

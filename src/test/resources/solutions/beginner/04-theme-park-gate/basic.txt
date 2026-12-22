@@ -1,0 +1,160 @@
+=== 1
+height = 130
+IF height > 120 THEN
+  PRINT "You can ride"
+ENDIF
+=== 2
+height = 110
+IF height > 120 THEN
+  PRINT "You can ride"
+ENDIF
+PRINT "Next please"
+=== 3
+height = 110
+IF height > 120 THEN
+  PRINT "You can ride"
+ELSE
+  PRINT "Sorry, too small"
+ENDIF
+=== 4
+height = 150
+PRINT "Height: ", height
+IF height > 120 THEN
+  PRINT "You can ride"
+ELSE
+  PRINT "Sorry, too small"
+ENDIF
+=== 5
+age = 4
+IF age < 6 THEN
+  PRINT "All aboard"
+ELSE
+  PRINT "Too big for this one"
+ENDIF
+=== 6
+visitor = 100
+IF visitor = 100 THEN
+  PRINT "You win a prize"
+ELSE
+  PRINT "Welcome"
+ENDIF
+=== 7
+day = 3
+IF day <> 7 THEN
+  PRINT "The ghost train is open"
+ELSE
+  PRINT "The ghost train is shut"
+ENDIF
+=== 8
+tokens = 5
+IF tokens >= 5 THEN
+  PRINT "Enjoy the ride"
+ELSE
+  PRINT "Not enough tokens"
+ENDIF
+=== 9
+friends = 6
+IF friends <= 4 THEN
+  PRINT "Hop in"
+ELSE
+  PRINT "Too many of you"
+ENDIF
+=== 10
+height = 125
+IF height > 120 THEN
+  PRINT "You can ride"
+  PRINT "Hold on tight"
+ELSE
+  PRINT "Sorry, too small"
+ENDIF
+=== 11
+money = 20
+cost = 8 * 3
+IF cost > money THEN
+  PRINT "Not enough money"
+ELSE
+  PRINT "Here are your tickets"
+ENDIF
+=== 12
+money = 30
+cost = 8 * 3
+IF money >= cost THEN
+  change = money - cost
+  PRINT "Change: ", change
+ELSE
+  PRINT "Not enough money"
+ENDIF
+=== 13
+riders = 0
+height = 140
+IF height > 120 THEN
+  riders = riders + 1
+ENDIF
+PRINT "Riders: ", riders
+=== 14
+amy = 140
+ben = 100
+cal = 125
+riders = 0
+IF amy > 120 THEN
+  riders = riders + 1
+ENDIF
+IF ben > 120 THEN
+  riders = riders + 1
+ENDIF
+IF cal > 120 THEN
+  riders = riders + 1
+ENDIF
+PRINT "Riders: ", riders
+=== 15
+coins = 12
+IF coins >= 10 THEN
+  coins = coins - 10
+  PRINT "Fast pass bought"
+ENDIF
+PRINT "Coins left: ", coins
+=== 16
+coins = 7
+IF coins >= 10 THEN
+  coins = coins - 10
+  PRINT "Fast pass bought"
+ENDIF
+PRINT "Coins left: ", coins
+=== 17
+water = 25
+rocket = 18
+IF water < rocket THEN
+  PRINT "Go to the water ride"
+ELSE
+  PRINT "Go to the rocket ride"
+ENDIF
+=== 18
+best = 40
+score = 55
+IF score > best THEN
+  best = score
+ENDIF
+PRINT "Best: ", best
+=== 19
+best = 40
+score = 30
+IF score > best THEN
+  best = score
+ENDIF
+PRINT "Best: ", best
+=== 20
+height = 135
+tokens = 6
+PRINT "Welcome to Funland"
+IF height > 120 THEN
+  PRINT "Tall enough"
+ELSE
+  PRINT "Too small"
+ENDIF
+IF tokens >= 5 THEN
+  PRINT "Enough tokens"
+  tokens = tokens - 5
+ELSE
+  PRINT "Not enough tokens"
+ENDIF
+PRINT "Tokens left: ", tokens

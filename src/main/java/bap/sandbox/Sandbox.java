@@ -34,6 +34,8 @@ public final class Sandbox {
     public static final int MAX_OUTPUT = 10_000;
     private static final String LIMIT = "timeout -s KILL " + SECONDS;
     private static final Pattern HAS_CLASS = Pattern.compile("\\bclass\\b");
+    private static final Pattern STATIC_MAIN = Pattern.compile("\\bstatic\\s+void\\s+main\\s*\\(");
+    private static final Pattern OWN_MAIN = Pattern.compile("\\bvoid\\s+main\\s*\\(");
 
     private final String docker;
     private final Duration patience;
@@ -74,12 +76,17 @@ public final class Sandbox {
 
     /**
      * The code as it is sent. Java lines with no class of their own are wrapped in one, on the
-     * same first line, so the line numbers of errors still match the code box. Yabasic needs
-     * the last line ended, or it reads a quote mark left open as a plain syntax error.
+     * same first line, so the line numbers of errors still match the code box: plain lines go
+     * inside main; code with functions of its own and a void main() { } for its main lines
+     * gets the class and a way to start that main; and code with its own static main gets
+     * just the class. Yabasic needs the last line ended, or it reads a quote mark left open
+     * as a plain syntax error.
      */
     static String source(Language language, String code) {
         if (language == Language.BASIC) return code.endsWith("\n") ? code : code + "\n";
         if (language != Language.JAVA || HAS_CLASS.matcher(code).find()) return code;
+        if (STATIC_MAIN.matcher(code).find()) return "public class Main { " + code + "\n}\n";
+        if (OWN_MAIN.matcher(code).find()) return "public class Main { " + code + "\npublic static void main(String[] args) { new Main().main(); }}\n";
         return "public class Main { public static void main(String[] args) { " + code + "\n}}\n";
     }
 

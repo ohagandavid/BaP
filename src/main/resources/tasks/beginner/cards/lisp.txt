@@ -1,0 +1,235 @@
+card: say
+title: Printing
+how: In Lisp, the whole command goes inside brackets: princ first, then the words inside quote marks.
+show:
+(princ "Hi there")
+
+card: lines
+title: One line after another
+how: princ stays on its line, so (terpri) ends the line. The computer does the commands in order, from the top down.
+show:
+(princ "One") (terpri)
+(princ "Two") (terpri)
+
+card: numbers
+title: Numbers
+how: A number needs no quote marks.
+show:
+(princ 25)
+
+card: sums
+title: Sums
+how: In Lisp the sign comes first, inside the brackets: (+ 2 3) is 2 + 3. Use + to add, - to take away and * for times. A sum can go inside a sum.
+show:
+(princ (+ 2 3)) (terpri)
+(princ (* (+ 2 3) 10))
+
+card: join
+title: Words and numbers on one line
+how: Use a princ for each thing, one after another on the line. Put the space inside the quote marks.
+show:
+(princ "Apples: ") (princ (+ 2 3))
+
+card: notes
+title: Notes
+how: A note starts with a semicolon. Lisp skips the rest of that line.
+show:
+; This prints a greeting.
+(princ "Hi there")
+
+card: box
+title: Variables
+how: A variable is a box with a name. defvar makes it and fills it. Then use its name wherever you need what is inside.
+show:
+(defvar apples 4)
+(princ apples) (terpri)
+(princ "Apples: ") (princ apples)
+
+card: wordbox
+title: Variables for words
+how: A variable can hold words. Put quote marks round the words, but never round the variable's name.
+show:
+(defvar drink "milk")
+(princ "I like ") (princ drink)
+
+card: change
+title: Changing a variable
+how: setq fills a variable again and the old value is gone. To add to it, use its own name in the sum.
+show:
+(defvar eggs 6)
+(setq eggs (+ eggs 1))
+(princ eggs)
+
+card: if
+title: If
+how: After if comes a test, then what to do when it is true. The test has its sign first, like a sum. Whatever comes after the if's last bracket always happens.
+show:
+(defvar apples 5)
+(if (> apples 3)
+    (princ "Lots of apples"))
+(terpri)
+(princ "Bye")
+
+card: else
+title: Otherwise
+how: Give an if a second thing to do, for when the test is not true.
+show:
+(defvar apples 2)
+(if (> apples 3)
+    (princ "Lots")
+    (princ "Not many"))
+
+card: compare
+title: Comparing
+how: > is more than and < is less than. >= is at least and <= is at most. = asks whether two numbers are equal, and /= whether they are not.
+show:
+(defvar eggs 12)
+(if (= eggs 12)
+    (princ "A full box"))
+
+card: block
+title: Several lines on one path
+how: A path of an if holds one thing. To do several, wrap them in (progn ...), which makes one thing of them.
+show:
+(defvar apples 5)
+(if (> apples 3)
+    (progn
+      (princ "Lots") (terpri)
+      (princ "Share some"))
+    (princ "Not many"))
+
+card: elseif
+title: More than two paths
+how: cond is a chain of paths, each in its own brackets: a test, then what to do. Lisp takes the first path whose test is true. A test of t is always true, for the last path.
+show:
+(defvar eggs 6)
+(cond ((> eggs 10) (princ "Lots"))
+      ((> eggs 4) (princ "Some"))
+      (t (princ "Few")))
+
+card: andor
+title: And, or, not
+how: and needs every test to be true. or needs just one. not turns a test around.
+show:
+(defvar eggs 6)
+(defvar milk 0)
+(if (and (> eggs 4) (> milk 0))
+    (princ "Make pancakes"))
+(if (not (> milk 0))
+    (princ "Buy milk"))
+
+card: ifinside
+title: An if inside an if
+how: An if can be what another if does. Count the brackets: each if closes its own.
+show:
+(defvar eggs 6)
+(if (> eggs 0)
+    (if (> eggs 10)
+        (princ "Lots of eggs")
+        (princ "Some eggs")))
+
+card: repeat
+title: Loops
+how: dotimes repeats everything inside it. This one goes round 4 times.
+show:
+(dotimes (i 4)
+  (princ "Clap") (terpri))
+
+card: counting
+title: A loop that counts
+how: loop can count for you, from one number to another, doing what comes after do each time.
+show:
+(loop for i from 1 to 3 do
+  (princ "Lap ") (princ i) (terpri))
+
+card: stepping
+title: Counting backwards and in steps
+how: by sets the size of each step, and downto counts down.
+show:
+(loop for i from 0 to 20 by 10 do
+  (princ i) (terpri))
+(loop for i from 5 downto 1 do
+  (princ i) (terpri))
+
+card: while
+title: While loops
+how: loop while repeats what comes after do for as long as its test is true. Something inside must change, or it never stops.
+show:
+(defvar drops 0)
+(loop while (< drops 3) do
+  (setq drops (+ drops 1))
+  (princ drops) (terpri))
+
+card: remainder
+title: Remainders
+how: mod gives what is left over after sharing. (mod 7 2) is 1, because 7 shared between 2 leaves 1 over.
+show:
+(princ (mod 7 2)) (terpri)
+(defvar eggs 6)
+(if (= (mod eggs 2) 0)
+    (princ "An even number"))
+
+card: sameline
+title: Staying on the same line
+how: princ never starts a new line by itself. (terpri) ends the line when you are ready.
+show:
+(princ "ab")
+(princ "cd")
+(terpri)
+
+card: nest
+title: A loop inside a loop
+how: A loop can go inside a loop. For every time round the outside loop, the inside loop does all of its turns.
+show:
+(dotimes (row 2)
+  (dotimes (col 3)
+    (princ "o"))
+  (terpri))
+
+card: function
+title: Functions
+how: defun makes a function: a name for everything inside it. Write the name in brackets to run it.
+show:
+(defun wave ()
+  (princ "Bye bye") (terpri))
+(wave)
+
+card: inputs
+title: Functions with inputs
+how: The brackets after the name hold the function's inputs. Give a value for each when you use it.
+show:
+(defun wave (who)
+  (princ "Bye ") (princ who) (terpri))
+(wave "Zed")
+
+card: answer
+title: Functions that give an answer
+how: A function gives back the last thing it works out. It needs no special word.
+show:
+(defun twice (n)
+  (* n 2))
+(princ (twice 8))
+
+card: list
+title: Lists
+how: list makes a list. nth picks an item by its place: the place comes first, then the list. Places are counted from 0.
+show:
+(defvar fruit (list "apple" "plum" "fig"))
+(princ (nth 0 fruit))
+
+card: each
+title: Going through a list
+how: dolist takes the items of a list one at a time.
+show:
+(defvar fruit (list "apple" "plum"))
+(dolist (item fruit)
+  (princ item) (terpri))
+
+card: places
+title: Places in a list
+how: setf with nth changes the item at a place. A counting loop can visit every place: with 3 items the places are 0, 1 and 2.
+show:
+(defvar ages (list 7 9 4))
+(setf (nth 1 ages) 10)
+(dotimes (i 3)
+  (princ (nth i ages)) (terpri))

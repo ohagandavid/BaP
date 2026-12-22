@@ -1,0 +1,239 @@
+card: say
+title: Printing
+how: In Python, print shows words on the screen. The words go inside quote marks, inside the brackets.
+show:
+print("Hi there")
+
+card: lines
+title: One line after another
+how: Each print makes a new line. The computer does them in order, from the top down.
+show:
+print("One")
+print("Two")
+
+card: numbers
+title: Numbers
+how: A number needs no quote marks.
+show:
+print(25)
+
+card: sums
+title: Sums
+how: Leave out the quote marks and Python works the sum out. Use + to add, - to take away and * for times. Brackets are worked out first.
+show:
+print(2 + 3)
+print((2 + 3) * 10)
+
+card: join
+title: Words and numbers on one line
+how: Put a comma between the things you want to print. Python puts a space between them for you.
+show:
+print("Apples:", 2 + 3)
+
+card: notes
+title: Notes
+how: A note starts with #. Python skips the rest of that line.
+show:
+# This prints a greeting.
+print("Hi there")
+
+card: box
+title: Variables
+how: A variable is a box with a name. Fill it with =, then use its name wherever you need what is inside.
+show:
+apples = 4
+print(apples)
+print("Apples:", apples)
+
+card: wordbox
+title: Variables for words
+how: A variable can hold words. Put quote marks round the words, but never round the variable's name.
+show:
+drink = "milk"
+print("I like", drink)
+
+card: change
+title: Changing a variable
+how: Fill a variable again and the old value is gone. To add to it, use its own name in the sum.
+show:
+eggs = 6
+eggs = eggs + 1
+print(eggs)
+
+card: if
+title: If
+how: The lines pushed in under an if, by 4 spaces, only happen when its test is true. A line that is not pushed in always happens.
+show:
+apples = 5
+if apples > 3:
+    print("Lots of apples")
+print("Bye")
+
+card: else
+title: Otherwise
+how: else gives an if a second path, for when the test is not true. It has a colon too.
+show:
+apples = 2
+if apples > 3:
+    print("Lots")
+else:
+    print("Not many")
+
+card: compare
+title: Comparing
+how: > is more than and < is less than. >= is at least and <= is at most. == asks whether two things are equal, and != whether they are not.
+show:
+eggs = 12
+if eggs == 12:
+    print("A full box")
+
+card: block
+title: Several lines on one path
+how: Every line pushed in by the same 4 spaces belongs to the same path.
+show:
+apples = 5
+if apples > 3:
+    print("Lots")
+    print("Share some")
+else:
+    print("Not many")
+
+card: elseif
+title: More than two paths
+how: elif adds a middle path. Python takes the first path whose test is true and skips the rest.
+show:
+eggs = 6
+if eggs > 10:
+    print("Lots")
+elif eggs > 4:
+    print("Some")
+else:
+    print("Few")
+
+card: andor
+title: And, or, not
+how: and needs both tests to be true. or needs just one. not turns a test around.
+show:
+eggs = 6
+milk = 0
+if eggs > 4 and milk > 0:
+    print("Make pancakes")
+if not milk > 0:
+    print("Buy milk")
+
+card: ifinside
+title: An if inside an if
+how: An if can go inside a path of another if. Push it in 4 more spaces.
+show:
+eggs = 6
+if eggs > 0:
+    if eggs > 10:
+        print("Lots of eggs")
+    else:
+        print("Some eggs")
+
+card: repeat
+title: Loops
+how: for with range repeats the lines pushed in under it. range(4) goes round 4 times.
+show:
+for i in range(4):
+    print("Clap")
+
+card: counting
+title: A loop that counts
+how: The loop's variable counts for you. range(1, 4) counts 1, 2, 3: it stops just before the second number.
+show:
+for i in range(1, 4):
+    print("Lap", i)
+
+card: stepping
+title: Counting backwards and in steps
+how: A third number in range is the size of each step, and a minus step counts down. The loop still stops just before the second number.
+show:
+for i in range(0, 30, 10):
+    print(i)
+for i in range(5, 0, -1):
+    print(i)
+
+card: while
+title: While loops
+how: while repeats the lines under it for as long as its test is true. Something inside must change, or it never stops.
+show:
+drops = 0
+while drops < 3:
+    drops = drops + 1
+    print(drops)
+
+card: remainder
+title: Remainders
+how: % gives what is left over after sharing. 7 % 2 is 1, because 7 shared between 2 leaves 1 over.
+show:
+print(7 % 2)
+eggs = 6
+if eggs % 2 == 0:
+    print("An even number")
+
+card: sameline
+title: Staying on the same line
+how: With end="" a print does not start a new line. A print with empty brackets ends the line.
+show:
+print("ab", end="")
+print("cd", end="")
+print()
+
+card: nest
+title: A loop inside a loop
+how: A loop can go inside a loop. For every time round the outside loop, the inside loop does all of its turns.
+show:
+for row in range(2):
+    for col in range(3):
+        print("o", end="")
+    print()
+
+card: function
+title: Functions
+how: def makes a function: a name for the lines pushed in under it. Write the name with brackets to run them.
+show:
+def wave():
+    print("Bye bye")
+wave()
+
+card: inputs
+title: Functions with inputs
+how: Names in the brackets are the function's inputs. Give it a value for each when you use it.
+show:
+def wave(who):
+    print("Bye", who)
+wave("Zed")
+
+card: answer
+title: Functions that give an answer
+how: return gives an answer back to wherever the function was used.
+show:
+def twice(n):
+    return n * 2
+print(twice(8))
+
+card: list
+title: Lists
+how: Square brackets make a list. Pick an item by its place, in square brackets after the list's name. Places are counted from 0.
+show:
+fruit = ["apple", "plum", "fig"]
+print(fruit[0])
+
+card: each
+title: Going through a list
+how: for can take the items of a list one at a time.
+show:
+fruit = ["apple", "plum"]
+for item in fruit:
+    print(item)
+
+card: places
+title: Places in a list
+how: An item can be changed by its place. A counting loop can visit every place: with 3 items the places are 0, 1 and 2.
+show:
+ages = [7, 9, 4]
+ages[1] = 10
+for i in range(3):
+    print(ages[i])

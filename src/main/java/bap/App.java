@@ -4,6 +4,7 @@ import bap.boss.Claude;
 import bap.sandbox.Sandbox;
 import bap.store.KeyStore;
 import bap.store.PlayerStore;
+import bap.store.TaskFiles;
 import bap.web.Api;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -68,7 +69,7 @@ public final class App {
         KeyStore keys = new KeyStore(data);
         HttpServer server = HttpServer.create(address, 0);
         server.createContext("/", App::serve);
-        server.createContext("/api/", new Api(keys, new PlayerStore(data), new Sandbox(), new Claude(claude, () -> readKey(keys)))::handle);
+        server.createContext("/api/", new Api(keys, new PlayerStore(data), new Sandbox(), new Claude(claude, () -> readKey(keys)), TaskFiles.beginner())::handle);
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         server.start();
         return server;

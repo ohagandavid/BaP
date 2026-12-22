@@ -1,0 +1,205 @@
+=== 1
+int temp = 30;
+if (temp > 25) {
+    System.out.println("Wear shorts");
+} else if (temp > 15) {
+    System.out.println("Wear a hoodie");
+} else {
+    System.out.println("Wear a coat");
+}
+=== 2
+int temp = 18;
+System.out.println("Temperature: " + temp);
+if (temp > 25) {
+    System.out.println("Wear shorts");
+} else if (temp > 15) {
+    System.out.println("Wear a hoodie");
+} else {
+    System.out.println("Wear a coat");
+}
+=== 3
+int temp = 3;
+if (temp > 25) {
+    System.out.println("Wear shorts");
+} else if (temp > 15) {
+    System.out.println("Wear a hoodie");
+} else if (temp > 5) {
+    System.out.println("Wear a coat");
+} else {
+    System.out.println("Wear a coat, hat and gloves");
+}
+=== 4
+int wind = 50;
+if (wind > 60) {
+    System.out.println("Storm");
+} else if (wind > 30) {
+    System.out.println("Windy");
+} else if (wind > 10) {
+    System.out.println("Breezy");
+} else {
+    System.out.println("Calm");
+}
+=== 5
+int temp = 28;
+int sunny = 1;
+if (temp > 25 && sunny == 1) {
+    System.out.println("Wear a sun hat");
+} else {
+    System.out.println("No hat today");
+}
+=== 6
+int temp = 8;
+int sunny = 1;
+if (temp > 25 && sunny == 1) {
+    System.out.println("Wear a sun hat");
+} else {
+    System.out.println("No hat today");
+}
+=== 7
+int rain = 0;
+int snow = 1;
+if (rain == 1 || snow == 1) {
+    System.out.println("Wear boots");
+} else {
+    System.out.println("Wear sandals");
+}
+=== 8
+int rain = 0;
+int snow = 0;
+if (rain == 1 || snow == 1) {
+    System.out.println("Wear boots");
+} else {
+    System.out.println("Wear sandals");
+}
+=== 9
+int sunny = 0;
+if (!(sunny == 1)) {
+    System.out.println("Switch the lights on");
+} else {
+    System.out.println("Lights off");
+}
+=== 10
+int temp = 14;
+if (temp >= 10 && temp <= 20) {
+    System.out.println("Spring weather");
+} else {
+    System.out.println("Not spring weather");
+}
+=== 11
+int temp = 38;
+if (temp < 0 || temp > 35) {
+    System.out.println("Field closed");
+} else {
+    System.out.println("Field open");
+}
+=== 12
+int rain = 1;
+int wind = 50;
+if (rain == 1) {
+    if (wind > 40) {
+        System.out.println("Wear a raincoat");
+    } else {
+        System.out.println("Take an umbrella");
+    }
+} else {
+    System.out.println("No rain today");
+}
+=== 13
+int rain = 1;
+int wind = 10;
+if (rain == 1) {
+    if (wind > 40) {
+        System.out.println("Wear a raincoat");
+    } else {
+        System.out.println("Take an umbrella");
+    }
+} else {
+    System.out.println("No rain today");
+}
+=== 14
+int temp = 24;
+String wear = "";
+if (temp > 20) {
+    wear = "T-shirt";
+} else {
+    wear = "hoodie";
+}
+System.out.println("Today: " + wear);
+=== 15
+int layers = 1;
+int temp = 4;
+int wind = 35;
+if (temp < 15) {
+    layers = layers + 1;
+}
+if (temp < 5) {
+    layers = layers + 1;
+}
+if (wind > 30) {
+    layers = layers + 1;
+}
+System.out.println("Layers: " + layers);
+=== 16
+int temp = 30;
+if (temp > 20) {
+    System.out.println("Sun cream");
+}
+if (temp > 25) {
+    System.out.println("Sun hat");
+}
+if (temp > 28) {
+    System.out.println("Water bottle");
+}
+=== 17
+int rain = 20 + 25;
+if (rain > 50) {
+    System.out.println("Red warning");
+} else if (rain > 30) {
+    System.out.println("Amber warning");
+} else if (rain > 10) {
+    System.out.println("Yellow warning");
+} else {
+    System.out.println("No warning");
+}
+=== 18
+int rain = 0;
+int temp = 12;
+int wind = 20;
+if (rain == 0 && temp >= 10 && wind < 50) {
+    System.out.println("The trip is on");
+} else {
+    System.out.println("The trip is off");
+}
+=== 19
+int rain = 0;
+int temp = 12;
+int wind = 60;
+if (rain == 1) {
+    System.out.println("Too wet");
+} else if (temp < 10) {
+    System.out.println("Too cold");
+} else if (wind >= 50) {
+    System.out.println("Too windy");
+} else {
+    System.out.println("The trip is on");
+}
+=== 20
+int temp = 12;
+int rain = 1;
+int wind = 20;
+System.out.println("Temperature: " + temp);
+if (temp > 25) {
+    System.out.println("Wear shorts");
+} else if (temp > 15) {
+    System.out.println("Wear a hoodie");
+} else {
+    System.out.println("Wear a coat");
+}
+if (rain == 1) {
+    if (wind > 40) {
+        System.out.println("Wear a raincoat");
+    } else {
+        System.out.println("Take an umbrella");
+    }
+}
+System.out.println("Have a good day");

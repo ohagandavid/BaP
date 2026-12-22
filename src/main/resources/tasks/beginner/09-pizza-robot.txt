@@ -1,0 +1,194 @@
+project: Pizza Robot
+customer: Tony's Pizza Palace
+brief: The robots in Tony's kitchen only understand tiny commands. Tony wants bigger ones: make a pizza, work out a price, write a bill. So you will teach the robots commands of your own. Programmers call them functions: you write the steps once, give them a name, and use the name whenever you need them.
+ideas: writing a function and using it; functions with inputs; functions that give back an answer; functions that use other functions
+
+task: Your own command
+ask: Make a function called `cheer` that prints Pizza time! Then use it once.
+hint: First write the function. Then, below it, use its name to run it. The cheat sheet shows both.
+uses: function
+needs: function
+goal:
+Pizza time!
+
+task: Use it again
+ask: A function can be used as often as you like. Use `cheer` three times.
+hint: The function is written once. Use its name three times.
+uses: function
+needs: function
+goal:
+Pizza time!
+Pizza time!
+Pizza time!
+
+task: Three steps, one name
+ask: Make a function called `pizza` that prints the three steps of making a pizza, one on each line. Use it once.
+hint: A function can hold as many lines as you like.
+uses: function
+needs: function
+goal:
+Roll the dough
+Add the toppings
+Bake it
+
+task: Two pizzas
+ask: Use `pizza` to make two pizzas, and print Next pizza in between.
+hint: Use the function, then a print, then the function again.
+uses: function
+needs: function
+goal:
+Roll the dough
+Add the toppings
+Bake it
+Next pizza
+Roll the dough
+Add the toppings
+Bake it
+
+task: A function in a loop
+ask: Make a function called `ring` that prints Ding! Use a loop to ring it four times.
+hint: Inside the loop, use the function's name.
+uses: function repeat
+needs: function loop
+goal:
+Ding!
+Ding!
+Ding!
+Ding!
+
+task: An input
+ask: A function can be given an input to work with. Make a function called `greet` that takes a name and prints Hello and the name. Use it with Tony.
+hint: The input gets a name of its own inside the function, and you use it there like a variable.
+uses: inputs
+needs: function
+goal:
+Hello Tony
+
+task: Different inputs
+ask: Use `greet` three times: with Tony, with Maria and with Bolt.
+hint: One function, three uses. Only the input changes.
+uses: inputs
+needs: function
+goal:
+Hello Tony
+Hello Maria
+Hello Bolt
+
+task: A number as the input
+ask: A pizza is cut into 8 slices. Make a function called `slices` that takes a number of pizzas and prints how many slices that makes. Use it with 3.
+hint: Inside the function, multiply the input by 8.
+uses: inputs sums
+needs: function sum
+goal:
+Slices: 24
+
+task: More slices
+ask: There are still 8 slices in a pizza. Use `slices` three times: with 1 pizza, with 5 and with 10.
+hint: The sum is written once, inside the function, and works for every input.
+uses: inputs
+needs: function sum
+goal:
+Slices: 8
+Slices: 40
+Slices: 80
+
+task: Two inputs
+ask: Make a function called `order` that takes a number and a topping, and prints a line like 2 cheese pizzas coming up. Use it with 2 and cheese, then with 3 and mushroom.
+hint: A function can take two inputs. Give them in the same order when you use it.
+uses: inputs join
+needs: function
+goal:
+2 cheese pizzas coming up
+3 mushroom pizzas coming up
+
+task: Give back an answer
+ask: A function can work something out and give the answer back. A pizza costs 9 coins. Make a function called `price` that takes a number of pizzas and gives back what they cost. Print the price of 4 pizzas.
+hint: This function does not print. It gives its answer back, and the print outside it shows the answer.
+uses: answer
+needs: function sum
+goal:
+36
+
+task: Use the answer
+ask: A pizza still costs 9 coins. Use `price` inside a print to make this line: 3 pizzas cost 27 coins
+hint: The function's answer can go anywhere a number can go, even in the middle of a print.
+uses: answer join
+needs: function
+goal:
+3 pizzas cost 27 coins
+
+task: An answer in a sum
+ask: Delivery costs 5 coins on top. Use `price` (9 coins a pizza) to work out an order of 6 pizzas with delivery: the price of 6, plus 5. Print Total: 59.
+hint: Use the function inside a sum, just like a number.
+uses: answer sums
+needs: function sum
+goal:
+Total: 59
+
+task: A function that decides
+ask: Make a function called `size` that takes a number of people. For fewer than 3 it prints Small pizza, for fewer than 6 it prints Medium pizza, and for more it prints Large pizza. Use it with 2, with 4 and with 8.
+hint: Put a chain of ifs inside the function. It tests the input.
+uses: inputs elseif
+needs: function decision
+goal:
+Small pizza
+Medium pizza
+Large pizza
+
+task: An answer from a decision
+ask: Delivery costs 2 coins for houses less than 5 streets away, and 6 coins for the rest. Make a function called `delivery` that takes the number of streets and gives back the cost. Print the cost for 3 streets, then for 9 streets.
+hint: Each path of the if gives back a different answer.
+uses: answer else
+needs: function decision
+goal:
+Delivery: 2
+Delivery: 6
+
+task: A function with a loop
+ask: Customers give Tony stars. Make a function called `stars` that takes a number and prints that many stars on one line. Use it with 5, with 3 and with 1.
+hint: Inside the function, a loop goes round as many times as the input says. End the line after the loop.
+uses: inputs sameline repeat
+needs: function loop
+goal:
+*****
+***
+*
+
+task: Functions using functions
+ask: Make a function called `bill` that takes a number of pizzas and prints a bill of three lines. It must use `price` (9 coins a pizza) to work out the cost. Use `bill` with 2.
+hint: One function can use another. Inside bill, use price just as you did in a print before.
+uses: answer inputs
+needs: function
+goal:
+Pizzas: 2
+Cost: 18
+Thank you!
+
+task: Two answers
+ask: Food costs 9 coins a pizza and drinks cost 2 coins each. Make two functions, `food` and `drinks`, that each take a number and give back a cost. Print the total for 3 pizzas and 4 drinks.
+hint: Add the two answers together inside the print.
+uses: answer sums
+needs: function sum
+goal:
+Total: 35
+
+task: The bigger order
+ask: Make a function called `bigger` that takes two numbers and gives back the larger one. Print the bigger of 12 and 7, then the bigger of 3 and 30.
+hint: Inside the function, an if compares the two inputs, and each path gives one of them back.
+uses: answer else
+needs: function decision
+goal:
+12
+30
+
+task: Tony's till
+ask: Build Tony's till from three functions. `price` gives back 9 coins a pizza. `delivery` gives back 2 coins for less than 5 streets and 6 for the rest. `receipt` takes a name, a number of pizzas and a number of streets, and prints the whole receipt. Use `receipt` for Maria, with 4 pizzas, 9 streets away.
+hint: Inside receipt, use the other two functions for the numbers, and add them for the total.
+uses: answer inputs join
+needs: function decision sum
+goal:
+Order for Maria
+4 pizzas cost 36 coins
+Delivery: 6
+Total: 42
+Thank you Maria

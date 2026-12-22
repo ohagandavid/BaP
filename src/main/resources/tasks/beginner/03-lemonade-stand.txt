@@ -1,0 +1,180 @@
+project: Lemonade Stand
+customer: Lena's Lemonade
+brief: Lena sells lemonade outside her house, and she wants a till that keeps count as the day goes on: cups sold, coins in the tin, lemons left. Her numbers never stay still, so your variables have to change as the program runs.
+ideas: giving a variable a new value; adding to a variable and taking away from it; working step by step; running totals
+
+task: A new value
+ask: A variable can change. Put 10 in `cups` and print it. Then put 8 in `cups` and print it again.
+hint: The second time you fill the box, the old number is thrown away.
+uses: change
+needs: variable
+goal:
+10
+8
+
+task: One more
+ask: Start `sold` at 0. A customer buys a cup, so add 1 to `sold`. Then print it.
+hint: The new value is the old value plus 1. A variable can be used in the sum that changes it.
+uses: change
+needs: variable sum
+goal:
+1
+
+task: Three customers
+ask: Start `sold` at 0. Three customers each buy a cup. Add 1 to `sold` three times, and print it after each one.
+hint: The same two lines, three times over: add 1, then print.
+uses: change
+needs: variable sum
+goal:
+1
+2
+3
+
+task: A big order
+ask: A family buys 4 cups at once. Start `sold` at 3, add 4 to it, and print Sold: 7.
+hint: You can add any number to a variable, not just 1.
+uses: change join
+needs: variable sum
+goal:
+Sold: 7
+
+task: Using up lemons
+ask: Lena starts with 20 lemons, and a jug of lemonade uses 6. Start `lemons` at 20, take 6 away from it, and print Lemons left: 14.
+hint: Taking away works like adding: the new value is the old value minus 6.
+uses: change join
+needs: variable sum
+goal:
+Lemons left: 14
+
+task: Two jugs
+ask: Start `lemons` at 20. Make a jug (take 6 away) and print the lemons. Make another jug and print them again.
+hint: Take away, print, take away, print.
+uses: change
+needs: variable sum
+goal:
+14
+8
+
+task: Coins in the tin
+ask: A cup costs 2 coins. Start `money` at 0. Three customers buy one cup each, so add 2 to `money` three times. Then print Money: 6.
+hint: Three lines that each add 2, and one print at the end.
+uses: change join
+needs: variable sum
+goal:
+Money: 6
+
+task: Before and after
+ask: Lena makes 10 more cups. Start `cups` at 5 and print Before: 5. Add 10 to `cups` and print After: 15. Use the variable in both prints.
+hint: The same variable prints a different number the second time, because it changed in between.
+uses: change join
+needs: variable sum
+goal:
+Before: 5
+After: 15
+
+task: Double it
+ask: A sunny day doubles the sales. Start `sold` at 12, make it twice as big, and print Sold: 24.
+hint: The new value is the old value times 2.
+uses: change join
+needs: variable sum
+goal:
+Sold: 24
+
+task: A box for the price
+ask: Keep the price in a variable so it is easy to change. With `price` as 2 and `sold` as 9, work out `money` as the price times the cups sold. Print Money: 18.
+hint: Three boxes. The third is filled by a sum that uses the other two.
+uses: box sums join
+needs: variable sum
+goal:
+Money: 18
+
+task: Raise the price
+ask: Lena puts the price up to 3 coins. Change one number, and print the new money for 9 cups.
+hint: Only the number that goes into price needs to change.
+uses: box sums join
+needs: variable sum
+goal:
+Money: 27
+
+task: Shopping
+ask: Lena has 27 coins. She buys sugar for 5 coins and paper cups for 4. Start `money` at 27, take away each cost, and print Money left: 18.
+hint: Take away 5, then take away 4, then print.
+uses: change join
+needs: variable sum
+goal:
+Money left: 18
+
+task: Profit
+ask: Lena took 40 coins and spent 15. Put them in `taken` and `spent`, work out `profit` as taken minus spent, and print Profit: 25.
+hint: Profit is what you took minus what you spent.
+uses: box sums join
+needs: variable sum
+goal:
+Profit: 25
+
+task: A running total
+ask: Three customers buy 2, 5 and 1 cups. Start `total` at 0. Add each amount to it, and print `total` after each customer.
+hint: Add, print, add, print, add, print. The total keeps growing.
+uses: change
+needs: variable sum
+goal:
+2
+7
+8
+
+task: Two counters
+ask: Count the customers as well as the cups. Start `customers` and `cups` at 0. For each sale (2, 5 and 1 cups) add 1 to `customers` and the amount to `cups`. Print both at the end.
+hint: Each sale changes two boxes: one goes up by 1, the other by the number of cups.
+uses: change join
+needs: variable sum
+goal:
+Customers: 3
+Cups: 8
+
+task: Remember the morning
+ask: Lena sold 8 cups in the morning. Put 8 in `sold`, then copy it into `morning`. In the afternoon she sells 6 more, so add 6 to `sold`. Print both.
+hint: Copying takes the value as it is at that moment. Changing sold afterwards does not change morning.
+uses: change join
+needs: variable sum
+goal:
+Morning: 8
+All day: 14
+
+task: Enough lemons?
+ask: Lena wants to make 15 cups, and each cup uses 2 lemons. She has 40. Work out `used` as the cups times 2, then `spare` as the lemons minus `used`. Print both.
+hint: Two sums, one after the other. The second uses the answer to the first.
+uses: box sums join
+needs: variable sum
+goal:
+Lemons used: 30
+Lemons spare: 10
+
+task: A sign that changes
+ask: Variables that hold words can change too. Put Open in a variable called `sign` and print it. Then change it to Sold out and print it again.
+hint: Fill the box, print it, fill it with the new words, print it again.
+uses: wordbox change
+needs: variable
+goal:
+Open
+Sold out
+
+task: Three days
+ask: Lena sells 8 cups on Friday, 15 on Saturday and 12 on Sunday. Keep one variable called `total`. Add each day's cups to it, and print the running total beside the day.
+hint: After each day, add that day's cups to total, then print the day's name with the total so far.
+uses: change join
+needs: variable sum
+goal:
+Friday: 8
+Saturday: 23
+Sunday: 35
+
+task: The day's report
+ask: Write the till's report for the day. A cup costs 3 coins: keep that in `price`. Start `sold` at 0, then add 10 cups for the morning and 14 for the afternoon. Lena spent 20 coins. Work out the money taken and the profit.
+hint: Money taken is the price times the cups sold. Profit is the money taken minus the money spent.
+uses: change sums join
+needs: variable sum
+goal:
+Cups sold: 24
+Money taken: 72
+Money spent: 20
+Profit: 52

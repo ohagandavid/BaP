@@ -1,0 +1,211 @@
+project: Pattern Painter
+customer: Dotty's Wallpaper
+brief: Dotty designs wallpaper, and she wants a machine that prints her patterns: rows of stars, stripes, checks and triangles. A pattern is the same thing again and again, row after row, so it takes a loop inside a loop.
+ideas: staying on the same line; building a line with a loop; a loop inside a loop; patterns made from the counters
+
+task: Stay on the line
+ask: A print normally ends its line. Use two prints that share one line: the first prints Wall and the second prints paper.
+hint: The cheat sheet shows how to print without starting a new line.
+uses: sameline
+goal:
+Wallpaper
+
+task: A row of stars
+ask: Use a loop to print 8 stars on one line.
+hint: Print one star without ending the line, inside a loop that goes round 8 times.
+uses: sameline repeat
+needs: loop
+goal:
+********
+
+task: Two rows
+ask: Print a row of 8 stars, and under it a row of 8 dashes. Use a loop for each row.
+hint: After the first loop, end the line. Then start the second loop.
+uses: sameline repeat
+needs: loop
+goal:
+********
+--------
+
+task: Numbers in a row
+ask: Use a loop to print the numbers 1 to 9 on one line, with a space after each one.
+hint: Print the counter and then a space, without ending the line.
+uses: sameline counting
+needs: loop
+goal:
+1 2 3 4 5 6 7 8 9
+
+task: Stripes
+ask: Print a stripe of 5 stars with a dash after each one, all on one line.
+hint: Each time round, the loop prints two things: a star and a dash.
+uses: sameline repeat
+needs: loop
+goal:
+*-*-*-*-*-
+
+task: A loop inside a loop
+ask: Print 3 rows of 6 stars. Use one loop for the rows. Inside it, put a loop that prints the 6 stars, and then end the line.
+hint: The inside loop makes one row. The outside loop does that three times.
+uses: nest sameline
+needs: loop
+goal:
+******
+******
+******
+
+task: A bigger wall
+ask: Dotty likes it. Now print 4 rows of 10 hashes: #
+hint: Change the two numbers and the character.
+uses: nest sameline
+needs: loop
+goal:
+##########
+##########
+##########
+##########
+
+task: Sizes in boxes
+ask: Keep the size in variables so Dotty can change it. Put 2 in `rows` and 12 in `width`, and print that many rows of that many plus signs.
+hint: Use the variables where the loops say how many times to go round.
+uses: nest box
+needs: loop variable
+goal:
+++++++++++++
+++++++++++++
+
+task: Numbered rows
+ask: Print 3 rows. Each row starts with its row number and a space, then has 5 stars.
+hint: Print the outside loop's counter before the inside loop starts.
+uses: nest counting
+needs: loop
+goal:
+1 *****
+2 *****
+3 *****
+
+task: A triangle
+ask: Print a triangle 5 rows tall: 1 star in the first row, 2 in the second, up to 5 in the last.
+hint: The inside loop goes round as many times as the outside loop's counter says.
+uses: nest counting
+needs: loop
+goal:
+*
+**
+***
+****
+*****
+
+task: Upside down
+ask: Turn the triangle over: 5 stars in the first row, down to 1 in the last.
+hint: Make the outside loop count backwards.
+uses: nest stepping
+needs: loop
+goal:
+*****
+****
+***
+**
+*
+
+task: A number triangle
+ask: Print a triangle of numbers 4 rows tall. Row 1 is just 1, row 2 is 1 2, and so on. Put a space after each number.
+hint: Like the star triangle, but print the inside loop's counter and a space.
+uses: nest counting
+needs: loop
+goal:
+1
+1 2
+1 2 3
+1 2 3 4
+
+task: The times square
+ask: Print the times tables as a square, 5 rows of 5 numbers. Each number is its row number times its column number, with a space after it.
+hint: Inside the inside loop, print the outside counter times the inside counter.
+uses: nest sums
+needs: loop sum
+goal:
+1 2 3 4 5
+2 4 6 8 10
+3 6 9 12 15
+4 8 12 16 20
+5 10 15 20 25
+
+task: Stripes across
+ask: Print 6 rows of 8. Rows with an odd number are stars, and rows with an even number are dashes.
+hint: Test the row number's remainder for 2 to choose the character.
+uses: nest remainder
+needs: loop decision remainder
+goal:
+********
+--------
+********
+--------
+********
+--------
+
+task: Stripes down
+ask: Print 4 rows of 8. This time the columns take turns: a star where the column number is odd and a dash where it is even.
+hint: The same test, but on the inside loop's counter.
+uses: nest remainder
+needs: loop decision remainder
+goal:
+*-*-*-*-
+*-*-*-*-
+*-*-*-*-
+*-*-*-*-
+
+task: Checks
+ask: Print 4 rows of 8 in a check pattern. Add the row number and the column number: print a star when the answer is even and a dot when it is odd.
+hint: Work out the remainder of row plus column for 2.
+uses: nest remainder
+needs: loop decision remainder
+goal:
+*.*.*.*.
+.*.*.*.*
+*.*.*.*.
+.*.*.*.*
+
+task: A frame
+ask: Print a frame 4 rows tall and 6 wide: stars around the edge and dots inside. A place is on the edge when the row is 1 or 4, or the column is 1 or 6.
+hint: Four tests joined with or decide between a star and a dot.
+uses: nest andor
+needs: loop decision
+goal:
+******
+*....*
+*....*
+******
+
+task: A diagonal
+ask: Print 5 rows of 5. Put a star where the row number is equal to the column number, and a dot everywhere else.
+hint: Compare the two counters with each other.
+uses: nest compare
+needs: loop decision
+goal:
+*....
+.*...
+..*..
+...*.
+....*
+
+task: Count the stars
+ask: Dotty needs to know how much paint a triangle takes. Go through a triangle 6 rows tall without printing it, and add 1 to `stars` for every star. Then print Stars: 21.
+hint: Use the triangle's two loops, but inside them add 1 to a variable.
+uses: nest change
+needs: loop variable
+goal:
+Stars: 21
+
+task: Dotty's wallpaper
+ask: Print Dotty's finished design. Put 10 in `width` and 4 in `rows`. Print a line of equals signs as wide as the wallpaper, then the checks, then another line of equals signs. Finish with the size, using the variables.
+hint: A loop for the top line, two loops for the checks, a loop for the bottom line, and one last print.
+uses: nest remainder box
+needs: loop decision variable
+goal:
+==========
+*.*.*.*.*.
+.*.*.*.*.*
+*.*.*.*.*.
+.*.*.*.*.*
+==========
+Size: 10 by 4
