@@ -90,8 +90,8 @@ class AppTest {
 
     @Test
     void theDataFolderIsTheBapDataVariableOrDotBapAtHome() {
-        assertEquals(Path.of("/srv/bap"), App.dataDir(Map.of("BAP_DATA", "/srv/bap"), "/home/sam"));
-        assertEquals(Path.of("/home/sam/.bap"), App.dataDir(Map.of(), "/home/sam"));
+        assertEquals(Path.of("/srv/bap"), App.dataDir(Map.of("BAP_DATA", "/srv/bap"), "/people/sam"));
+        assertEquals(Path.of("/people/sam/.bap"), App.dataDir(Map.of(), "/people/sam"));
     }
 
     @Test

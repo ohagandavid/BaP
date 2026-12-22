@@ -147,6 +147,10 @@ Every request starts as a Gherkin story in `tests/stories/`, approved before any
 
 `TaskFilesTest` holds the task files to their rules (10 projects of 20 tasks, every title its own, the same cards under the same titles in every language, no line of an example longer than 42 characters), and `OfficeFitTest` opens the tasks that ask the most of the page, finishes them, and fails if anything scrolls or is cut off.
 
+### Nothing says where the repo sits
+
+The repo is public, and so are the GitHub issues a plan is published as. So nothing in it names a place on the machine it was made on: a file is named from the repo's top folder, a folder beside the repo as `../<folder>/`, and a home folder as `~`. The story `relative-paths.feature` reads every text file git keeps and fails the run if one holds an absolute path into a mounted drive or a home folder.
+
 ### Unit tests and coverage
 
 Every class has a test class of its name, written with it, and every method a JUnit 5 test; a rule with a number in it has a test whose name holds the number. Outside the web layer the unit tests use no browser and no server. JaCoCo measures which lines and branches of the Java code the JUnit tests and the stories ran, and a full run fails below 100% of either, naming what never ran. The last full run measured {{coverage}}.
