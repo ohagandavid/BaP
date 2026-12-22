@@ -7,7 +7,7 @@ skill does, without losing anything BaP made its own. There is no story file: th
 list the owner approved (below). New kit files are copied, files only an older kit wrote are
 replaced, and the two files BaP changed are merged three ways, keeping BaP's changes.
 
-Reference copies (outside the repo, same paths as BaP):
+Reference copies (in folders beside the repo, named from the repo's top folder; same paths inside as BaP):
 
 - **Target** (the kit today): `../bap-from-kit-c510794/`
 - **Ancestor** (the kit at BaP's start, b523466): `../bap-from-kit-b523466/`

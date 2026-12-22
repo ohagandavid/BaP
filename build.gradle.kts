@@ -56,6 +56,13 @@ tasks.test {
     useJUnitPlatform()
     // The stories live outside the source sets; a changed story must rerun the tests.
     inputs.dir("tests/stories")
+    // relative-paths.feature reads every text file of the repo that git keeps, so a change to
+    // any of them must rerun the tests too. Left out: what .gitignore names, and files that
+    // are not text, which the story does not read.
+    inputs.files(fileTree(layout.projectDirectory) {
+        exclude("build", ".gradle", "tests/out", "docs/*.fodt", ".claude/settings.local.json", ".claude/worktrees",
+            ".idea", ".vscode", "out", "**/*.iml", "**/*.odt", "**/*.png", "**/*.jar")
+    }).withPropertyName("repoFiles").withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
     inputs.property("testUser", testUser)
     systemProperty("testUser", testUser.get())
     cucumberFilter.orNull?.let { systemProperty("cucumber.filter.name", it) }

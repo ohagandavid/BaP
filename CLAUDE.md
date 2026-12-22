@@ -108,9 +108,10 @@ Each agent's model and effort are in the orchestra's table (section 8), which
   once: the containers share one Gradle cache and use the host's network, which Gradle
   needs to hand the cache's locks from one container to the next. Without Docker, give
   the swarm scripts the host commands that file lists in its comments.
-- Narrow while working: `./gradlew test -Dcucumber.filter.name="greets"` for one
-  scenario, `./gradlew test --tests '*HomePageTest'` for one JUnit class. Exit code 0 =
-  all passed.
+- Narrow while working: `./gradlew test -Dcucumber.filter.name=".*greets.*"` for the
+  scenarios with that word in their name (the regex must match the whole name, so one
+  without the `.*` runs nothing and still says it passed), `./gradlew test --tests
+  '*HomePageTest'` for one JUnit class. Exit code 0 = all passed.
 - **Save tokens on output.** Gradle prints only the failed tests, each with its assertion
   and Playwright's call log, then `trace: build/traces/<test>.zip` for each failure. The
   full report is `build/reports/tests/test/index.html`; don't read it unless asked.
@@ -145,6 +146,13 @@ Each agent's model and effort are in the orchestra's table (section 8), which
   (`git worktree remove`) and delete the branch.
 - If a hook insists on a particular commit identity (cloud sessions sign commits as
   Claude), set it repo-locally with `git config user.name/user.email`, never globally.
+- **Relative paths only.** The repo is public, and so are the issues a plan is published
+  as. Never write where something sits on this machine: no path under a mounted drive, no
+  home folder. Name a file from the repo's top folder (`docs/plans/<task>.md`), a folder
+  beside the repo as `../<folder>/` (every worktree sits beside the main checkout, so it
+  works in each), and a home folder as `~`. This holds for plans (`owns`, `reads`, prompts,
+  the spec), docs, comments and commit messages. The story `relative-paths.feature` fails
+  any test run in which a file of the repo breaks it.
 
 ## 4. The design document
 

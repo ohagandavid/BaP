@@ -32,6 +32,12 @@ Every request starts as a story here, approved by the owner before any code is w
   `Then the boss says to look at line {int}`, and the boss's lines about a finished or a new project.
   `Given Claude would answer with the finished code` now answers with the reference solution of
   the task the player is on.
+- relative-paths.feature adds `Given the text files of the repo`,
+  `Then none of them holds an absolute path to a mounted drive or a home folder`,
+  `Given the plan {string}` and `Then the files it reads beside the repo are named from {string}`
+  (`RepoSteps`). They read the repo's own files, not the page: everything `.gitignore` does not
+  name, from the top folder, where the tests run. `build.gradle.kts` makes those files inputs of
+  the test run, so a change to any of them reruns the tests.
 - **The stand-in Claude.** No test calls the real Claude. `FakeClaude` (`src/test/java/bap/boss/`) is a local HTTP server the test app is pointed at: `reply(text)` sets its answer, `down()` makes it fail, `requests()` gives the Messages request bodies it was sent, and keys starting `FakeClaude.REJECTED` are refused. `Hooks` and the unit tests `reset()` it. The SDK sends the key as `Authorization: Bearer`. The runs are real Docker sandboxes, so the
   machine running the tests needs Docker (`docker-test.sh` hands the container the host's). Every scenario starts on an app
   that has its key (`Hooks`); the test app keeps its data in a throwaway folder.
@@ -123,7 +129,9 @@ is not measured; the stories play it.
 ## Running
 
     ./gradlew test                                 everything
-    ./gradlew test -Dcucumber.filter.name="plural" scenarios whose name matches
+    ./gradlew test -Dcucumber.filter.name=".*plural.*"   scenarios with that word in their name
+                                                   (the regex must match the whole name: without
+                                                   the .* nothing runs, and the run still passes)
     ./gradlew test --tests '*HomePageTest'         one JUnit class
     ./gradlew test -DtestUser="Kim Lee"            act as another user
     ./docker-test.sh                               everything, in Playwright's image
