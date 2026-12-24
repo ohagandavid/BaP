@@ -102,6 +102,12 @@ the unit tests with the code), then `test-runner` and `reviewer`.
   and `status` for the reviewer, `log`, `diff` and `status` for the planner, `status`, `log`,
   `add` and `commit` for the story-writer. One command per call, no pipe, redirect, `&&` or
   `;`. (The commands listed in an agent's `tools:` limit nothing in Claude Code; the hook does.)
+- **Library docs with Context7.** `planner`, `unit-tester`, `implementer` and `designer`, the
+  agents that write against a library, have Context7's tools on their `tools:` line, and look
+  an API up before they guess at it (CLAUDE.md, section 2); a headless swarm worker may too.
+  An agent with a `tools:` line gets nothing that is not on it, so an MCP server it needs is
+  named there: `mcp__context7__*` is the project's own server, `mcp__Context7__*` the owner's
+  connector, in a cloud session. The other agents write against no library and go without.
 - **Subagent worktrees start from here.** The settings (`worktree.baseRef: "head"`) start a
   `unit-tester`'s, `implementer`'s or `designer`'s worktree from the session's last commit, so it has the story
   and the plan whether or not they were pushed. Commit the plan before you start one.

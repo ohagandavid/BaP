@@ -151,6 +151,10 @@ Every request starts as a Gherkin story in `tests/stories/`, approved before any
 
 The repo is public, and so are the GitHub issues a plan is published as. So nothing in it names a place on the machine it was made on: a file is named from the repo's top folder, a folder beside the repo as `../<folder>/`, and a home folder as `~`. The story `relative-paths.feature` reads every text file git keeps and fails the run if one holds an absolute path into a mounted drive or a home folder.
 
+### Looking a library up
+
+An agent that is not sure of Playwright for Java, Cucumber-JVM or another library looks it up in Context7, a documentation server that `.mcp.json` starts at one exact version, rather than guess at it. The four agents that write against a library have its tools, and the settings let a lookup run without a question. A lookup sends Context7's service the library's name and the question, word for word, so `CLAUDE.md` has the agent keep the question general: none of BaP's code, no key or password, nobody's name. That is a rule for the agent, and nothing enforces it. The story `context7.feature` reads the files that say all this and fails the run when one of them no longer does.
+
 ### Unit tests and coverage
 
 Every class has a test class of its name, written with it, and every method a JUnit 5 test; a rule with a number in it has a test whose name holds the number. Outside the web layer the unit tests use no browser and no server. JaCoCo measures which lines and branches of the Java code the JUnit tests and the stories ran, and a full run fails below 100% of either, naming what never ran. The last full run measured {{coverage}}.

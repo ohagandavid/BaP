@@ -85,7 +85,9 @@ run_worker() {
   rules=$(awk 'f > 1; /^---$/ { f++ }' "$HERE/.claude/agents/implementer.md" 2>/dev/null)
   # git restore, git rm and rm undo a stray change, and git merge brings in the task branch
   # after a conflict: the commit guard and review-swarm.sh ask a worker for exactly these.
-  local tools="Read,Glob,Grep,Edit,Write,Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git restore:*),Bash(git rm:*),Bash(rm:*),Bash(git merge:*)"
+  # mcp__context7__*: a worker looks an API up without a question, as the settings allow in a
+  # session; here it is named, because a fresh worktree is not trusted, so they don't count.
+  local tools="Read,Glob,Grep,Edit,Write,mcp__context7__*,Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git restore:*),Bash(git rm:*),Bash(rm:*),Bash(git merge:*)"
   [ -n "$WORKER_BASH" ] && tools+=",$WORKER_BASH"
   "$CLAUDE" -p "$prompt" --model "$model" --max-turns "$MAX_TURNS" --output-format json \
     --append-system-prompt "$rules" \
