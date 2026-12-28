@@ -19,8 +19,9 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * The steps of tests/stories/real-boss.feature. Claude is the stand-in FakeClaude: it gives
- * set answers and keeps what it was sent, so the steps can check what the boss was told.
+ * The steps of tests/stories/real-boss.feature, and of opus-5-6.feature where it is about the
+ * boss. Claude is the stand-in FakeClaude: it gives set answers and keeps what it was sent,
+ * so the steps can check what the boss was told.
  */
 public class BossSteps {
     private final World world;
@@ -68,6 +69,27 @@ public class BossSteps {
     @Then("the boss answers in the chat")
     public void answers() {
         assertThat(office().bossMessages().last()).containsText("Great question!");
+    }
+
+    /** "5.6" as the model id Anthropic gives that Opus. */
+    private static String opus(String version) {
+        return "claude-opus-" + version.replace('.', '-');
+    }
+
+    @Then("Claude was asked as Claude Opus {word}, at {word} effort, for at most {word} tokens")
+    public void askedAs(String version, String effort, String tokens) {
+        assertThat(office().bossMessages().last()).containsText("Great question!");
+        String sent = lastSent();
+        assertTrue(sent.contains("\"model\":\"" + opus(version) + "\""), sent);
+        assertTrue(sent.contains("\"effort\":\"" + effort + "\""), sent);
+        assertTrue(sent.matches("(?s).*\"max_tokens\":" + tokens.replace(",", "") + "\\b.*"), sent);
+    }
+
+    @Then("Claude was asked whether the key may use Claude Opus {word}")
+    public void keyCheckedAgainst(String version) {
+        List<String> checks = FakeClaude.get().modelChecks();
+        assertFalse(checks.isEmpty(), "Claude was asked about the key");
+        assertEquals(List.of(world.givenKey + " " + opus(version)), checks.stream().distinct().toList());
     }
 
     @Then("the chat shows their question as theirs")

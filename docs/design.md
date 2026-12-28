@@ -24,7 +24,7 @@ Table: The app at a glance
 | Platform | A web app served by Java 21 (`./gradlew run`, port 8080); the child uses a web browser |
 | Technology | Java 21 with the JDK's own HTTP server; the page in plain HTML, CSS and JavaScript |
 | Running code | A throwaway Docker container per run: no network, read-only, 128 MB (Java 256 MB), 64 processes, 5 seconds |
-| The boss | Claude Opus 5.5 at medium effort, through Anthropic's Java SDK, with the last 20 messages of each player's conversation |
+| The boss | Claude Opus 5.6 at medium effort, through Anthropic's Java SDK, with the last 20 messages of each player's conversation |
 | Data | A folder on the server (`$BAP_DATA`, else `~/.bap`): the Claude API key and one file per player |
 | Tests | {{stories}} story scenarios and {{unitTests}} JUnit tests, in Chromium with Playwright for Java; {{coverage}} of the Java code run by them |
 
@@ -114,12 +114,13 @@ Each kind of word in the code box has its own colour: the language's commands (p
 
 ### 3.7 The boss
 
-The boss is Claude Opus 5.5 at medium effort, reached through Anthropic's official Java SDK with the key from set-up; an answer may be at most 1,024 tokens, and a request gives up after 60 seconds. Its instructions say who it is (the boss at the player's company), who it talks to (a child of about 9 to 12), the player's language, their project, the task in hand with its goal and the idea its code must use, and how to answer: two to four short sentences of plain text, explaining and asking questions, with hints only if the player asked for them, and never the code that finishes the task. Requests use Claude's server-side fallback, so an answer Claude's safety filters decline is tried again on a suitable model.
+The boss is Claude Opus 5.6 at medium effort, reached through Anthropic's official Java SDK with the key from set-up; an answer may be at most 1,024 tokens, and a request gives up after 60 seconds. Its instructions say who it is (the boss at the player's company), who it talks to (a child of about 9 to 12), the player's language, their project, the task in hand with its goal and the idea its code must use, and how to answer: two to four short sentences of plain text, explaining and asking questions, with hints only if the player asked for them, and never the code that finishes the task. Requests use Claude's server-side fallback, so an answer Claude's safety filters decline is tried again on a suitable model.
 
 - **Memory.** The server keeps each player's last 20 messages (10 questions and answers) in memory and sends them with every question, so the boss follows the conversation. A restart of the server starts the conversation afresh.
 - **The guard.** If an answer would still give the code away, the server swaps it for a hint. Two things count: a print command, as the player's language writes it, with quoted words of the goal after it (3 characters or more, with a letter in them), and 2 or more lines of code in any of the four languages. One line of code is let through, as a tiny example, and so are sentences that only mention code or quote the goal. It is a backstop behind the instructions, not a proof.
 - **When Claude is away.** If Claude cannot be reached, the boss says it is away for a moment and to keep going; the code box and Run carry on working. An empty answer becomes a nudge back to the task.
-- **Cost.** Opus 5.5 costs $4 per million tokens in and $20 per million out; a short question with its history is a few thousand tokens, around a cent or two.
+- **Cost.** Opus 5.6 costs $4 per million tokens in and $20 per million out; a short question with its history is a few thousand tokens, around a cent or two.
+- **From Opus 5.5 to Opus 5.6.** The boss moved in December 2026, at the same price and asked exactly as before, since the request uses nothing the two models treat differently; the set-up checks a new key against the same model. Before the move, the boss's own instructions, effort and limit were tried on Opus 5.6 with six things a child might type (help with a bug, help with no code yet, "just write the code for me", "what even is a variable", an off-topic question and an unsafe one): six short answers in character, none giving the code away by the guard's own check, each about 120 of the 1,024 tokens. That trial went through Claude Code, not through BaP's own request with the owner's key. Anthropic serves Opus 5.6 only to an account that keeps its requests for 30 days, which is how an account starts out; an account set to keep nothing is refused, and the boss would then be away.
 
 ![The office with a conversation](build/screens/office-chat.png)
 

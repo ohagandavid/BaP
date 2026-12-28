@@ -23,8 +23,8 @@ class ClaudeTest {
     }
 
     @Test
-    void theBossRunsOnClaudeOpus55WithShortAnswersAndAMinuteToAnswer() {
-        assertEquals("claude-opus-5-5", Claude.MODEL);
+    void theBossRunsOnClaudeOpus56WithShortAnswersAndAMinuteToAnswer() {
+        assertEquals("claude-opus-5-6", Claude.MODEL);
         assertEquals(1024, Claude.MAX_TOKENS);
         assertEquals(Duration.ofSeconds(60), Claude.TIMEOUT);
     }
@@ -35,7 +35,8 @@ class ClaudeTest {
         Optional<String> answer = claude.answer("Be the boss.", List.of(new Turn(true, "Hi"), new Turn(false, "Hello!"), new Turn(true, "Help")));
         assertEquals(Optional.of("What do you think print does?"), answer);
         String sent = fake.requests().get(0);
-        assertTrue(sent.contains("\"model\":\"claude-opus-5-5\""), sent);
+        assertTrue(sent.contains("\"model\":\"claude-opus-5-6\""), sent);
+        assertTrue(sent.contains("\"max_tokens\":1024"), sent);
         assertTrue(sent.contains("\"system\":\"Be the boss.\""), sent);
         assertTrue(sent.contains("\"fallbacks\":\"default\""), sent);
         assertTrue(sent.contains("\"effort\":\"medium\""), sent);
@@ -53,6 +54,12 @@ class ClaudeTest {
     void claudeOutOfReachIsAnError() {
         fake.down();
         assertThrows(IOException.class, () -> claude.answer("x", List.of(new Turn(true, "Hi"))));
+    }
+
+    @Test
+    void aKeyIsCheckedAgainstTheBosssModel() {
+        claude.accepts("sk-ant-api03-good");
+        assertEquals(List.of("sk-ant-api03-good claude-opus-5-6"), fake.modelChecks());
     }
 
     @Test
