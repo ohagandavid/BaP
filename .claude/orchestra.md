@@ -66,10 +66,11 @@ writes the tests and the code; Haiku does the high-volume, low-judgement work.
      and merges it with the rest. A rejection of a branch the session made comes back to you,
      not to a worker.
    - **A usage limit in the swarm**: a worker, a review or a rework that a used-up usage limit
-     stops runs again on the next model down `FALLBACK_MODELS` (fable, opus, sonnet, haiku),
-     and the scripts say which model did the work. When the limit stops every model on the
-     way, that is no failure and no rejection: the branch and its worktree wait, and running
-     the same script again once the limit resets picks it up.
+     stops runs again on the next model down `FALLBACK_MODELS` (fable, opus, sonnet, haiku).
+     The script says so as it happens, and a worker's summary line and its comment on the
+     issue name the model that did the work. When the limit stops every model on the way,
+     that is no failure and no rejection: the branch and its worktree wait, and running the
+     same script again once the limit resets picks it up.
 6. **Full run**: `test-runner` with the full run, which includes the coverage (it fails below
    100%); a failure goes back to the task's `implementer`.
 7. **Changed screens**: when the run reports changed or new screens, hand their names and a

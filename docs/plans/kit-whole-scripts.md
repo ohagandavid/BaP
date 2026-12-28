@@ -33,8 +33,9 @@ checkout beside the repo, `../claude-starter/`.
    `FALLBACK_MODELS` gives). When the limit stops every model on the way, that is no failure
    and no rejection: the branch waits, and the same script picks it up once the limit resets.
 4. **A headless worker and its reviewer may load a skill.** The kit added this for Docker's
-   skills, which BaP does not have. BaP's own skills are for the main session; a worker is
-   still held to its task's files by the hooks, and to the few commands the scripts give it.
+   skills, which BaP does not have. BaP's own skills are for the main session. A skill is
+   only instructions and adds no tool: a worker is still held to its task's files by the
+   hooks, and the scripts still deny it a push, a reset, and any change of branch or worktree.
 
 The two path fixes are in the whole scripts as they were in the lines merged by hand.
 
@@ -46,7 +47,8 @@ A full sync brings these when the owner asks for one:
   the settings;
 - the story-first-request skill, which replaces story-first;
 - Docker's own skills, and the rules for Docker files in the agents and the settings;
-- the changes to the status hook.
+- the changes to the status hook, the list of what the kit dropped in the sync skill, and a
+  comment in `docker-test.sh`.
 
 `.claude/kit.json` keeps c510794: BaP as a whole is still at that kit.
 
