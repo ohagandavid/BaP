@@ -49,6 +49,10 @@ Every request starts as a story here, approved by the owner before any code is w
   rules, the settings, the swarm worker's tools, `.mcp.json` and section 2 of `CLAUDE.md`
   (`LibraryDocsSteps`). They too read the repo's own files, not the page: JSON as JSON, the
   rest as text with line breaks and runs of spaces folded into one space.
+- designer-browser.feature reuses `Given the agents in {string}` and `Given the settings in
+  {string}`, and adds the `Then` steps that check which agent has the browser's tools, what the
+  settings let it do without a question, and how `.mcp.json` starts the server
+  (`DesignerBrowserSteps`).
 - **The stand-in Claude.** No test calls the real Claude. `FakeClaude` (`src/test/java/bap/boss/`) is a local HTTP server the test app is pointed at: `reply(text)` sets its answer, `down()` makes it fail, `requests()` gives the Messages request bodies it was sent, `modelChecks()` the questions it was asked about a key and a model (each as "key model"), and keys starting `FakeClaude.REJECTED` are refused. `Hooks` and the unit tests `reset()` it. The SDK sends the key as `Authorization: Bearer`. The runs are real Docker sandboxes, so the
   machine running the tests needs Docker (`docker-test.sh` hands the container the host's). Every scenario starts on an app
   that has its key (`Hooks`); the test app keeps its data in a throwaway folder.
