@@ -149,7 +149,7 @@ Every request starts as a Gherkin story in `tests/stories/`, approved before any
 
 ### Nothing says where the repo sits
 
-The repo is public, and so are the GitHub issues a plan is published as. So nothing in it names a place on the machine it was made on: a file is named from the repo's top folder, a folder beside the repo as `../<folder>/`, and a home folder as `~`. The story `relative-paths.feature` reads every text file git keeps and fails the run if one holds an absolute path into a mounted drive or a home folder.
+The repo is public, and so are the GitHub issues a plan is published as. So nothing in it names a place on the machine it was made on: a file is named from the repo's top folder, a folder beside the repo as `../<folder>/`, and a home folder as `~`. The story `relative-paths.feature` reads every text file git keeps and fails the run if one holds an absolute path into a mounted drive or a home folder. The swarm scripts hold a plan to the same rule when they run: `swarm.sh`, `review-swarm.sh` and `plan-issues.sh` stop on a plan that names a file by an absolute path, or whose words or spec name the folder the repo sits in or the home folder, before a worker starts or anything is posted. Whatever they post on GitHub (an issue, a comment, the reviewer's words in a merge commit) is rewritten first, so that the repo's own folder is dropped from a path, the folder it sits in reads `../` and the home folder `~/`; both come from the starter kit, whose own tests cover them, since BaP's test image has neither git nor jq to run these scripts.
 
 ### Unit tests and coverage
 
