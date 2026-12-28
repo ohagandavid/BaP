@@ -70,7 +70,8 @@ writes the tests and the code; Haiku does the high-volume, low-judgement work.
      The script says so as it happens, and a worker's summary line and its comment on the
      issue name the model that did the work. When the limit stops every model on the way,
      that is no failure and no rejection: the branch and its worktree wait, and running the
-     same script again once the limit resets picks it up.
+     same script again once the limit resets picks it up. A worker that had committed before
+     the limit stopped it is not started again: `swarm.sh` says to review its branch.
 6. **Full run**: `test-runner` with the full run, which includes the coverage (it fails below
    100%); a failure goes back to the task's `implementer`.
 7. **Changed screens**: when the run reports changed or new screens, hand their names and a

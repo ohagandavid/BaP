@@ -61,3 +61,14 @@ A full sync brings these when the owner asks for one:
   fail there must all belong to what is left in the kit.
 - BaP's full run, `./docker-test.sh`, with its coverage. BaP's own tests cannot run these
   scripts, because its test image has neither git nor jq.
+
+## Afterwards: the kit's fix to swarm.sh's advice
+
+The review of this change found a misleading hint in the kit's own `swarm.sh`: after a usage
+limit stops a worker on every model, it says to run `swarm.sh` again, which is wrong for a
+worker that had already committed (the next run only says to review its branch). The owner
+asked for the fix. It is made in the kit (the story `limit-hint.feature` there, commits
+e3847e0 and 18c8626), and BaP takes the kit's `swarm.sh` again, whole, so that its four
+scripts stay the kit's own. The conductor's guide gains one sentence. Checked as above: byte
+for byte against the kit's file, the kit's tests on a scratch copy with BaP's files, and
+BaP's full run.
