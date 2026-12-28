@@ -93,8 +93,11 @@ public class DesignerBrowserSteps {
     }
 
     private static void allowsToServe(String settings, List<String> allow, String command, String rule) throws IOException {
-        assertTrue(folded(read(DESIGNER)).contains("`" + command + "`"),
-                DESIGNER + " does not give the command `" + command + "`, which serves the page on a scratch data folder, never the owner's ~/.bap");
+        // The main session has the browser too, and it reads CLAUDE.md, not the designer's file.
+        for (String file : List.of(DESIGNER, "CLAUDE.md")) {
+            assertTrue(folded(read(file)).contains("`" + command + "`"),
+                    file + " does not give the command `" + command + "`, which serves the page on a scratch data folder, never the owner's ~/.bap");
+        }
         assertTrue(allow.contains(rule), settings + " does not allow " + rule + " in permissions.allow, so `" + command + "` would ask or be refused");
     }
 

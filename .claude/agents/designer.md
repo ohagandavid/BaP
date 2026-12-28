@@ -32,7 +32,8 @@ Seeing the page:
   keeps it when `BAP_DATA` is not set): your clicks would change real players' saves, and each
   message to the boss would cost the owner money. New data asks for the Claude API key first:
   `install -D /dev/null build/look/claude-api-key` makes an empty one, which takes you on to
-  the sign-up page and the office, with the boss away from the desk.
+  the sign-up page and the office. Claude refuses an empty key, so there the boss is always
+  away from the desk, and nothing is charged.
   Open only BaP's own page with it: nothing enforces that but you. The session has one
   browser for everyone, so check that the address in its answer is yours. Let it name the
   files it saves: they go to `.playwright-mcp/`, which git ignores. If it says its browser is
