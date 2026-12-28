@@ -27,7 +27,6 @@ public class LibraryDocsSteps {
     static final ObjectMapper JSON = new ObjectMapper();
     private static final String PROJECT_TOOLS = "mcp__context7__*";
     private static final String CONNECTOR_TOOLS = "mcp__Context7__*";
-    private static final Pattern EXACT_SERVER = Pattern.compile("@upstash/context7-mcp@\\d+\\.\\d+\\.\\d+");
     private static final Pattern LOOK_UP = Pattern.compile("(?i)\\blook(?:ed)? (?:it |an api |something )?up\\b");
     private static final Pattern NOT_USED_YET = Pattern.compile("(?i)\\b(?:does|do) not use yet\\b");
 
@@ -176,15 +175,6 @@ public class LibraryDocsSteps {
                 "the comment above the worker's tools in .claude/swarm-lib.sh does not say that a fresh worktree is not trusted");
     }
 
-    @Then("{string} still starts Context7 at one exact version")
-    public void oneExactVersion(String file) throws IOException {
-        JsonNode server = JSON.readTree(read(file)).path("mcpServers").path("context7");
-        assertEquals("npx", server.path("command").asText(), file + " does not start context7 with npx");
-        List<String> args = strings(server.path("args"));
-        assertTrue(args.size() == 1 && EXACT_SERVER.matcher(args.get(0)).matches(),
-                file + " does not start context7 at one exact version (@upstash/context7-mcp@1.2.3, no ^, ~, latest or range): " + args);
-    }
-
     @Given("the repo's {string}")
     public void theRepos(String file) throws IOException {
         String text = folded(read(file));
@@ -194,7 +184,8 @@ public class LibraryDocsSteps {
         claudeMd = text.substring(from, to);
     }
 
-    private void says(String sentence) {
+    /** Package-private: Context7SignInSteps reads the same section 2. */
+    void says(String sentence) {
         assertTrue(claudeMd.contains(folded(sentence)), "CLAUDE.md, section 2, does not say: " + sentence);
     }
 
