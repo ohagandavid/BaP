@@ -25,10 +25,14 @@
       "Bash(git fetch:*)",
       "Bash(soffice --headless:*)",
       "Bash(npx @playwright/mcp@0.0.87 install-browser chrome-for-testing)",
-      "mcp__context7__*"
+      "Bash(BAP_DATA=build/look ./gradlew run:*)",
+      "Bash(install -D /dev/null build/look/claude-api-key)",
+      "mcp__context7__*",
+      "mcp__playwright__*"
     ],
     "ask": [
       "Bash(./plan-issues.sh:*)",
+      "mcp__playwright__browser_run_code_unsafe",
       "Bash(git reset --hard:*)",
       "Bash(git branch -D:*)",
       "Bash(git checkout --:*)",
