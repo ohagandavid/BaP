@@ -77,17 +77,20 @@ public class Context7SignInSteps {
     public void leavesItToTheOwner() {
         repo.says("Signing in to Context7 is the owner's.");
         repo.says("Never sign in yourself, and never ask for a key or a password.");
+        repo.says("Where nobody has signed in, Claude Code may offer you two tools that start it, `mcp__context7__authenticate` and `mcp__context7__complete_authentication`: leave them alone.");
     }
 
     @Then("it has the session say in one line that Context7 needs the owner to sign in")
     public void saysInOneLine() {
         repo.says("Where nobody has signed in, or the sign-in has run out, say in one line that Context7 needs the owner to sign in, and work on.");
+        repo.says("Say nothing when your `tools:` line leaves Context7 out, or when the owner has switched it off: you are meant to be without it.");
     }
 
     @Then("it says a cloud session still has Context7 only through the owner's connector, because nobody can sign in there")
     public void cloudCannotSignIn() {
         repo.says("A cloud session that does not start the project's servers has Context7 only through the Context7 connector, which the owner connects once on claude.ai.");
         repo.says("Nobody can sign in from a cloud session.");
+        repo.says("When you also have the tools of the owner's Context7 connector, use this server's, `mcp__context7__*`: only those run without a question.");
     }
 
     @Then("it says that lookups are made, and counted, under the account that signed in")
