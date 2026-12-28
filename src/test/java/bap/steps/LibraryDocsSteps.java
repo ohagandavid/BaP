@@ -24,7 +24,7 @@ import java.util.stream.Stream;
  */
 public class LibraryDocsSteps {
     private static final Path TOP = Path.of("").toAbsolutePath();
-    private static final ObjectMapper JSON = new ObjectMapper();
+    static final ObjectMapper JSON = new ObjectMapper();
     private static final String PROJECT_TOOLS = "mcp__context7__*";
     private static final String CONNECTOR_TOOLS = "mcp__Context7__*";
     private static final Pattern EXACT_SERVER = Pattern.compile("@upstash/context7-mcp@\\d+\\.\\d+\\.\\d+");
@@ -37,12 +37,12 @@ public class LibraryDocsSteps {
     private String settingsFile;
     private String claudeMd;
 
-    private static String read(String file) throws IOException {
+    static String read(String file) throws IOException {
         return Files.readString(TOP.resolve(file));
     }
 
     /** Line breaks and runs of spaces become one space, so a reflowed paragraph still matches. */
-    private static String folded(String text) {
+    static String folded(String text) {
         return text.replaceAll("\\s+", " ");
     }
 
@@ -54,14 +54,14 @@ public class LibraryDocsSteps {
     }
 
     /** The agent's tools, split at the commas of its "tools:" line; null when it has no such line. */
-    private static List<String> toolsOf(String text) {
+    static List<String> toolsOf(String text) {
         return frontMatter(text).stream().filter(l -> l.startsWith("tools:")).findFirst()
                 .map(l -> Arrays.stream(l.substring("tools:".length()).split(",")).map(String::strip).toList())
                 .orElse(null);
     }
 
     /** The rules below the front matter as paragraphs and list items, each with its lines folded into one. */
-    private static List<String> rulesOf(String text) {
+    static List<String> rulesOf(String text) {
         List<String> lines = text.lines().toList();
         int start = lines.subList(1, lines.size()).indexOf("---") + 2;
         List<String> blocks = new ArrayList<>();
@@ -77,14 +77,19 @@ public class LibraryDocsSteps {
         return blocks;
     }
 
-    private List<Path> agentFiles() throws IOException {
+    List<Path> agentFiles() throws IOException {
         try (Stream<Path> files = Files.list(agentsDir)) {
             return files.filter(f -> f.toString().endsWith(".md")).sorted().toList();
         }
     }
 
-    private Path agent(String name) {
+    Path agent(String name) {
         return agentsDir.resolve(name + ".md");
+    }
+
+    /** The settings file the Given step named, for the steps of another class in the same scenario. */
+    String settingsFile() {
+        return settingsFile;
     }
 
     @Given("the agents in {string}")
@@ -137,7 +142,7 @@ public class LibraryDocsSteps {
         assertTrue(Files.exists(TOP.resolve(file)), file + " is missing");
     }
 
-    private static List<String> strings(JsonNode array) {
+    static List<String> strings(JsonNode array) {
         List<String> out = new ArrayList<>();
         array.forEach(n -> out.add(n.asText()));
         return out;
