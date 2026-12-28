@@ -36,7 +36,7 @@ class ClaudeTest {
         assertEquals(Optional.of("What do you think print does?"), answer);
         String sent = fake.requests().get(0);
         assertTrue(sent.contains("\"model\":\"claude-opus-5-6\""), sent);
-        assertTrue(sent.contains("\"max_tokens\":1024"), sent);
+        assertTrue(sent.contains("\"max_tokens\":" + Claude.MAX_TOKENS), sent);
         assertTrue(sent.contains("\"system\":\"Be the boss.\""), sent);
         assertTrue(sent.contains("\"fallbacks\":\"default\""), sent);
         assertTrue(sent.contains("\"effort\":\"medium\""), sent);

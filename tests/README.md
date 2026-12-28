@@ -38,7 +38,13 @@ Every request starts as a story here, approved by the owner before any code is w
   (`RepoSteps`). They read the repo's own files, not the page: everything `.gitignore` does not
   name, from the top folder, where the tests run. `build.gradle.kts` makes those files inputs of
   the test run, so a change to any of them reruns the tests.
-- **The stand-in Claude.** No test calls the real Claude. `FakeClaude` (`src/test/java/bap/boss/`) is a local HTTP server the test app is pointed at: `reply(text)` sets its answer, `down()` makes it fail, `requests()` gives the Messages request bodies it was sent, and keys starting `FakeClaude.REJECTED` are refused. `Hooks` and the unit tests `reset()` it. The SDK sends the key as `Authorization: Bearer`. The runs are real Docker sandboxes, so the
+- opus-5-6.feature adds `Then Claude was asked as Claude Opus {word}, at {word} effort, for at most {word} tokens`
+  and `Then Claude was asked whether the key may use Claude Opus {word}` (`BossSteps`), and
+  `Then the planner's file and the orchestra's table both name {word}` and
+  `Then every other agent has the model and the effort it had before` (`AgentsSteps`, which reads
+  `.claude/agents/` and the table in `.claude/orchestra.md`, and holds the other jobs' models in its
+  own list: a job moved on purpose is moved there too).
+- **The stand-in Claude.** No test calls the real Claude. `FakeClaude` (`src/test/java/bap/boss/`) is a local HTTP server the test app is pointed at: `reply(text)` sets its answer, `down()` makes it fail, `requests()` gives the Messages request bodies it was sent, `modelChecks()` the questions it was asked about a key and a model (each as "key model"), and keys starting `FakeClaude.REJECTED` are refused. `Hooks` and the unit tests `reset()` it. The SDK sends the key as `Authorization: Bearer`. The runs are real Docker sandboxes, so the
   machine running the tests needs Docker (`docker-test.sh` hands the container the host's). Every scenario starts on an app
   that has its key (`Hooks`); the test app keeps its data in a throwaway folder.
 - **Screens.** A scenario tagged `@screen-<name>` that ends `Then the screen reads cleanly`

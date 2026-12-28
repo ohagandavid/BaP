@@ -18,7 +18,12 @@ import java.util.stream.Stream;
  */
 public class AgentsSteps {
     private static final Path TOP = Path.of("").toAbsolutePath();
-    /** Every job but the planner's, with the model and the effort it had before the planner moved. */
+    /**
+     * Every job but the planner's, with the model and the effort it had before the planner moved.
+     * The orchestra says a job moves by changing its file and the table; this list is a third
+     * place, for as long as the story holds the other jobs still: a job moved on purpose is
+     * moved here too, with the story's step.
+     */
     private static final Map<String, String> OTHERS = Map.of(
             "story-writer", "claude-fable-5-2|",
             "reviewer", "claude-fable-5-2|low",
@@ -78,11 +83,12 @@ public class AgentsSteps {
     public void othersAsBefore() throws IOException {
         Map<String, String> files = files();
         files.remove("planner");
-        assertEquals(new TreeMap<>(OTHERS), files, "the agents' files, the planner's aside");
+        String moved = " (a job moved on purpose is moved in AgentsSteps.OTHERS too, with this step of tests/stories/opus-5-6.feature)";
+        assertEquals(new TreeMap<>(OTHERS), files, "the agents' files, the planner's aside" + moved);
         Map<String, String> rows = table();
         rows.remove("planner");
         Map<String, String> expected = new TreeMap<>(OTHERS);
         expected.putAll(ROW_ONLY);
-        assertEquals(expected, rows, "the orchestra's table, the planner's row aside");
+        assertEquals(expected, rows, "the orchestra's table, the planner's row aside" + moved);
     }
 }
