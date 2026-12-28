@@ -6,8 +6,8 @@ Feature: The agents that write against a library can look it up
 
   Now the four agents that write against a library can use it, a lookup asks the owner
   nothing, and CLAUDE.md says truly what a lookup sends, how to switch it off, and what a
-  session without it does. The server and its version (@upstash/context7-mcp 4.9.15) stay
-  as they are, and the app does not change: this story's steps read the repo's own files.
+  session without it does. The server is Context7's own, which the owner signs in to (the
+  context7-sign-in story), and the app does not change: this story's steps read the repo's own files.
 
   Scenario: The agents that write against a library can use Context7
     Given the agents in ".claude/agents/"
@@ -19,7 +19,7 @@ Feature: The agents that write against a library can look it up
     Given the settings in ".claude/settings.json"
     Then they allow Context7's tools, so a session runs a lookup without a question, a headless one too
     And a headless swarm worker is handed Context7's tools by name, because the settings' allow rules do not count in its fresh worktree
-    And ".mcp.json" still starts Context7 at one exact version
+    And ".mcp.json" names Context7's own server, "https://mcp.context7.com/mcp/oauth", with no key in it, and starts no copy on the machine
 
   Scenario: CLAUDE.md says what a lookup sends
     Given the repo's "CLAUDE.md"
