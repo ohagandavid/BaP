@@ -29,6 +29,9 @@ swarm_settings() {
   : "${WORKER_MODEL:=$(agent_model implementer sonnet)}" "${REVIEW_MODEL:=$(agent_model reviewer opus)}"
   : "${BEST_OF_MODELS:=$(agent_model implementer sonnet) $(agent_model planner opus)}"
   : "${MAX_PARALLEL:=3}" "${MAX_TURNS:=15}" "${MAX_REVIEWS:=2}" "${CLAUDE:=claude}" "${GH:=gh}"
+  # One model down at a time when a usage limit stops a run (run_down, below), as the
+  # orchestra has the main session do for a subagent.
+  : "${FALLBACK_MODELS:=fable opus sonnet haiku}"
   OUT=$HERE/tests/out/swarm
 }
 swarm_settings
@@ -159,6 +162,29 @@ owns_path() {
   return 1
 }
 
+# Files Claude Code refuses to let a headless worker write, as sensitive (checked on Claude
+# Code 2.1.352). A task that owns any of them is done in the main session (swarm.sh
+# --session), never by a headless worker, which could only fail at them. A path ending in /
+# stands for everything under it.
+SESSION_ONLY=(.claude/ .mcp.json)
+# session_only <task-id>: the task's owned paths that only the session can write, one a line.
+session_only() {
+  local o s
+  while IFS= read -r o; do
+    [ -n "$o" ] || continue
+    for s in "${SESSION_ONLY[@]}"; do
+      if [ "$o" = "$s" ] || [ "$o" = "${s%/}" ] || { [ "${s%/}" != "$s" ] && [ "${o#"$s"}" != "$o" ]; }; then
+        echo "$o"; break
+      fi
+    done
+  done < <(plan_task "$1" '.owns // [] | .[]')
+}
+# The same as one line: "a, b".
+session_only_list() { session_only "$1" | paste -sd, - | sed 's/,/, /g'; }
+
+# A worker's last report goes on its issue as it is, so its brief caps it.
+REPORT_CHARS=600
+
 # The worker's whole brief: the task, its files, the spec with the contract, and the rules
 # (the implementer agent's own instructions, so the two never drift apart).
 task_prompt() {
@@ -171,6 +197,25 @@ task_prompt() {
   [ -n "$SPEC" ] && printf 'Spec: %s\n' "$SPEC"
   printf '\nTest while working with: %s (narrow it to your story where it allows), and %s before you finish.\n' "$QUICK_TEST_CMD" "$QUICK_TEST_CMD"
   printf 'Commit your work before you finish (git add <your files> && git commit -m "...").\n'
+  printf 'Keep your last report (DONE or STOPPED, the commit, and the tests you ran with their result) to %s characters at most: it is shown as it is, on the task'"'"'s issue when the plan is published. Anything longer goes in the commit message.\n' "$REPORT_CHARS"
+}
+
+# worker_report <result.json> <name>: the worker's last report, for its issue. Whole when it
+# fits in REPORT_CHARS characters; otherwise the whole lines that fit (or, when the first line
+# alone is too long, that line cut after a word), then a line saying where all of it is. jq
+# counts characters, not bytes, so a cut never splits one.
+worker_report() {
+  jq -r --argjson max "$REPORT_CHARS" \
+    --arg rest "(cut at $REPORT_CHARS characters: all of it is in tests/out/swarm/$2.json)" '
+    (.result // "") as $r
+    | if ($r | length) <= $max then $r
+      else (reduce ($r | split("\n"))[] as $l ({kept: [], full: false};
+              if .full then .
+              elif ((.kept + [$l]) | join("\n") | length) <= $max then .kept += [$l]
+              else .full = true end)
+            | .kept | join("\n")) as $k
+        | (if $k == "" then ($r[0:$max] | sub(" +[^ ]*$"; "")) else $k end) + "\n" + $rest
+      end' "$1" 2>/dev/null
 }
 
 # Runs one headless worker in the current directory and prints Claude Code's JSON result.
@@ -180,7 +225,8 @@ run_worker() {
   rules=$(awk 'f > 1; /^---$/ { f++ }' "$HERE/.claude/agents/implementer.md" 2>/dev/null)
   # git restore, git rm and rm undo a stray change, and git merge brings in the task branch
   # after a conflict: the commit guard and review-swarm.sh ask a worker for exactly these.
-  local tools="Read,Glob,Grep,Edit,Write,Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git restore:*),Bash(git rm:*),Bash(rm:*),Bash(git merge:*)"
+  # Skill: a worker loads Docker's skills before it changes a Docker file, as an implementer does.
+  local tools="Read,Glob,Grep,Edit,Write,Skill,Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git restore:*),Bash(git rm:*),Bash(rm:*),Bash(git merge:*)"
   [ -n "$WORKER_BASH" ] && tools+=",$WORKER_BASH"
   "$CLAUDE" -p "$prompt" --model "$model" --max-turns "$MAX_TURNS" --output-format json \
     --append-system-prompt "$rules" \
@@ -188,12 +234,73 @@ run_worker() {
     --disallowedTools "Bash(git push:*),Bash(git reset:*),Bash(git branch -D:*),Bash(git worktree:*),Bash(git checkout:*),Bash(git switch:*)"
 }
 
+# A used-up usage limit stops a run at once: Claude Code's result is an error with
+# api_error_status 429 and "You've hit your Fable limit · resets 3am (...)". Its own fallback
+# (fallbackModel in .claude/settings.json) covers a model that is busy or unavailable, not a
+# used-up limit (checked on Claude Code 2.1.352), so the scripts step down FALLBACK_MODELS.
+
+# model_family <model>: fable, opus, sonnet or haiku, from an alias or a full id.
+model_family() { local m=${1#claude-}; printf '%s' "${m%%-*}"; }
+
+# next_model <model>: the model after its family in FALLBACK_MODELS; nothing at the end of the
+# list, or for a model the list doesn't name.
+next_model() {
+  local fam list i
+  fam=$(model_family "$1"); read -r -a list <<< "$FALLBACK_MODELS"
+  for ((i = 0; i < ${#list[@]}; i++)); do
+    if [ "$(model_family "${list[$i]}")" = "$fam" ]; then printf '%s' "${list[$((i + 1))]:-}"; return; fi
+  done
+}
+
+# limit_hit <result.json>: true when a usage limit stopped the run; prints Claude Code's message.
+limit_hit() {
+  jq -er 'select(.is_error == true and (.api_error_status == 429 or ((.result // "") | test("hit your .*limit"; "i")))) | .result // "a usage limit"' "$1" 2>/dev/null
+}
+
+# run_down <out> <what> <model> <command> [args...]: runs "<command> <model> [args...]" with its
+# JSON result in <out>.json and its errors in <out>.err. While a usage limit stops it, it says
+# so (on stderr) and runs it again on the next model down FALLBACK_MODELS. The model that ran
+# last goes in <out>.model, and each limit met in <out>.limits (the model, a tab, Claude
+# Code's message). Returns 1 when the limit stopped the last model on the list too.
+run_down() {
+  local out=$1 what=$2 model=$3 cmd=$4 msg next; shift 4
+  rm -f "$out.limits"
+  while :; do
+    "$cmd" "$model" "$@" > "$out.json" 2>> "$out.err" || true
+    printf '%s\n' "$model" > "$out.model"
+    msg=$(limit_hit "$out.json") || return 0
+    printf '%s\t%s\n' "$model" "$msg" >> "$out.limits"
+    next=$(next_model "$model")
+    if [ -z "$next" ]; then
+      echo "$what: $model is at its usage limit too, and no model is left below it ($msg)" >&2
+      return 1
+    fi
+    echo "$what: $model is at its usage limit ($msg); running it again on $next" >&2
+    model=$next
+  done
+}
+
+# limits_note <out>: after run_down, which model did the work when a limit moved it, for a
+# summary line or an issue comment; nothing when no limit was met.
+limits_note() {
+  [ -s "$1.limits" ] || return 0
+  local hit n
+  hit=$(cut -f1 "$1.limits" | paste -sd, - | sed 's/,\([^,]*\)$/ and \1/; s/,/, /g')
+  n=$(wc -l < "$1.limits")
+  if limit_hit "$1.json" >/dev/null; then
+    printf 'every model from %s down is at its usage limit (%s)' "$(head -n1 "$1.limits" | cut -f1)" "$(tail -n1 "$1.limits" | cut -f2)"
+  elif [ "$n" -eq 1 ]; then printf 'on %s: %s is at its usage limit' "$(cat "$1.model")" "$hit"
+  else printf 'on %s: %s are at their usage limits' "$(cat "$1.model")" "$hit"; fi
+}
+
 # done: the worker committed and said DONE; stopped: it ran out of turns or said STOPPED;
-# failed: no commit, or Claude Code itself failed.
+# limited: a usage limit stopped it on every model it could step down to; failed: no commit,
+# or Claude Code itself failed.
 worker_status() {
   local name=$1 base=$2 f=$OUT/$1.json ahead
   ahead=$(git rev-list --count "$base..swarm/$name" 2>/dev/null || echo 0)
   if ! jq -e . "$f" >/dev/null 2>&1; then echo failed; return; fi
+  if limit_hit "$f" >/dev/null; then echo limited; return; fi
   if [ "$(jq -r '.subtype // ""' "$f")" = error_max_turns ] || jq -r '.result // ""' "$f" | grep -q '^STOPPED'; then
     echo stopped
   elif [ "$ahead" -gt 0 ] && [ "$(jq -r '.is_error // false' "$f")" = false ]; then
