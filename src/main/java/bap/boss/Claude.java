@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
  */
 public final class Claude {
     /** The model the boss runs on. */
-    public static final String MODEL = "claude-opus-5-5";
+    public static final String MODEL = "claude-opus-5-6";
     /** An answer may be at most 1,024 tokens; the instructions ask for 2 to 4 sentences. */
     public static final long MAX_TOKENS = 1024;
     /** A request to Claude gives up after 60 seconds. */

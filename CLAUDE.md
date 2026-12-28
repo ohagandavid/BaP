@@ -161,7 +161,13 @@ Each agent's model and effort are in the orchestra's table (section 8), which
   beside the repo as `../<folder>/` (every worktree sits beside the main checkout, so it
   works in each), and a home folder as `~`. This holds for plans (`owns`, `reads`, prompts,
   the spec), docs, comments and commit messages. The story `relative-paths.feature` fails
-  any test run in which a file of the repo breaks it.
+  any test run in which a file of the repo breaks it. The swarm scripts and
+  `./plan-issues.sh` stop on a plan whose lists of files (`spec`, `contract`, `owns`,
+  `reads`) name a file by an absolute path (one that starts with `/`, with `~` or with a
+  drive letter), or whose words or spec name the folder the repo sits in or the home
+  folder, and say which. What they post on GitHub (an issue, a comment, the reviewer's
+  words in a merge commit) they rewrite first: the repo's own folder is dropped from a
+  path, the folder it sits in reads `../` and the home folder `~/`.
 
 ## 4. The design document
 
