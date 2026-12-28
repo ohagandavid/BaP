@@ -49,6 +49,12 @@ Every request starts as a story here, approved by the owner before any code is w
   rules, the settings, the swarm worker's tools, `.mcp.json` and section 2 of `CLAUDE.md`
   (`LibraryDocsSteps`). They too read the repo's own files, not the page: JSON as JSON, the
   rest as text with line breaks and runs of spaces folded into one space.
+- context7-sign-in.feature reuses `Given the settings in {string}` and `Given the repo's {string}`,
+  and adds the `Then` steps that check `.mcp.json` (Context7's own server, the `type` and `url`
+  and nothing else), that the rule and the skill of Context7's setup are in the repo word for
+  word (their SHA-256 sums, in `Context7SignInSteps`), and what section 2 of `CLAUDE.md` says
+  of signing in, of what Context7 gets and of a session that is not signed in. They read the
+  repo's own files: nothing is signed in and no server is contacted.
 - designer-browser.feature reuses `Given the agents in {string}` and `Given the settings in
   {string}`, and adds the `Then` steps that check which agent has the browser's tools, what the
   settings let it do without a question, and how `.mcp.json` starts the server
