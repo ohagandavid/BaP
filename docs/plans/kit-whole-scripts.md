@@ -72,3 +72,12 @@ e3847e0 and 18c8626), and BaP takes the kit's `swarm.sh` again, whole, so that i
 scripts stay the kit's own. The conductor's guide gains one sentence. Checked as above: byte
 for byte against the kit's file, the kit's tests on a scratch copy with BaP's files, and
 BaP's full run.
+
+## Afterwards: the kit's workers can look a library up
+
+The kit then gave its headless workers Context7's tools by name, because the settings' own
+rule does not count in a worker's fresh worktree (the story `context7.feature` there, commit
+5734196). BaP takes the kit's `.claude/swarm-lib.sh` again, whole, as the kit's main has it
+with that change, so that its four scripts stay the kit's own. BaP's own story
+`context7.feature` checks the line in every test run; the rest is checked as above, byte for
+byte against the kit's file.
