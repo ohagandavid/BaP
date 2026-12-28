@@ -8,7 +8,7 @@ writing itself, so its context stays small and each job runs on the model that s
 | Agent | Model | Effort | Takes |
 | --- | --- | --- | --- |
 | `story-writer` | `claude-fable-5-2` | | Step 2: the Gherkin story, committed alone, then stops for the owner's OK |
-| `planner` | `claude-opus-5-5` | | Step 3: the architect's spec and contract, and the task graph (`docs/plans/<task>.md` and `.json`) |
+| `planner` | `claude-opus-5-6` | | Step 3: the architect's spec and contract, and the task graph (`docs/plans/<task>.md` and `.json`) |
 | `unit-tester` | `claude-sonnet-5-5` | | Step 4: a task's unit tests, one per rule, before its code, in its own worktree |
 | `implementer` | `claude-sonnet-5-5` | | Step 5: one task each, in its own worktree, only the files the task owns |
 | `designer` | `claude-sonnet-5-5` | | Step 5: visible changes and screens (where the project type has one) |
@@ -33,6 +33,8 @@ writes the tests and the code; Haiku does the high-volume, low-judgement work.
 - **To move a job** to another model or effort, change the agent's file and this table
   together: `.claude/check-agents.sh` holds the two to each other (full model ids only, such
   as `claude-sonnet-5-5`), and every test run calls it before the tests start.
+- **The planner's model needs Claude Code 2.1.354 or later**: `claude-opus-5-6` runs on no
+  older one, so update Claude Code (`claude update`) before the planner is started.
 
 ## A request, step by step
 
