@@ -61,3 +61,6 @@ A full sync brings these when the owner asks for one:
 
 Until the next full sync, BaP's three scripts match no single commit of the kit: they are the
 kit's of c510794 with the two fixes. A full sync replaces them with the kit's own.
+
+**Afterwards.** The owner then chose to take the kit's four swarm scripts whole, which ended
+that risk: `kit-whole-scripts.md` has what came with them.
