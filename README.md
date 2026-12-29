@@ -7,10 +7,6 @@
 > that it is safe to run. The automated tests in this repo were written by Claude too, so
 > don't take them as proof of any of that. Expect bugs, and use it at your own risk.
 
-BaP is a web app for teaching children to program. The child runs a pretend software
-company, and the boss, who is played by Claude, hands out small programming jobs in BASIC,
-Java, Python or Lisp. The child writes the code in the browser and runs it there.
-
 ## Before you run it
 
 - **It costs money to use.** BaP asks for a Claude API key when it is first opened, and each
